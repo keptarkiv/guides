@@ -16,15 +16,14 @@
     --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --faint:#86868b;
     --bg:#ffffff; --soft:#f5f5f7; --soft-2:#fafafa; --line:#e6e6eb;
     --blue:#0071e3; --blue-soft:#eaf3ff;
-    --r-lg:28px; --r-md:20px; --r-sm:12px;
-    --shadow:0 1px 2px rgba(0,0,0,.04), 0 12px 40px rgba(0,0,0,.05);
+    --r-lg:26px; --r-md:18px; --r-sm:12px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth; scroll-padding-top:86px}
+  html{scroll-behavior:smooth; scroll-padding-top:66px}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-    font-size:17px; line-height:1.72; letter-spacing:-0.012em;
+    font-size:16.5px; line-height:1.7; letter-spacing:-0.012em;
     word-break:keep-all; overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;
   }
@@ -32,224 +31,301 @@
   a{color:inherit; text-decoration:none}
   .wrap{width:100%; max-width:980px; margin:0 auto; padding:0 24px}
   .narrow{max-width:760px}
-
-  /* ── top bar ── */
-  .bar{
-    position:sticky; top:0; z-index:50; height:58px; display:flex; align-items:center;
-    background:rgba(255,255,255,.72); backdrop-filter:saturate(180%) blur(20px);
-    -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.07);
-  }
-  .bar .wrap{display:flex; align-items:center; gap:22px}
-  .brand{font-size:14px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap}
-  .brand span{color:var(--faint); font-weight:400}
-  .nav{display:flex; gap:18px; overflow:auto; scrollbar-width:none; font-size:13px; color:var(--muted)}
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{white-space:nowrap; padding:4px 0; border-bottom:1px solid transparent}
-  .nav a:hover{color:var(--ink); border-color:var(--ink)}
-
-  /* ── hero ── */
-  .hero{padding:84px 0 56px}
-  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center}
-  .eyebrow{font-size:12.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
-  h1{
-    margin:16px 0 20px; font-size:clamp(42px,6.4vw,74px); line-height:1.04;
-    letter-spacing:-0.045em; font-weight:700;
-  }
-  .hero p.lead{font-size:clamp(17px,2vw,21px); line-height:1.6; color:var(--ink-2); margin:0 0 26px; max-width:34ch; letter-spacing:-0.02em}
-  .meta{display:flex; flex-wrap:wrap; gap:8px}
-  .chip{font-size:12.5px; color:var(--muted); background:var(--soft); border-radius:999px; padding:6px 12px}
-  .hero-art{position:relative; display:flex; justify-content:center}
-  .hero-art::before{
-    content:""; position:absolute; inset:-6% -2% -4% -2%; border-radius:50%;
-    background:radial-gradient(circle at 52% 42%, #eef4ff 0%, #f7f7fa 46%, rgba(255,255,255,0) 72%);
-    filter:blur(2px);
-  }
-  .hero-art img{position:relative; width:min(100%,360px); filter:drop-shadow(0 22px 34px rgba(40,60,90,.14))}
-
-  /* ── intro ── */
-  .intro{padding:8px 0 64px}
-  .intro-card{
-    background:var(--soft-2); border:1px solid var(--line); border-radius:var(--r-lg);
-    padding:38px clamp(22px,4vw,44px);
-  }
-  .intro-card p{margin:0 0 14px; color:var(--ink-2)}
-  .intro-card p:last-child{margin-bottom:0}
-  .intro-card .hi{font-weight:600; color:var(--ink)}
-  .sign{display:flex; align-items:center; gap:12px; margin-top:22px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; color:var(--muted)}
-  .sign img{width:34px; height:34px; object-fit:contain}
-
-  /* ── toc ── */
-  .toc{padding:0 0 76px}
-  .toc-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:18px}
-  .toc h2{font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin:0}
-  .toc ol{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:2px 28px}
-  .toc li a{
-    display:flex; gap:14px; align-items:baseline; padding:13px 2px; border-bottom:1px solid var(--line);
-    font-size:15.5px; color:var(--ink-2); transition:color .15s;
-  }
-  .toc li a:hover{color:var(--blue)}
-  .toc .no{font-size:12px; font-weight:600; color:var(--faint); min-width:14px}
-  .toc .tag{margin-left:auto; font-size:11.5px; color:var(--faint)}
-
-  /* ── sections ── */
-  section.sec{padding:76px 0; border-top:1px solid var(--line)}
-  section.sec.alt{background:var(--soft)}
-  section.sec.alt + section.sec{border-top:none}
-  .sec-head{margin-bottom:34px}
-  .sec-no{font-size:12.5px; font-weight:600; color:var(--faint); letter-spacing:.08em}
-  h2.title{font-size:clamp(27px,3.6vw,40px); line-height:1.2; letter-spacing:-0.035em; margin:10px 0 14px; font-weight:700}
-  .sec-lead{font-size:17.5px; color:var(--ink-2); margin:0; max-width:62ch}
-  h3.sub{font-size:15px; font-weight:600; letter-spacing:-0.01em; margin:46px 0 14px; color:var(--ink)}
-  p{margin:0 0 18px}
   .body p{color:var(--ink-2)}
-  .body strong{color:var(--ink); font-weight:600}
+  .body strong,.body b{color:var(--ink); font-weight:600}
   .k{background:linear-gradient(transparent 62%, #dcebff 62%); font-weight:600; color:var(--ink)}
   .nw{white-space:nowrap}
 
-  /* table */
-  .tbl{width:100%; border-collapse:collapse; margin:8px 0 10px; font-size:15.5px}
-  .tbl th{
-    text-align:left; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint);
-    font-weight:600; padding:0 0 12px; border-bottom:1px solid var(--ink);
+  /* ── top bar ── */
+  .bar{
+    position:sticky; top:0; z-index:50; height:52px; display:flex; align-items:center;
+    background:rgba(255,255,255,.78); backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.07);
   }
-  .tbl td{padding:20px 16px 20px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2); line-height:1.66}
+  .bar .wrap{display:flex; align-items:center; gap:14px}
+  .brand{font-size:13.5px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap}
+  .brand span{color:var(--faint); font-weight:400}
+
+  /* ── hero : 제목(왼쪽) + 캐릭터(오른쪽) 같은 줄 ── */
+  .hero{padding:46px 0 30px}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(12px,3vw,48px); align-items:center}
+  .eyebrow{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
+  h1{
+    margin:10px 0 14px; font-size:clamp(23px,5.2vw,64px); line-height:1.06;
+    letter-spacing:-0.045em; font-weight:700;
+  }
+  .hero p.lead{font-size:clamp(14px,1.5vw,19px); line-height:1.58; color:var(--ink-2); margin:0; max-width:36ch; letter-spacing:-0.02em}
+  .meta-line{font-size:11.5px; color:var(--faint); margin:10px 0 0; letter-spacing:0}
+  .hero-art{position:relative; display:flex; justify-content:center}
+  .hero-art::before{
+    content:""; position:absolute; inset:-8% -4% -6% -4%; border-radius:50%;
+    background:radial-gradient(circle at 52% 42%, #eef4ff 0%, #f7f7fa 46%, rgba(255,255,255,0) 72%);
+    filter:blur(2px);
+  }
+  .hero-art img{position:relative; width:clamp(88px,24vw,330px); filter:drop-shadow(0 20px 30px rgba(40,60,90,.13))}
+
+  /* ── 간단 인사박스 ── */
+  .hello{padding:0 0 0}
+  .hello-card{
+    background:var(--soft-2); border:1px solid var(--line); border-radius:var(--r-lg);
+    padding:clamp(16px,2.4vw,30px) clamp(18px,3.2vw,38px);
+  }
+  .hello-card p{margin:0 0 9px; color:var(--ink-2); font-size:clamp(14px,1.1vw,15.5px); line-height:1.65}
+  .hello-card p:last-child{margin-bottom:0}
+  .hello-card b{color:var(--ink); font-weight:600}
+  .sign{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px; color:var(--faint); line-height:1}
+  .sign img{width:24px; height:24px; object-fit:contain}
+
+  /* ── ⚡️ 바로 복붙 (내용 숨김 · 버튼만) ── */
+  .quick-wrap{padding:16px 0 0}
+  .quick{
+    background:var(--ink); color:#fff; border-radius:var(--r-lg);
+    padding:clamp(18px,2.6vw,26px) clamp(18px,3vw,30px);
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+  }
+  .quick-eyebrow{font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:6px}
+  .quick-title{font-size:clamp(19px,2.4vw,24px); font-weight:700; letter-spacing:-0.03em; margin:0 0 5px; line-height:1.25}
+  .quick p{margin:0; font-size:clamp(13.5px,1.1vw,14.5px); line-height:1.55; color:rgba(255,255,255,.72)}
+  .quick-btn{
+    appearance:none; border:0; cursor:pointer; flex:0 0 auto;
+    font:inherit; font-size:15px; font-weight:600; letter-spacing:-0.01em;
+    color:var(--ink); background:#fff; border-radius:999px; padding:14px 22px;
+    transition:transform .15s, background .15s, color .15s; white-space:nowrap;
+  }
+  .quick-btn:hover{transform:translateY(-1px)}
+  .quick-btn.done{background:#34c759; color:#fff}
+  .quick-note{margin:9px 2px 0; font-size:12px; color:var(--faint)}
+  .quick-note a{color:var(--muted); border-bottom:1px solid var(--line)}
+
+  /* ── 로드맵 목차 (한 번만 · 준비 → 세팅 → 사용) ── */
+  .toc{padding:24px 0 30px}
+  .toc-cap{display:block; font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); margin:0 0 10px}
+  .road{display:grid; align-items:stretch; grid-template-columns:1fr 36px 1fr 36px 1fr}
+  .road-step{
+    min-width:0; display:flex; flex-direction:column; gap:7px;
+    border:1px solid var(--line); border-radius:16px; background:#fff;
+    padding:14px 16px 15px; transition:border-color .18s, box-shadow .18s;
+  }
+  .road-step:hover{border-color:#d5d5da; box-shadow:0 8px 20px rgba(0,0,0,.045)}
+  .road-top{display:flex; align-items:baseline; gap:8px; min-width:0}
+  .road-no{font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--blue); font-variant-numeric:tabular-nums}
+  .road-name{font-size:16px; font-weight:600; letter-spacing:-0.025em; color:var(--ink); white-space:nowrap}
+  .road-links{display:flex; flex-wrap:wrap; align-items:baseline; row-gap:1px; font-size:12.5px; line-height:1.5; letter-spacing:-0.012em}
+  .road-links a{color:var(--muted); transition:color .15s; white-space:nowrap}
+  .road-links a:hover{color:var(--ink)}
+  .road-links a:not(:last-child)::after{content:"·"; color:#c7c7cc; margin:0 6px; font-weight:400}
+  .road-arrow{display:flex; align-items:center; justify-content:center; color:#b4b4bb; font-size:13px; line-height:1}
+
+  /* ── 챕터 배지 (큰 흐름이 바뀌는 3곳에만) ── */
+  .step-tag{
+    display:inline-flex; align-items:center; gap:7px; margin:0 0 13px;
+    padding:6px 12px 6px 11px; border-radius:999px;
+    background:#fff; border:1px solid var(--line);
+    font-size:11.5px; font-weight:600; letter-spacing:-0.005em; color:var(--ink-2); line-height:1;
+  }
+  .step-tag em{font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.11em; color:var(--blue)}
+  .step-tag i{font-style:normal; color:#c7c7cc; font-weight:400}
+
+  /* ── sections ── */
+  section.sec{padding:54px 0; border-top:1px solid var(--line)}
+  section.sec.alt{background:var(--soft)}
+  .sec-head{margin-bottom:26px}
+  h2.title{font-size:clamp(24px,3.2vw,36px); line-height:1.22; letter-spacing:-0.035em; margin:0 0 12px; font-weight:700}
+  .sec-lead{font-size:16px; color:var(--ink-2); margin:0; max-width:62ch}
+  h3.sub{font-size:14.5px; font-weight:600; letter-spacing:-0.01em; margin:34px 0 10px; color:var(--ink)}
+  p{margin:0 0 16px}
+
+  /* table */
+  .tbl{width:100%; border-collapse:collapse; margin:6px 0 8px; font-size:15.5px}
+  .tbl th{
+    text-align:left; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint);
+    font-weight:600; padding:0 0 10px; border-bottom:1px solid var(--ink);
+  }
+  .tbl td{padding:16px 16px 16px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2); line-height:1.64}
   .tbl td:first-child{width:31%; color:var(--ink); font-weight:600; padding-right:24px}
-  .tbl td:first-child small{display:block; font-weight:400; font-size:12.5px; color:var(--faint); margin-top:5px; letter-spacing:0}
+  .tbl td:first-child small{display:block; font-weight:400; font-size:12px; color:var(--faint); margin-top:4px; letter-spacing:0}
   .tbl tr:last-child td{border-bottom:none}
-  .tbl .say{color:var(--ink); font-weight:500; quotes:"“" "”"}
+  .tbl .say{color:var(--ink); font-weight:500}
 
   /* callout */
   .note{
-    background:var(--soft); border-radius:var(--r-md); padding:22px 24px 22px 26px;
-    margin:22px 0; font-size:15px; line-height:1.7; color:var(--ink-2); position:relative;
+    background:var(--soft); border-radius:var(--r-md); padding:18px 22px 18px 24px;
+    margin:20px 0; font-size:14.5px; line-height:1.68; color:var(--ink-2);
   }
   .note.blue{background:var(--blue-soft)}
   .note b{color:var(--ink)}
-  .note .label{display:block; font-size:11.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin-bottom:7px}
+  .note .label{display:block; font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin-bottom:6px}
+  .note p{margin:0 0 8px}
   .note p:last-child{margin-bottom:0}
 
   /* steps */
-  .steps{counter-reset:s; list-style:none; margin:6px 0 0; padding:0}
-  .steps li{counter-increment:s; display:grid; grid-template-columns:38px 1fr; gap:16px; padding:18px 0; border-bottom:1px solid var(--line)}
+  .steps{counter-reset:s; list-style:none; margin:4px 0 0; padding:0}
+  .steps li{counter-increment:s; display:grid; grid-template-columns:34px 1fr; gap:14px; padding:16px 0; border-bottom:1px solid var(--line)}
   .steps li:last-child{border-bottom:none}
   .steps li::before{
-    content:counter(s); width:26px; height:26px; border-radius:50%; background:var(--ink); color:#fff;
-    font-size:12.5px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:3px;
+    content:counter(s); width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff;
+    font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:2px;
   }
-  .steps h4{margin:0 0 4px; font-size:16px; font-weight:600; letter-spacing:-0.015em}
-  .steps p{margin:0; font-size:15px; color:var(--muted); line-height:1.65}
-  .steps .tiny{font-size:13px; color:var(--faint); margin-top:6px}
+  .steps h4{margin:0 0 3px; font-size:15.5px; font-weight:600; letter-spacing:-0.015em}
+  .steps h4 em{font-style:normal; font-weight:500; font-size:12px; color:var(--faint); margin-left:6px}
+  .steps p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.62}
+  .steps .tiny{font-size:13px; color:var(--faint); margin-top:5px}
 
   /* prompt */
-  .prompt-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:6px}
-  .prompt{position:relative; margin:22px 0 10px; background:#1d1d1f; border-radius:var(--r-md); overflow:hidden}
-  .prompt-top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px 12px 18px; border-bottom:1px solid rgba(255,255,255,.09)}
-  .prompt-top span{font-size:12px; color:rgba(255,255,255,.55); letter-spacing:.04em}
+  .prompt-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:4px}
+  .prompt{position:relative; margin:18px 0 8px; background:#1d1d1f; border-radius:var(--r-md); overflow:hidden}
+  .prompt-top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px 10px 16px; border-bottom:1px solid rgba(255,255,255,.09)}
+  .prompt-top span{font-size:11.5px; color:rgba(255,255,255,.55); letter-spacing:.04em}
   .copy{
     appearance:none; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff;
-    font:inherit; font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer;
+    font:inherit; font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer;
     transition:background .15s, border-color .15s, color .15s; white-space:nowrap;
   }
   .copy:hover{background:rgba(255,255,255,.16)}
   .copy.done{background:#fff; color:#1d1d1f; border-color:#fff}
   .prompt pre{
-    margin:0; padding:20px 22px 24px; overflow-x:auto; color:#f2f2f4;
+    margin:0; padding:16px 18px 20px; overflow-x:auto; color:#f2f2f4;
     font-family:"SF Mono",ui-monospace,Menlo,Consolas,"NanumGothicCoding",monospace;
-    font-size:13.2px; line-height:1.85; letter-spacing:0; white-space:pre-wrap; word-break:break-word;
+    font-size:12.8px; line-height:1.8; letter-spacing:0; white-space:pre-wrap; word-break:break-word;
   }
-  .prompt pre .ph{color:#8fc4ff}
+
+  /* invisible prompt (내용은 숨기고 위 버튼이 이 본문을 복사) */
+  .sr-only{
+    position:absolute !important; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+
+  /* prompt peek */
+  .peek{margin:10px 0 0; max-width:640px; border:1px solid var(--line); border-radius:var(--r-md); background:#fff; overflow:hidden}
+  .peek summary{
+    list-style:none; cursor:pointer; position:relative; padding:13px 40px 13px 16px;
+    font-size:13.5px; font-weight:600; color:var(--ink-2);
+  }
+  .peek summary::-webkit-details-marker{display:none}
+  .peek summary::after{
+    content:""; position:absolute; right:18px; top:50%; width:8px; height:8px;
+    border-right:1.5px solid var(--faint); border-bottom:1.5px solid var(--faint);
+    transform:translateY(-70%) rotate(45deg); transition:transform .2s;
+  }
+  .peek[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  .peek summary span{font-weight:400; color:var(--faint); font-size:12.5px; margin-left:6px}
+  .peek .prompt{margin:0; border-radius:0}
+  .peek .prompt-top{border-top:1px solid rgba(255,255,255,.09)}
 
   /* checklist */
-  .check{list-style:none; margin:16px 0 0; padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden}
-  .check li{display:flex; gap:14px; align-items:flex-start; padding:16px 20px; border-bottom:1px solid var(--line); cursor:pointer; background:#fff; transition:background .15s}
+  .check{list-style:none; margin:12px 0 0; padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden}
+  .check li{display:flex; gap:12px; align-items:flex-start; padding:13px 18px; border-bottom:1px solid var(--line); cursor:pointer; background:#fff; transition:background .15s}
   .check li:last-child{border-bottom:none}
   .check li:hover{background:var(--soft-2)}
-  .box{width:20px; height:20px; border-radius:6px; border:1.5px solid #c7c7cc; flex:0 0 auto; margin-top:2px; position:relative; transition:.15s}
+  .box{width:19px; height:19px; border-radius:6px; border:1.5px solid #c7c7cc; flex:0 0 auto; margin-top:2px; position:relative; transition:.15s}
   .check li.on .box{background:var(--ink); border-color:var(--ink)}
-  .check li.on .box::after{content:""; position:absolute; left:6px; top:2.5px; width:5px; height:10px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+  .check li.on .box::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
   .check li.on span{color:var(--faint); text-decoration:line-through}
-  .check span{font-size:15px; color:var(--ink-2); line-height:1.6}
+  .check span{font-size:14.5px; color:var(--ink-2); line-height:1.55}
   .check span b{color:var(--ink); font-weight:600; display:block; margin-bottom:2px}
-  .check span i{font-style:normal; color:var(--muted); font-size:14.5px}
+  .check span i{font-style:normal; color:var(--muted); font-size:13.5px}
   .check.rich li.on span{text-decoration:none; color:var(--muted)}
   .check.rich li.on span b{text-decoration:line-through; color:var(--faint)}
   .check.rich li.on span i{color:var(--faint)}
 
   /* timeline */
-  .day{display:grid; gap:0; border-top:1px solid var(--line)}
-  .day-row{display:grid; grid-template-columns:104px 1fr; gap:24px; padding:22px 0; border-bottom:1px solid var(--line)}
-  .day-row dt{font-size:13px; font-weight:600; color:var(--faint); letter-spacing:.02em; padding-top:2px}
-  .day-row dd{margin:0; font-size:15.5px; color:var(--ink-2); line-height:1.68}
+  .day{display:grid; gap:0; border-top:1px solid var(--line); margin:0}
+  .day-row{display:grid; grid-template-columns:96px 1fr; gap:22px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .day-row dt{font-size:12.5px; font-weight:600; color:var(--faint); letter-spacing:.02em; padding-top:2px}
+  .day-row dd{margin:0; font-size:15px; color:var(--ink-2); line-height:1.64}
   .day-row dd b{color:var(--ink); font-weight:600}
 
   /* figure */
-  .fig{margin:30px 0 0; display:flex; justify-content:center}
+  .fig{margin:26px 0 0; display:flex; justify-content:center}
   .fig img{
-    width:min(100%,292px); border-radius:22px;
+    width:min(100%,280px); border-radius:22px;
     box-shadow:0 18px 46px rgba(0,0,0,.18);
     -webkit-mask-image:linear-gradient(#000 82%, rgba(0,0,0,0) 100%);
     mask-image:linear-gradient(#000 82%, rgba(0,0,0,0) 100%);
   }
-  .figcap{font-size:13px; color:var(--faint); text-align:center; margin:12px 0 0}
+  .figcap{font-size:12.5px; color:var(--faint); text-align:center; margin:12px 0 0}
 
   /* faq */
   .faq{border-top:1px solid var(--line)}
-  details{border-bottom:1px solid var(--line)}
-  summary{
-    list-style:none; cursor:pointer; padding:22px 40px 22px 0; position:relative;
-    font-size:16.5px; font-weight:600; letter-spacing:-0.02em; color:var(--ink);
+  details.faq-item{border-bottom:1px solid var(--line)}
+  details.faq-item summary{
+    list-style:none; cursor:pointer; padding:18px 40px 18px 0; position:relative;
+    font-size:16px; font-weight:600; letter-spacing:-0.02em; color:var(--ink);
   }
-  summary::-webkit-details-marker{display:none}
-  summary::after{
-    content:""; position:absolute; right:6px; top:50%; width:11px; height:11px;
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{
+    content:""; position:absolute; right:6px; top:50%; width:10px; height:10px;
     border-right:1.6px solid var(--faint); border-bottom:1.6px solid var(--faint);
     transform:translateY(-70%) rotate(45deg); transition:transform .2s;
   }
-  details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-  details .answer{padding:0 40px 24px 0; font-size:15.3px; color:var(--muted); line-height:1.72}
-  details .answer p{margin:0 0 10px}
-  details .answer p:last-child{margin:0}
+  details.faq-item[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details.faq-item .answer{padding:0 40px 20px 0; font-size:14.8px; color:var(--muted); line-height:1.7}
+  details.faq-item .answer p{margin:0 0 8px}
+  details.faq-item .answer p:last-child{margin:0}
 
   /* closing */
-  .closing{padding:88px 0 96px; border-top:1px solid var(--line); text-align:center}
-  .closing img{width:210px; margin:0 auto 26px; filter:drop-shadow(0 16px 28px rgba(40,60,90,.13))}
-  .closing h2{font-size:clamp(26px,3.4vw,38px); letter-spacing:-0.035em; margin:0 0 18px; font-weight:700}
-  .closing p{color:var(--muted); max-width:52ch; margin:0 auto 16px}
-  .closing .save{display:inline-flex; align-items:center; gap:8px; margin-top:14px; font-size:14px; font-weight:600; color:var(--blue)}
-  footer{padding:30px 0 46px; border-top:1px solid var(--line); font-size:12.5px; color:var(--faint)}
-  footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .closing{padding:64px 0 72px; border-top:1px solid var(--line); text-align:center}
+  .closing img{width:170px; margin:0 auto 22px; filter:drop-shadow(0 16px 26px rgba(40,60,90,.12))}
+  .closing h2{font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.035em; margin:0 0 14px; font-weight:700}
+  .closing p{color:var(--muted); max-width:52ch; margin:0 auto 12px; font-size:15.5px}
+  .closing .save{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:13.5px; font-weight:600; color:var(--blue)}
+  footer{padding:26px 0 40px; border-top:1px solid var(--line); font-size:12px; color:var(--faint)}
+  footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
 
   @media (max-width:860px){
-    .hero{padding:56px 0 34px}
-    .hero-grid{grid-template-columns:1fr; gap:26px}
-    .hero-art{order:-1}
-    .hero-art img{width:min(66%,220px)}
-    .hero p.lead{max-width:none}
-    .toc ol{grid-template-columns:1fr}
-    section.sec{padding:56px 0}
+    .hero{padding:30px 0 20px}
+    .road{grid-template-columns:1fr 22px 1fr 22px 1.2fr}
+    .road-step{padding:12px 13px 13px; border-radius:14px; gap:6px}
+    .road-name{font-size:15px}
+    .road-links{font-size:12px}
+    section.sec{padding:42px 0}
     .tbl td:first-child{width:38%; padding-right:14px}
-    .tbl td{padding:15px 10px 15px 0; font-size:14.5px}
-    .day-row{grid-template-columns:1fr; gap:6px}
+    .tbl td{padding:13px 10px 13px 0; font-size:14.5px}
+    .day-row{grid-template-columns:1fr; gap:4px}
     .day-row dt{padding-top:0}
-    .prompt pre{font-size:12px; line-height:1.76; padding:16px}
+    .prompt pre{font-size:12.2px; line-height:1.74; padding:14px}
     .prompt-grid{grid-template-columns:1fr}
-    .intro-card{padding:26px 20px}
-    .nav{display:none}
+    .quick{flex-direction:column; align-items:flex-start; gap:14px}
+    .quick-btn{width:100%; text-align:center}
   }
   @media (max-width:640px){
     .tbl thead{display:none}
     .tbl, .tbl tbody, .tbl tr, .tbl td{display:block; width:auto}
-    .tbl tr{padding:20px 0; border-bottom:1px solid var(--line)}
+    .tbl tr{padding:15px 0; border-bottom:1px solid var(--line)}
     .tbl tr:last-child{border-bottom:none}
     .tbl td{border:none; padding:0}
-    .tbl td:first-child{width:auto; padding:0 0 6px; font-size:15.5px}
+    .tbl td:first-child{width:auto; padding:0 0 5px; font-size:15px}
     .tbl td:first-child small{margin-top:2px}
-    .tbl td:last-child{color:var(--muted); font-size:15px}
+    .tbl td:last-child{color:var(--muted); font-size:14.5px}
   }
-  @media (max-width:420px){
+  @media (max-width:430px){
     .wrap{padding:0 18px}
     body{font-size:16px}
-    .steps li{grid-template-columns:32px 1fr; gap:12px}
+    html{scroll-padding-top:60px}
+    .bar{height:46px}
+    .toc{padding:18px 0 24px}
+    .road{grid-template-columns:1fr 15px 1fr 15px 1.25fr}
+    .road-step{padding:11px 10px 12px; border-radius:13px; gap:5px}
+    .road-no{font-size:10px; letter-spacing:.04em}
+    .road-name{font-size:14.5px}
+    .road-links{display:grid; grid-template-columns:minmax(0,1fr); row-gap:1px; font-size:10.5px; line-height:1.45; letter-spacing:-0.02em}
+    .road-links a:not(:last-child)::after{content:none}
+    .road-step:last-child .road-links{grid-template-columns:auto minmax(0,1fr); column-gap:6px}
+    .road-arrow{font-size:11px}
+    .step-tag{margin-bottom:11px; padding:5px 10px 5px 9px; gap:6px; font-size:11px}
+    .step-tag em{font-size:9px; letter-spacing:.1em}
+    .hero{padding:18px 0 14px}
+    .hero-art{align-self:start; margin-top:2px}
+    h1{margin:8px 0 10px; font-size:23.5px; line-height:1.08}
+    .hero-grid{gap:12px}
+    .hero-art img{width:100px}
+    .eyebrow{font-size:10.5px}
+    .hero p.lead{font-size:13.5px; line-height:1.55}
+    .meta-line{font-size:11px; margin-top:8px}
+    .steps li{grid-template-columns:30px 1fr; gap:11px}
+    .hello-card{border-radius:22px}
+    .quick{border-radius:22px}
+    .peek{max-width:none}
   }
 </style>
 </head>
@@ -258,32 +334,19 @@
 <header class="bar">
   <div class="wrap">
     <div class="brand">@unprompted.note <span>· 생존치트키 #003</span></div>
-    <nav class="nav">
-      <a href="#ready">필수 조건</a>
-      <a href="#privacy">내 정보</a>
-      <a href="#prep">10분 준비</a>
-      <a href="#prompt">프롬프트</a>
-      <a href="#card">카드</a>
-      <a href="#fix">다시 정리</a>
-      <a href="#faq">FAQ</a>
-    </nav>
   </div>
 </header>
 
 <main>
 
-<!-- HERO -->
+<!-- HERO : 제목 왼쪽 + 캐릭터 오른쪽 (같은 줄) -->
 <div class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-txt">
       <div class="eyebrow">Year-end Tax Guide · P003</div>
       <h1>연말정산<br />미리보기<br />정리</h1>
       <p class="lead">홈택스 숫자만 붙여넣으면, 12월 31일까지 할 수 있는 일을 효과 큰 순서로 카드 한 장에 정리해 줍니다.</p>
-      <div class="meta">
-        <span class="chip">클로드 무료 + 홈택스</span>
-        <span class="chip">준비 10분</span>
-        <span class="chip">읽는 시간 7분</span>
-      </div>
+      <p class="meta-line">클로드 무료 + 홈택스 · 미리보기 마감 12/18</p>
     </div>
     <div class="hero-art">
       <img src="assets/UPD_A_07_magnifier.png" alt="돋보기를 들고 들여다보는 물방울 캐릭터" />
@@ -291,14 +354,12 @@
   </div>
 </div>
 
-<!-- INTRO -->
-<div class="intro">
-  <div class="wrap narrow">
-    <div class="intro-card body">
-      <p class="hi">안녕하세요, @unprompted.note입니다.</p>
-      <p>회사에서는 AX 프로젝트를 운영하고, 집에서는 Home PM으로 일하는 1X년차 연구원이에요.</p>
-      <p>노션에 안 쓰는 페이지가 쌓이는 이른바 <span class="nw">‘정크 노션’이</span> 싫어서, 한 번 열면 바로 쓰게 되는 좋은 자료를 만들려고 계속 고쳐 쓰고 있어요.</p>
-      <p>릴스에서 보신 연말정산 미리보기 정리법, 그대로 정리했습니다. 미리보기가 닫히는 건 <span class="k">12월 18일까지예요.</span> 오늘 10분만 내면, 남은 두 달에 뭘 바꿀 수 있는지 카드 한 장으로 남습니다.</p>
+<!-- 간단 인사박스 -->
+<div class="hello">
+  <div class="wrap">
+    <div class="hello-card">
+      <p><b>안녕하세요, @unprompted.note입니다.</b> 릴스에서 보신 연말정산 미리보기 정리법, 그대로 정리했습니다.</p>
+      <p>노션에 안 쓰는 페이지가 쌓이는 <span class="nw">‘정크 노션’이</span> 싫어서, 한 번 열면 바로 쓰는 자료를 만들려고 계속 고쳐 쓰고 있어요.</p>
       <div class="sign">
         <img src="assets/UPD_A_13_typing.png" alt="" />
         <span>1X년차 연구원 · Home PM</span>
@@ -307,150 +368,23 @@
   </div>
 </div>
 
-<!-- TOC -->
-<div class="toc">
+<!-- ⚡️ 바로 복붙 (내용 숨김 · 복사 버튼만) -->
+<div class="quick-wrap" id="quick">
   <div class="wrap">
-    <div class="toc-head"><h2>목차</h2><span style="font-size:12.5px;color:var(--faint)">누르면 바로 이동해요</span></div>
-    <ol>
-      <li><a href="#ready"><span class="no">0</span>시작 전에 — 필수 조건<span class="tag">3분</span></a></li>
-      <li><a href="#privacy"><span class="no">1</span>내 정보 지키기<span class="tag">꼭</span></a></li>
-      <li><a href="#prep"><span class="no">2</span>10분 준비<span class="tag">10분</span></a></li>
-      <li><a href="#prompt"><span class="no">3</span>복붙 프롬프트<span class="tag">복사</span></a></li>
-      <li><a href="#card"><span class="no">4</span>이렇게 나와요<span class="tag">읽기</span></a></li>
-      <li><a href="#fix"><span class="no">5</span>다시 정리 · 고치기<span class="tag">복사</span></a></li>
-      <li><a href="#faq"><span class="no">6</span>자주 묻는 질문<span class="tag">Q&amp;A</span></a></li>
-    </ol>
+    <div class="quick">
+      <div>
+        <div class="quick-eyebrow">이미 숫자 옮겨 적은 분</div>
+        <h2 class="quick-title">⚡️ 바로 복붙 프롬프트</h2>
+        <p>홈택스 숫자를 적어뒀다면, 복사해서 [ ] 안만 내 숫자로 바꿔 붙여넣으세요.</p>
+      </div>
+      <button class="quick-btn" data-copy="p1">프롬프트 복사하기</button>
+    </div>
+    <p class="quick-note">프롬프트 내용은 아래 <a href="#setup">세팅 순서</a>에서 볼 수 있어요.</p>
   </div>
 </div>
 
-<!-- 0 READY -->
-<section class="sec" id="ready">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">00 — 시작 전에</div>
-      <h2 class="title">미리보기는 12월 18일까지,<br />바꿀 수 있는 건 12월 31일까지</h2>
-      <p class="sec-lead">1월엔 결과를 확인할 수만 있어요. 남은 지출을 바꿀 수 있는 건 12월 31일까지고, 그 판단을 하려면 미리보기를 12월 18일까지 봐야 합니다.</p>
-    </div>
-
-    <div class="body narrow" style="max-width:none">
-      <table class="tbl">
-        <thead><tr><th>준비물</th><th>왜 필요한지</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>클로드 계정<small>무료 요금제로 충분</small></td>
-            <td>숫자 정리와 카드 만들기를 한 번에 해요. 카드(아티팩트)도 무료 요금제로 충분합니다.</td>
-          </tr>
-          <tr>
-            <td>홈택스 미리보기 결과<small>홈택스 또는 손택스 앱</small></td>
-            <td>프롬프트에 넣을 숫자예요. 로그인해서 검색창에 ‘연말정산 미리보기’를 찾으면 됩니다.</td>
-          </tr>
-          <tr>
-            <td>올해 낸 것 메모<small>모르면 ‘모름’</small></td>
-            <td>월세·의료비·교육비·연금저축·IRP·기부금이에요. 모르는 칸은 ‘모름’이라고 쓰면 클로드가 ‘확인 필요’로 표시합니다.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3 class="sub">시작하기 전, 10초 자가진단</h3>
-      <ul class="check" id="check">
-        <li><i class="box"></i><span>클로드 계정이 있다 (없으면 2분이면 만들어요)</span></li>
-        <li><i class="box"></i><span>홈택스 미리보기 결과를 볼 수 있다</span></li>
-        <li><i class="box"></i><span>오늘 15분을 낼 수 있다</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 1 PRIVACY -->
-<section class="sec alt" id="privacy">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">01 — 내 정보</div>
-      <h2 class="title">숫자만 있으면<br />충분합니다</h2>
-      <p class="sec-lead">정리 도구에 필요한 건 금액뿐이에요. 이름과 번호는 넣을 이유가 없습니다.</p>
-    </div>
-
-    <ul class="check rich" id="privacy-check">
-      <li><i class="box"></i><span><b>주민등록번호·회사 이름·내 이름·가족 이름은 넣지 않아요</b><i>프롬프트에는 숫자만 있으면 충분합니다.</i></span></li>
-      <li><i class="box"></i><span><b>홈택스 화면을 통째로 캡처하지 않아요</b><i>필요한 숫자만 옮겨 적으세요. 캡처에 이름과 주민번호가 같이 찍힙니다.</i></span></li>
-      <li><i class="box"></i><span><b>만든 카드를 보여줄 땐 한 번 더 생각해요</b><i>누군가에게 보여줄 때는 금액이 그대로 보인다는 점을 기억하세요.</i></span></li>
-    </ul>
-
-    <div class="note blue">
-      <span class="label">이게 제일 중요해요</span>
-      카드는 남에게 보여주려고 만드는 게 아니라, 12월에 뭘 할지 정하려고 만드는 거예요. <b>숫자만 옮겨 적으면 충분하고, 그게 더 안전합니다.</b>
-    </div>
-  </div>
-</section>
-
-<!-- 2 PREP -->
-<section class="sec" id="prep">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">02 — 준비</div>
-      <h2 class="title">준비는 10분,<br />옮겨 적는 게 전부예요</h2>
-      <p class="sec-lead">미리보기 화면에서 숫자 몇 개만 옮겨 적으면 됩니다. 계산은 클로드가 하고, 판단은 내가 합니다.</p>
-    </div>
-
-    <ol class="steps">
-      <li>
-        <div>
-          <h4>클로드 가입</h4>
-          <p>claude.ai에서 계정을 만듭니다. 무료 요금제로 됩니다.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h4>미리보기 열기</h4>
-          <p>홈택스나 손택스 앱에 로그인하고, 검색창에 ‘연말정산 미리보기’를 검색하세요.</p>
-          <p class="tiny">메뉴 이름은 홈택스 개편에 따라 조금 다를 수 있어요. 미리보기는 12월 18일까지 열립니다.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h4>숫자 옮겨 적기</h4>
-          <p>예상 총급여, 1~9월 카드 사용액(신용·체크·현금영수증), 예상 결과(환급 또는 추가 납부), 부양가족, 올해 낸 것.</p>
-          <p class="tiny">모르는 칸은 ‘모름’이라고 쓰면 됩니다. 클로드가 지어내지 않고 ‘확인 필요’로 남겨요.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h4>10~12월 예상 지출 적기</h4>
-          <p>남은 석 달 동안 쓸 것 같은 금액을 대략 적어요. 정확하지 않아도 됩니다.</p>
-        </div>
-      </li>
-    </ol>
-
-    <h3 class="sub">그다음 4단계, 총 15분</h3>
-    <table class="tbl">
-      <thead><tr><th>단계</th><th>하는 일 · 걸리는 시간</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>홈택스 미리보기에서 숫자 옮겨 적기 — <b>5분</b></td></tr>
-        <tr><td>2</td><td>클로드 새 채팅에 프롬프트 붙여넣고 [ ] 안을 내 숫자로 바꾸기 — <b>3분</b></td></tr>
-        <tr><td>3</td><td>요약·체크리스트·카드가 만들어지는 동안 기다리기 — <b>1~2분</b></td></tr>
-        <tr><td>4</td><td>카드에서 할 일 체크, 맞벌이 질문은 배우자에게 보내기 — <b>5분</b></td></tr>
-      </tbody>
-    </table>
-
-    <div class="note blue">
-      <span class="label">18일이 지나면</span>
-      미리보기는 18일에 닫힙니다. 그래서 18일 전에 한 번 돌려보고, 카드에 나온 항목을 넣은 뒤 <b>다시 돌려 숫자가 얼마나 바뀌는지</b> 보는 게 핵심이에요. 두 번 돌리는 데 20분이면 됩니다.
-    </div>
-  </div>
-</section>
-
-<!-- 3 PROMPT -->
-<section class="sec alt" id="prompt">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">03 — 프롬프트</div>
-      <h2 class="title">이거 하나면 됩니다</h2>
-      <p class="sec-lead">클로드 새 채팅에 붙여넣고, <b>[ ] 안만</b> 내 숫자로 바꾸세요. 세무 조언은 빼고 정리만 시키는 프롬프트입니다.</p>
-    </div>
-
-    <div class="prompt">
-      <div class="prompt-top"><span>MAIN PROMPT · 연말정산 정리</span><button class="copy" data-copy="p1">복사</button></div>
-      <pre id="p1">너는 내 연말정산 정리 도우미야. 세무 조언이 아니라 정리만 해 줘.
+<!-- 숨긴 원본 프롬프트 (위 버튼이 복사하는 본문) -->
+<pre id="p1" class="sr-only" aria-hidden="true">너는 내 연말정산 정리 도우미야. 세무 조언이 아니라 정리만 해 줘.
 아래는 홈택스 '연말정산 미리보기' 결과야. 주민번호·회사명·이름은 빼고 숫자만 적었어.
 
 [내 숫자]
@@ -469,10 +403,153 @@
 5. 마지막 줄: "참고용 정리예요. 최종 금액은 홈택스·회사 안내로 확인하세요."
 6. 위 내용을 휴대폰 한 장짜리 카드로 만들어 줘(클로드는 아티팩트로). 맨 위에 '미리보기 마감 12/18', 체크박스는 누르면 체크되게. 색은 배경 #F0EEE9, 요약·체크 #00666C, 마감 표시 #EC935E, 흰 카드에 검정 두꺼운 그림자, 글자 #141414. 파란색·보라색 그라데이션은 쓰지 마.
 모르는 숫자는 지어내지 말고 '확인 필요'라고 써 줘.</pre>
+
+<!-- 목차 = 로드맵 (한 번만 · 준비 → 세팅 → 사용) -->
+<div class="toc" id="toc">
+  <div class="wrap">
+    <span class="toc-cap">로드맵</span>
+    <nav class="road" aria-label="준비 · 세팅 · 사용 로드맵">
+      <div class="road-step">
+        <a class="road-top" href="#ready"><span class="road-no">01</span><span class="road-name">준비</span></a>
+        <div class="road-links"><a href="#ready">준비물</a><a href="#privacy">내 정보</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#setup"><span class="road-no">02</span><span class="road-name">세팅</span></a>
+        <div class="road-links"><a href="#setup">15분 순서</a><a href="#paste">복붙</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#card"><span class="road-no">03</span><span class="road-name">사용</span></a>
+        <div class="road-links"><a href="#card">카드</a><a href="#fix">다시 정리</a><a href="#faq">FAQ</a></div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- 1 READY -->
+<section class="sec" id="ready">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 1</em><i>·</i>준비</span>
+      <h2 class="title">미리보기는 12월 18일까지,<br />바꿀 수 있는 건 12월 31일까지</h2>
+      <p class="sec-lead">1월엔 결과를 확인할 수만 있어요. 남은 지출을 바꿀 수 있는 건 12월 31일까지고, 그 판단을 하려면 미리보기를 12월 18일까지 봐야 합니다.</p>
     </div>
 
-    <div class="body narrow" style="max-width:none">
-      <p><b>[ ] 안만 바꾸면 됩니다.</b> 예시 그대로 두면 클로드가 먼저 내 숫자를 물어봐요. 챗GPT에서도 되지만, 누르면 체크되는 카드는 클로드에서 가장 잘 나옵니다.</p>
+    <div class="body">
+      <table class="tbl">
+        <thead><tr><th>준비물</th><th>왜 필요한지</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>클로드 계정<small>무료 요금제로 충분</small></td>
+            <td>숫자 정리와 카드 만들기를 한 번에 해요. 카드(아티팩트)도 무료 요금제로 충분합니다.</td>
+          </tr>
+          <tr>
+            <td>홈택스 미리보기 결과<small>홈택스 또는 손택스 앱</small></td>
+            <td>프롬프트에 넣을 숫자예요. 로그인해서 검색창에 ‘연말정산 미리보기’를 찾으면 됩니다.</td>
+          </tr>
+          <tr>
+            <td>올해 낸 것 메모<small>모르면 ‘모름’</small></td>
+            <td>월세·의료비·교육비·연금저축·IRP·기부금이에요. 모르는 칸은 ‘모름’이라고 쓰면 클로드가 ‘확인 필요’로 표시합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub" id="privacy">먼저, 내 정보 지키기</h3>
+      <ul class="check rich" id="privacy-check">
+        <li><i class="box"></i><span><b>주민등록번호·회사 이름·내 이름·가족 이름은 넣지 않아요</b><i>프롬프트에는 숫자만 있으면 충분합니다.</i></span></li>
+        <li><i class="box"></i><span><b>홈택스 화면을 통째로 캡처하지 않아요</b><i>필요한 숫자만 옮겨 적으세요. 캡처에 이름과 주민번호가 같이 찍힙니다.</i></span></li>
+        <li><i class="box"></i><span><b>만든 카드를 보여줄 땐 한 번 더 생각해요</b><i>누군가에게 보여줄 때는 금액이 그대로 보인다는 점을 기억하세요.</i></span></li>
+      </ul>
+
+      <div class="note blue">
+        <span class="label">이게 제일 중요해요</span>
+        카드는 남에게 보여주려고 만드는 게 아니라, 12월에 뭘 할지 정하려고 만드는 거예요. <b>숫자만 옮겨 적으면 충분하고, 그게 더 안전합니다.</b>
+      </div>
+
+      <h3 class="sub" id="diagnose">시작하기 전, 10초 자가진단</h3>
+      <ul class="check" id="check">
+        <li><i class="box"></i><span>클로드 계정이 있다 (없으면 2분이면 만들어요)</span></li>
+        <li><i class="box"></i><span>홈택스 미리보기 결과를 볼 수 있다</span></li>
+        <li><i class="box"></i><span>오늘 15분을 낼 수 있다</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2 SETUP -->
+<section class="sec alt" id="setup">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 2</em><i>·</i>세팅</span>
+      <h2 class="title">준비는 10분, 옮겨 적는 게 전부예요</h2>
+      <p class="sec-lead">미리보기 화면에서 숫자 몇 개만 옮겨 적으면 됩니다. 계산은 클로드가 하고, 판단은 내가 합니다.</p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <div>
+          <h4>클로드 가입<em>2분</em></h4>
+          <p>claude.ai에서 계정을 만듭니다. 무료 요금제로 됩니다.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>미리보기 열기<em>2분</em></h4>
+          <p>홈택스나 손택스 앱에 로그인하고, 검색창에 ‘연말정산 미리보기’를 검색하세요.</p>
+          <p class="tiny">메뉴 이름은 홈택스 개편에 따라 조금 다를 수 있어요. 미리보기는 12월 18일까지 열립니다.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>숫자 옮겨 적기<em>5분</em></h4>
+          <p>예상 총급여, 1~9월 카드 사용액(신용·체크·현금영수증), 예상 결과(환급 또는 추가 납부), 부양가족, 올해 낸 것.</p>
+          <p class="tiny">모르는 칸은 ‘모름’이라고 쓰면 됩니다. 클로드가 지어내지 않고 ‘확인 필요’로 남겨요.</p>
+        </div>
+      </li>
+      <li id="paste">
+        <div>
+          <h4>프롬프트 붙여넣기<em>3분</em></h4>
+          <p>클로드 새 채팅에 붙여넣고, <b>[ ] 안만</b> 내 숫자로 바꾸세요. 세무 조언은 빼고 정리만 시키는 프롬프트입니다.</p>
+          <details class="peek">
+            <summary>프롬프트 내용 보기 <span>[ ] 안만 바꿔서 쓰세요</span></summary>
+            <div class="prompt">
+              <div class="prompt-top"><span>MAIN PROMPT · 연말정산 정리</span><button class="copy" data-copy="p2">복사</button></div>
+              <pre id="p2">너는 내 연말정산 정리 도우미야. 세무 조언이 아니라 정리만 해 줘.
+아래는 홈택스 '연말정산 미리보기' 결과야. 주민번호·회사명·이름은 빼고 숫자만 적었어.
+
+[내 숫자]
+예상 총급여: [예: 5,800만 원]
+1~9월 카드 사용액: [예: 신용 1,100만 / 체크 400만 / 현금영수증 150만]
+10~12월 예상 지출: [예: 450만]
+예상 결과: [예: 추가 납부 18만 원]
+부양가족: [예: 배우자 맞벌이, 자녀 1명 만 6세]
+올해 낸 것: [예: 월세 없음 / 의료비 120만 / 교육비 모름 / 연금저축·IRP 없음 / 기부금 없음]
+[ ] 칸이 비어 있거나 예시 그대로면, 정리하기 전에 내 숫자를 먼저 물어봐줘.
+
+1. 예상 결과를 한 줄로 요약해 줘.
+2. 남은 기간(12월 31일까지) 할 수 있는 것만 체크리스트로 만들어 줘. 효과가 큰 순서로, 각 줄에 '왜'를 한 줄씩.
+3. 2026년 바뀐 항목(9세 미만·초2 이하 예체능 학원비, 자녀 수에 따른 카드 한도, 고향사랑기부, 맞벌이 월세 공제) 중 나에게 해당하는 것만 골라 줘.
+4. 맞벌이라면 '누가 공제받는 게 나은지' 확인할 질문 3개를 줘. 확정하지 말고 질문으로.
+5. 마지막 줄: "참고용 정리예요. 최종 금액은 홈택스·회사 안내로 확인하세요."
+6. 위 내용을 휴대폰 한 장짜리 카드로 만들어 줘(클로드는 아티팩트로). 맨 위에 '미리보기 마감 12/18', 체크박스는 누르면 체크되게. 색은 배경 #F0EEE9, 요약·체크 #00666C, 마감 표시 #EC935E, 흰 카드에 검정 두꺼운 그림자, 글자 #141414. 파란색·보라색 그라데이션은 쓰지 마.
+모르는 숫자는 지어내지 말고 '확인 필요'라고 써 줘.</pre>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>기다리기<em>2분</em></h4>
+          <p>요약·체크리스트·카드가 만들어지는 동안 채팅을 멈추거나 새로 고치지 마세요.</p>
+          <p class="tiny">예시 숫자가 그대로면 클로드가 먼저 내 숫자를 물어봅니다. 그때 답해도 늦지 않아요.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="note blue">
+      <span class="label">18일이 지나면</span>
+      미리보기는 18일에 닫힙니다. 그래서 18일 전에 한 번 돌려보고, 카드에 나온 항목을 넣은 뒤 <b>다시 돌려 숫자가 얼마나 바뀌는지</b> 보는 게 핵심이에요. 두 번 돌리는 데 20분이면 됩니다.
     </div>
 
     <div class="note">
@@ -483,12 +560,12 @@
   </div>
 </section>
 
-<!-- 4 CARD -->
+<!-- 3 CARD -->
 <section class="sec" id="card">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-no">04 — 이렇게 나와요</div>
-      <h2 class="title">카드 한 장에<br />다섯 줄이 나옵니다</h2>
+      <span class="step-tag"><em>STEP 3</em><i>·</i>사용</span>
+      <h2 class="title">카드 한 장에 다섯 줄이 나옵니다</h2>
       <p class="sec-lead">요약부터 맞벌이 질문까지 순서대로 나와요. 카드 맨 위에는 미리보기 마감일이 붙습니다.</p>
     </div>
 
@@ -518,23 +595,22 @@
   </div>
 </section>
 
-<!-- 5 FIX -->
+<!-- 4 FIX -->
 <section class="sec alt" id="fix">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-no">05 — 다시 정리 · 고치기</div>
-      <h2 class="title">숫자가 바뀌면<br />다시 돌리면 됩니다</h2>
+      <h2 class="title">숫자가 바뀌면 다시 돌리면 됩니다</h2>
       <p class="sec-lead">“연금저축 100만 원 넣으면?” 같은 계산을 미리 해볼 수 있어요. 새 채팅 말고 같은 채팅에서 이어서 물어보세요.</p>
     </div>
 
     <div class="prompt">
-      <div class="prompt-top"><span>RE-RUN PROMPT · 바꾼 뒤 다시 정리</span><button class="copy" data-copy="p2">복사</button></div>
-      <pre id="p2">위 연말정산 정리에서 내가 [예: 연금저축 100만 원 납입]을 했다고 치면,
+      <div class="prompt-top"><span>RE-RUN PROMPT · 바꾼 뒤 다시 정리</span><button class="copy" data-copy="p3">복사</button></div>
+      <pre id="p3">위 연말정산 정리에서 내가 [예: 연금저축 100만 원 납입]을 했다고 치면,
 예상 결과가 대략 어떻게 바뀌는지 다시 정리해서 카드를 고쳐줘.
 모르는 숫자는 지어내지 말고 '확인 필요'라고 써 줘.</pre>
     </div>
 
-    <div class="body narrow" style="max-width:none">
+    <div class="body">
       <p>[ ] 안에 넣어보고 싶은 항목을 적으면 됩니다. 실제로 납입하기 전에 숫자만 먼저 확인하는 용도예요.</p>
     </div>
 
@@ -556,42 +632,41 @@
   </div>
 </section>
 
-<!-- 6 FAQ -->
+<!-- 5 FAQ -->
 <section class="sec" id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-no">06 — 자주 묻는 질문</div>
-      <h2 class="title">여기까지 해봤는데<br />안 되는 것들</h2>
+      <h2 class="title">여기까지 했는데 안 될 때</h2>
       <p class="sec-lead">DM으로 가장 많이 받은 순서입니다.</p>
     </div>
 
     <div class="faq">
-      <details open>
+      <details class="faq-item" open>
         <summary>홈택스 미리보기는 어디서 보나요?</summary>
         <div class="answer">
           <p>홈택스나 손택스 앱에 로그인한 뒤 검색창에 ‘연말정산 미리보기’를 검색하면 나와요. 메뉴 이름은 홈택스 개편에 따라 조금 다를 수 있습니다.</p>
         </div>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>클로드가 정리한 금액이 정확한가요?</summary>
         <div class="answer">
           <p>아니요, <b>참고용</b>이에요. 클로드는 내가 넣은 숫자로 대략 정리합니다. 숫자는 홈택스 미리보기로 다시 확인하고, 최종 금액은 회사 연말정산 결과로 확인하세요.</p>
         </div>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>맞벌이가 아니면요?</summary>
         <div class="answer">
           <p>4번 질문은 건너뛰면 돼요. 프롬프트에서 4번 줄을 지워도 괜찮습니다.</p>
         </div>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>'사용량 한도에 도달했다'고 떠요</summary>
         <div class="answer">
           <p>무료 요금제는 5시간마다 쓸 수 있는 양이 정해져 있어요. 시간이 지나면 다시 풀립니다.</p>
           <p>한 채팅에서 정리와 수정을 끝내면 덜 씁니다. 카드 고치기를 새 채팅에서 반복하면 숫자를 처음부터 다시 넣어야 해서 한도가 금방 찹니다.</p>
         </div>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>챗GPT로도 되나요?</summary>
         <div class="answer">
           <p>프롬프트는 챗GPT에서도 그대로 써요. 다만 누르면 체크되는 카드 화면은 클로드(아티팩트)에서 가장 잘 나옵니다. 챗GPT에서는 글로 정리될 수 있어요.</p>
@@ -623,17 +698,18 @@
 
 <script>
 (function(){
-  // copy buttons
-  document.querySelectorAll('.copy').forEach(function(btn){
+  // copy buttons (본문 텍스트를 그대로 복사 — 숨김 프롬프트도 동작)
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.dataset.label = btn.textContent;
     btn.addEventListener('click', function(){
       var el = document.getElementById(btn.dataset.copy);
       if(!el) return;
-      var text = el.innerText;
+      var text = (el.textContent || '').trim();
       var done = function(){
         btn.textContent = '복사됐어요 ✓';
         btn.classList.add('done');
         clearTimeout(btn._t);
-        btn._t = setTimeout(function(){ btn.textContent='복사'; btn.classList.remove('done'); }, 2000);
+        btn._t = setTimeout(function(){ btn.textContent = btn.dataset.label; btn.classList.remove('done'); }, 2000);
       };
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
