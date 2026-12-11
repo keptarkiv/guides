@@ -5,26 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>[P001] 나만의 Life OS 만들기 — 클로드 + 노션</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d1d1f'/%3E%3C/svg%3E">
-<meta name="description" content="머릿속 할 일을 노션으로 꺼내 놓는 5분 세팅. 클로드가 페이지를 직접 지어줍니다." />
+<meta name="description" content="머릿속 할 일을 노션으로 꺼내 놓는 15분 세팅. 클로드가 페이지를 직접 지어줍니다." />
 <style>
-  @font-face{font-family:Pretendard;src:url(assets/fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-  @font-face{font-family:Pretendard;src:url(assets/fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-  @font-face{font-family:Pretendard;src:url(assets/fonts/Pretendard-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
-  @font-face{font-family:Pretendard;src:url(assets/fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(./assets/fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(./assets/fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(./assets/fonts/Pretendard-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(./assets/fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 
   :root{
     --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --faint:#86868b;
     --bg:#ffffff; --soft:#f5f5f7; --soft-2:#fafafa; --line:#e6e6eb;
     --blue:#0071e3; --blue-soft:#eaf3ff;
-    --r-lg:28px; --r-md:20px; --r-sm:12px;
-    --shadow:0 1px 2px rgba(0,0,0,.04), 0 12px 40px rgba(0,0,0,.05);
+    --r-lg:26px; --r-md:18px; --r-sm:12px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth; scroll-padding-top:86px}
+  html{scroll-behavior:smooth; scroll-padding-top:66px}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-    font-size:17px; line-height:1.72; letter-spacing:-0.012em;
+    font-size:16.5px; line-height:1.7; letter-spacing:-0.012em;
     word-break:keep-all; overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;
   }
@@ -32,209 +31,286 @@
   a{color:inherit; text-decoration:none}
   .wrap{width:100%; max-width:980px; margin:0 auto; padding:0 24px}
   .narrow{max-width:760px}
-
-  /* ── top bar ── */
-  .bar{
-    position:sticky; top:0; z-index:50; height:58px; display:flex; align-items:center;
-    background:rgba(255,255,255,.72); backdrop-filter:saturate(180%) blur(20px);
-    -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.07);
-  }
-  .bar .wrap{display:flex; align-items:center; gap:22px}
-  .brand{font-size:14px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap}
-  .brand span{color:var(--faint); font-weight:400}
-  .nav{display:flex; gap:18px; overflow:auto; scrollbar-width:none; font-size:13px; color:var(--muted)}
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{white-space:nowrap; padding:4px 0; border-bottom:1px solid transparent}
-  .nav a:hover{color:var(--ink); border-color:var(--ink)}
-
-  /* ── hero ── */
-  .hero{padding:84px 0 56px}
-  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center}
-  .eyebrow{font-size:12.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
-  h1{
-    margin:16px 0 20px; font-size:clamp(42px,6.4vw,74px); line-height:1.04;
-    letter-spacing:-0.045em; font-weight:700;
-  }
-  .hero p.lead{font-size:clamp(17px,2vw,21px); line-height:1.6; color:var(--ink-2); margin:0 0 26px; max-width:34ch; letter-spacing:-0.02em}
-  .meta{display:flex; flex-wrap:wrap; gap:8px}
-  .chip{font-size:12.5px; color:var(--muted); background:var(--soft); border-radius:999px; padding:6px 12px}
-  .hero-art{position:relative; display:flex; justify-content:center}
-  .hero-art::before{
-    content:""; position:absolute; inset:-6% -2% -4% -2%; border-radius:50%;
-    background:radial-gradient(circle at 52% 42%, #eef4ff 0%, #f7f7fa 46%, rgba(255,255,255,0) 72%);
-    filter:blur(2px);
-  }
-  .hero-art img{position:relative; width:min(100%,360px); filter:drop-shadow(0 22px 34px rgba(40,60,90,.14))}
-
-  /* ── intro ── */
-  .intro{padding:8px 0 64px}
-  .intro-card{
-    background:var(--soft-2); border:1px solid var(--line); border-radius:var(--r-lg);
-    padding:38px clamp(22px,4vw,44px);
-  }
-  .intro-card p{margin:0 0 14px; color:var(--ink-2)}
-  .intro-card p:last-child{margin-bottom:0}
-  .intro-card .hi{font-weight:600; color:var(--ink)}
-  .sign{display:flex; align-items:center; gap:12px; margin-top:22px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; color:var(--muted)}
-  .sign img{width:34px; height:34px; object-fit:contain}
-
-  /* ── toc ── */
-  .toc{padding:0 0 76px}
-  .toc-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:18px}
-  .toc h2{font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin:0}
-  .toc ol{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:2px 28px}
-  .toc li a{
-    display:flex; gap:14px; align-items:baseline; padding:13px 2px; border-bottom:1px solid var(--line);
-    font-size:15.5px; color:var(--ink-2); transition:color .15s;
-  }
-  .toc li a:hover{color:var(--blue)}
-  .toc .no{font-size:12px; font-weight:600; color:var(--faint); min-width:14px}
-  .toc .tag{margin-left:auto; font-size:11.5px; color:var(--faint)}
-
-  /* ── sections ── */
-  section.sec{padding:76px 0; border-top:1px solid var(--line)}
-  section.sec.alt{background:var(--soft)}
-  section.sec.alt + section.sec{border-top:none}
-  .sec-head{margin-bottom:34px}
-  .sec-no{font-size:12.5px; font-weight:600; color:var(--faint); letter-spacing:.08em}
-  h2.title{font-size:clamp(27px,3.6vw,40px); line-height:1.2; letter-spacing:-0.035em; margin:10px 0 14px; font-weight:700}
-  .sec-lead{font-size:17.5px; color:var(--ink-2); margin:0; max-width:62ch}
-  h3.sub{font-size:15px; font-weight:600; letter-spacing:-0.01em; margin:46px 0 14px; color:var(--ink)}
-  p{margin:0 0 18px}
   .body p{color:var(--ink-2)}
-  .body strong{color:var(--ink); font-weight:600}
+  .body strong,.body b{color:var(--ink); font-weight:600}
   .k{background:linear-gradient(transparent 62%, #dcebff 62%); font-weight:600; color:var(--ink)}
   .nw{white-space:nowrap}
 
-  /* table */
-  .tbl{width:100%; border-collapse:collapse; margin:8px 0 10px; font-size:15.5px}
-  .tbl th{
-    text-align:left; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint);
-    font-weight:600; padding:0 0 12px; border-bottom:1px solid var(--ink);
+  /* ── top bar ── */
+  .bar{
+    position:sticky; top:0; z-index:50; height:52px; display:flex; align-items:center;
+    background:rgba(255,255,255,.78); backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.07);
   }
-  .tbl td{padding:20px 16px 20px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2); line-height:1.66}
+  .bar .wrap{display:flex; align-items:center; gap:14px}
+  .brand{font-size:13.5px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap}
+  .brand span{color:var(--faint); font-weight:400}
+
+  /* ── hero : 제목(왼쪽) + 캐릭터(오른쪽) 같은 줄 ── */
+  .hero{padding:46px 0 30px}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(12px,3vw,48px); align-items:center}
+  .eyebrow{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
+  h1{
+    margin:10px 0 14px; font-size:clamp(23px,5.2vw,64px); line-height:1.06;
+    letter-spacing:-0.045em; font-weight:700;
+  }
+  .hero p.lead{font-size:clamp(14px,1.5vw,19px); line-height:1.58; color:var(--ink-2); margin:0; max-width:36ch; letter-spacing:-0.02em}
+  .meta-line{font-size:11.5px; color:var(--faint); margin:10px 0 0; letter-spacing:0}
+  .hero-art{position:relative; display:flex; justify-content:center}
+  .hero-art::before{
+    content:""; position:absolute; inset:-8% -4% -6% -4%; border-radius:50%;
+    background:radial-gradient(circle at 52% 42%, #eef4ff 0%, #f7f7fa 46%, rgba(255,255,255,0) 72%);
+    filter:blur(2px);
+  }
+  .hero-art img{position:relative; width:clamp(88px,24vw,330px); filter:drop-shadow(0 20px 30px rgba(40,60,90,.13))}
+
+  /* ── 간단 인사박스 ── */
+  .hello{padding:0 0 0}
+  .hello-card{
+    background:var(--soft-2); border:1px solid var(--line); border-radius:var(--r-lg);
+    padding:clamp(16px,2.4vw,30px) clamp(18px,3.2vw,38px);
+  }
+  .hello-card p{margin:0 0 9px; color:var(--ink-2); font-size:clamp(14px,1.1vw,15.5px); line-height:1.65}
+  .hello-card p:last-child{margin-bottom:0}
+  .hello-card b{color:var(--ink); font-weight:600}
+  .sign{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px; color:var(--faint); line-height:1}
+  .sign img{width:24px; height:24px; object-fit:contain}
+
+  /* ── ⚡️ 바로 복붙 (내용 숨김 · 버튼만) ── */
+  .quick-wrap{padding:16px 0 0}
+  .quick{
+    background:var(--ink); color:#fff; border-radius:var(--r-lg);
+    padding:clamp(18px,2.6vw,26px) clamp(18px,3vw,30px);
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+  }
+  .quick-eyebrow{font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:6px}
+  .quick-title{font-size:clamp(19px,2.4vw,24px); font-weight:700; letter-spacing:-0.03em; margin:0 0 5px; line-height:1.25}
+  .quick p{margin:0; font-size:clamp(13.5px,1.1vw,14.5px); line-height:1.55; color:rgba(255,255,255,.72)}
+  .quick-btn{
+    appearance:none; border:0; cursor:pointer; flex:0 0 auto;
+    font:inherit; font-size:15px; font-weight:600; letter-spacing:-0.01em;
+    color:var(--ink); background:#fff; border-radius:999px; padding:14px 22px;
+    transition:transform .15s, background .15s, color .15s; white-space:nowrap;
+  }
+  .quick-btn:hover{transform:translateY(-1px)}
+  .quick-btn.done{background:#34c759; color:#fff}
+  .quick-note{margin:9px 2px 0; font-size:12px; color:var(--faint)}
+  .quick-note a{color:var(--muted); border-bottom:1px solid var(--line)}
+
+  /* ── 로드맵 목차 (한 번만 · 준비 → 세팅 → 사용) ── */
+  .toc{padding:24px 0 30px}
+  .toc-cap{display:block; font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); margin:0 0 10px}
+  .road{display:grid; align-items:stretch; grid-template-columns:1fr 36px 1fr 36px 1fr}
+  .road-step{
+    min-width:0; display:flex; flex-direction:column; gap:7px;
+    border:1px solid var(--line); border-radius:16px; background:#fff;
+    padding:14px 16px 15px; transition:border-color .18s, box-shadow .18s;
+  }
+  .road-step:hover{border-color:#d5d5da; box-shadow:0 8px 20px rgba(0,0,0,.045)}
+  .road-top{display:flex; align-items:baseline; gap:8px; min-width:0}
+  .road-no{font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--blue); font-variant-numeric:tabular-nums}
+  .road-name{font-size:16px; font-weight:600; letter-spacing:-0.025em; color:var(--ink); white-space:nowrap}
+  .road-links{display:flex; flex-wrap:wrap; align-items:baseline; row-gap:1px; font-size:12.5px; line-height:1.5; letter-spacing:-0.012em}
+  .road-links a{color:var(--muted); transition:color .15s; white-space:nowrap}
+  .road-links a:hover{color:var(--ink)}
+  .road-links a:not(:last-child)::after{content:"·"; color:#c7c7cc; margin:0 6px; font-weight:400}
+  .road-arrow{display:flex; align-items:center; justify-content:center; color:#b4b4bb; font-size:13px; line-height:1}
+
+  /* ── 챕터 배지 (큰 흐름이 바뀌는 3곳에만) ── */
+  .step-tag{
+    display:inline-flex; align-items:center; gap:7px; margin:0 0 13px;
+    padding:6px 12px 6px 11px; border-radius:999px;
+    background:#fff; border:1px solid var(--line);
+    font-size:11.5px; font-weight:600; letter-spacing:-0.005em; color:var(--ink-2); line-height:1;
+  }
+  .step-tag em{font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.11em; color:var(--blue)}
+  .step-tag i{font-style:normal; color:#c7c7cc; font-weight:400}
+
+  /* ── sections ── */
+  section.sec{padding:54px 0; border-top:1px solid var(--line)}
+  section.sec.alt{background:var(--soft)}
+  .sec-head{margin-bottom:26px}
+  h2.title{font-size:clamp(24px,3.2vw,36px); line-height:1.22; letter-spacing:-0.035em; margin:0 0 12px; font-weight:700}
+  .sec-lead{font-size:16px; color:var(--ink-2); margin:0; max-width:62ch}
+  h3.sub{font-size:14.5px; font-weight:600; letter-spacing:-0.01em; margin:34px 0 10px; color:var(--ink)}
+  p{margin:0 0 16px}
+
+  /* table */
+  .tbl{width:100%; border-collapse:collapse; margin:6px 0 8px; font-size:15.5px}
+  .tbl th{
+    text-align:left; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint);
+    font-weight:600; padding:0 0 10px; border-bottom:1px solid var(--ink);
+  }
+  .tbl td{padding:16px 16px 16px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2); line-height:1.64}
   .tbl td:first-child{width:31%; color:var(--ink); font-weight:600; padding-right:24px}
-  .tbl td:first-child small{display:block; font-weight:400; font-size:12.5px; color:var(--faint); margin-top:5px; letter-spacing:0}
+  .tbl td:first-child small{display:block; font-weight:400; font-size:12px; color:var(--faint); margin-top:4px; letter-spacing:0}
   .tbl tr:last-child td{border-bottom:none}
-  .tbl .say{color:var(--ink); font-weight:500; quotes:"“" "”"}
+  .tbl .say{color:var(--ink); font-weight:500}
 
   /* callout */
   .note{
-    background:var(--soft); border-radius:var(--r-md); padding:22px 24px 22px 26px;
-    margin:22px 0; font-size:15px; line-height:1.7; color:var(--ink-2); position:relative;
+    background:var(--soft); border-radius:var(--r-md); padding:18px 22px 18px 24px;
+    margin:20px 0; font-size:14.5px; line-height:1.68; color:var(--ink-2);
   }
   .note.blue{background:var(--blue-soft)}
   .note b{color:var(--ink)}
-  .note .label{display:block; font-size:11.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin-bottom:7px}
+  .note .label{display:block; font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin-bottom:6px}
+  .note p{margin:0 0 8px}
   .note p:last-child{margin-bottom:0}
 
   /* steps */
-  .steps{counter-reset:s; list-style:none; margin:6px 0 0; padding:0}
-  .steps li{counter-increment:s; display:grid; grid-template-columns:38px 1fr; gap:16px; padding:18px 0; border-bottom:1px solid var(--line)}
+  .steps{counter-reset:s; list-style:none; margin:4px 0 0; padding:0}
+  .steps li{counter-increment:s; display:grid; grid-template-columns:34px 1fr; gap:14px; padding:16px 0; border-bottom:1px solid var(--line)}
   .steps li:last-child{border-bottom:none}
   .steps li::before{
-    content:counter(s); width:26px; height:26px; border-radius:50%; background:var(--ink); color:#fff;
-    font-size:12.5px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:3px;
+    content:counter(s); width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff;
+    font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:2px;
   }
-  .steps h4{margin:0 0 4px; font-size:16px; font-weight:600; letter-spacing:-0.015em}
-  .steps p{margin:0; font-size:15px; color:var(--muted); line-height:1.65}
-  .steps .tiny{font-size:13px; color:var(--faint); margin-top:6px}
+  .steps h4{margin:0 0 3px; font-size:15.5px; font-weight:600; letter-spacing:-0.015em}
+  .steps h4 em{font-style:normal; font-weight:500; font-size:12px; color:var(--faint); margin-left:6px}
+  .steps p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.62}
+  .steps .tiny{font-size:13px; color:var(--faint); margin-top:5px}
 
   /* prompt */
-  .prompt-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:6px}
-  .prompt{position:relative; margin:22px 0 10px; background:#1d1d1f; border-radius:var(--r-md); overflow:hidden}
-  .prompt-top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px 12px 18px; border-bottom:1px solid rgba(255,255,255,.09)}
-  .prompt-top span{font-size:12px; color:rgba(255,255,255,.55); letter-spacing:.04em}
+  .prompt-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:4px}
+  .prompt{position:relative; margin:18px 0 8px; background:#1d1d1f; border-radius:var(--r-md); overflow:hidden}
+  .prompt-top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px 10px 16px; border-bottom:1px solid rgba(255,255,255,.09)}
+  .prompt-top span{font-size:11.5px; color:rgba(255,255,255,.55); letter-spacing:.04em}
   .copy{
     appearance:none; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff;
-    font:inherit; font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer;
+    font:inherit; font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer;
     transition:background .15s, border-color .15s, color .15s; white-space:nowrap;
   }
   .copy:hover{background:rgba(255,255,255,.16)}
   .copy.done{background:#fff; color:#1d1d1f; border-color:#fff}
   .prompt pre{
-    margin:0; padding:20px 22px 24px; overflow-x:auto; color:#f2f2f4;
+    margin:0; padding:16px 18px 20px; overflow-x:auto; color:#f2f2f4;
     font-family:"SF Mono",ui-monospace,Menlo,Consolas,"NanumGothicCoding",monospace;
-    font-size:13.2px; line-height:1.85; letter-spacing:0; white-space:pre-wrap; word-break:break-word;
+    font-size:12.8px; line-height:1.8; letter-spacing:0; white-space:pre-wrap; word-break:break-word;
   }
-  .prompt pre .ph{color:#8fc4ff}
+
+  /* invisible prompt (내용은 숨기고 위 버튼이 이 본문을 복사) */
+  .sr-only{
+    position:absolute !important; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+
+  /* prompt peek */
+  .peek{margin:10px 0 0; max-width:640px; border:1px solid var(--line); border-radius:var(--r-md); background:#fff; overflow:hidden}
+  .peek summary{
+    list-style:none; cursor:pointer; position:relative; padding:13px 40px 13px 16px;
+    font-size:13.5px; font-weight:600; color:var(--ink-2);
+  }
+  .peek summary::-webkit-details-marker{display:none}
+  .peek summary::after{
+    content:""; position:absolute; right:18px; top:50%; width:8px; height:8px;
+    border-right:1.5px solid var(--faint); border-bottom:1.5px solid var(--faint);
+    transform:translateY(-70%) rotate(45deg); transition:transform .2s;
+  }
+  .peek[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  .peek summary span{font-weight:400; color:var(--faint); font-size:12.5px; margin-left:6px}
+  .peek .prompt{margin:0; border-radius:0}
+  .peek .prompt-top{border-top:1px solid rgba(255,255,255,.09)}
 
   /* checklist */
-  .check{list-style:none; margin:16px 0 0; padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden}
-  .check li{display:flex; gap:14px; align-items:flex-start; padding:16px 20px; border-bottom:1px solid var(--line); cursor:pointer; background:#fff; transition:background .15s}
+  .check{list-style:none; margin:12px 0 0; padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden}
+  .check li{display:flex; gap:12px; align-items:flex-start; padding:13px 18px; border-bottom:1px solid var(--line); cursor:pointer; background:#fff; transition:background .15s}
   .check li:last-child{border-bottom:none}
   .check li:hover{background:var(--soft-2)}
-  .box{width:20px; height:20px; border-radius:6px; border:1.5px solid #c7c7cc; flex:0 0 auto; margin-top:2px; position:relative; transition:.15s}
+  .box{width:19px; height:19px; border-radius:6px; border:1.5px solid #c7c7cc; flex:0 0 auto; margin-top:2px; position:relative; transition:.15s}
   .check li.on .box{background:var(--ink); border-color:var(--ink)}
-  .check li.on .box::after{content:""; position:absolute; left:6px; top:2.5px; width:5px; height:10px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+  .check li.on .box::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
   .check li.on span{color:var(--faint); text-decoration:line-through}
-  .check span{font-size:15px; color:var(--ink-2); line-height:1.6}
+  .check span{font-size:14.5px; color:var(--ink-2); line-height:1.55}
 
   /* timeline */
-  .day{display:grid; gap:0; border-top:1px solid var(--line)}
-  .day-row{display:grid; grid-template-columns:104px 1fr; gap:24px; padding:22px 0; border-bottom:1px solid var(--line)}
-  .day-row dt{font-size:13px; font-weight:600; color:var(--faint); letter-spacing:.02em; padding-top:2px}
-  .day-row dd{margin:0; font-size:15.5px; color:var(--ink-2); line-height:1.68}
+  .day{display:grid; gap:0; border-top:1px solid var(--line); margin:0}
+  .day-row{display:grid; grid-template-columns:96px 1fr; gap:22px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .day-row dt{font-size:12.5px; font-weight:600; color:var(--faint); letter-spacing:.02em; padding-top:2px}
+  .day-row dd{margin:0; font-size:15px; color:var(--ink-2); line-height:1.64}
   .day-row dd b{color:var(--ink); font-weight:600}
 
   /* faq */
   .faq{border-top:1px solid var(--line)}
-  details{border-bottom:1px solid var(--line)}
-  summary{
-    list-style:none; cursor:pointer; padding:22px 40px 22px 0; position:relative;
-    font-size:16.5px; font-weight:600; letter-spacing:-0.02em; color:var(--ink);
+  details.faq-item{border-bottom:1px solid var(--line)}
+  details.faq-item summary{
+    list-style:none; cursor:pointer; padding:18px 40px 18px 0; position:relative;
+    font-size:16px; font-weight:600; letter-spacing:-0.02em; color:var(--ink);
   }
-  summary::-webkit-details-marker{display:none}
-  summary::after{
-    content:""; position:absolute; right:6px; top:50%; width:11px; height:11px;
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{
+    content:""; position:absolute; right:6px; top:50%; width:10px; height:10px;
     border-right:1.6px solid var(--faint); border-bottom:1.6px solid var(--faint);
     transform:translateY(-70%) rotate(45deg); transition:transform .2s;
   }
-  details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-  details .answer{padding:0 40px 24px 0; font-size:15.3px; color:var(--muted); line-height:1.72}
-  details .answer p{margin:0 0 10px}
-  details .answer p:last-child{margin:0}
+  details.faq-item[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details.faq-item .answer{padding:0 40px 20px 0; font-size:14.8px; color:var(--muted); line-height:1.7}
+  details.faq-item .answer p{margin:0 0 8px}
+  details.faq-item .answer p:last-child{margin:0}
 
   /* closing */
-  .closing{padding:88px 0 96px; border-top:1px solid var(--line); text-align:center}
-  .closing img{width:210px; margin:0 auto 26px; filter:drop-shadow(0 16px 28px rgba(40,60,90,.13))}
-  .closing h2{font-size:clamp(26px,3.4vw,38px); letter-spacing:-0.035em; margin:0 0 18px; font-weight:700}
-  .closing p{color:var(--muted); max-width:52ch; margin:0 auto 16px}
-  .closing .save{display:inline-flex; align-items:center; gap:8px; margin-top:14px; font-size:14px; font-weight:600; color:var(--blue)}
-  footer{padding:30px 0 46px; border-top:1px solid var(--line); font-size:12.5px; color:var(--faint)}
-  footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .closing{padding:64px 0 72px; border-top:1px solid var(--line); text-align:center}
+  .closing img{width:170px; margin:0 auto 22px; filter:drop-shadow(0 16px 26px rgba(40,60,90,.12))}
+  .closing h2{font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.035em; margin:0 0 14px; font-weight:700}
+  .closing p{color:var(--muted); max-width:52ch; margin:0 auto 12px; font-size:15.5px}
+  .closing .save{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:13.5px; font-weight:600; color:var(--blue)}
+  footer{padding:26px 0 40px; border-top:1px solid var(--line); font-size:12px; color:var(--faint)}
+  footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
 
   @media (max-width:860px){
-    .hero{padding:56px 0 34px}
-    .hero-grid{grid-template-columns:1fr; gap:26px}
-    .hero-art{order:-1}
-    .hero-art img{width:min(66%,220px)}
-    .hero p.lead{max-width:none}
-    .toc ol{grid-template-columns:1fr}
-    section.sec{padding:56px 0}
+    .hero{padding:30px 0 20px}
+    .road{grid-template-columns:1fr 22px 1fr 22px 1.2fr}
+    .road-step{padding:12px 13px 13px; border-radius:14px; gap:6px}
+    .road-name{font-size:15px}
+    .road-links{font-size:12px}
+    section.sec{padding:42px 0}
     .tbl td:first-child{width:38%; padding-right:14px}
-    .tbl td{padding:15px 10px 15px 0; font-size:14.5px}
-    .day-row{grid-template-columns:1fr; gap:6px}
+    .tbl td{padding:13px 10px 13px 0; font-size:14.5px}
+    .day-row{grid-template-columns:1fr; gap:4px}
     .day-row dt{padding-top:0}
-    .prompt pre{font-size:12px; line-height:1.76; padding:16px}
+    .prompt pre{font-size:12.2px; line-height:1.74; padding:14px}
     .prompt-grid{grid-template-columns:1fr}
-    .intro-card{padding:26px 20px}
-    .nav{display:none}
+    .quick{flex-direction:column; align-items:flex-start; gap:14px}
+    .quick-btn{width:100%; text-align:center}
   }
   @media (max-width:640px){
     .tbl thead{display:none}
     .tbl, .tbl tbody, .tbl tr, .tbl td{display:block; width:auto}
-    .tbl tr{padding:20px 0; border-bottom:1px solid var(--line)}
+    .tbl tr{padding:15px 0; border-bottom:1px solid var(--line)}
     .tbl tr:last-child{border-bottom:none}
     .tbl td{border:none; padding:0}
-    .tbl td:first-child{width:auto; padding:0 0 6px; font-size:15.5px}
+    .tbl td:first-child{width:auto; padding:0 0 5px; font-size:15px}
     .tbl td:first-child small{margin-top:2px}
-    .tbl td:last-child{color:var(--muted); font-size:15px}
+    .tbl td:last-child{color:var(--muted); font-size:14.5px}
   }
-  @media (max-width:420px){
+  @media (max-width:430px){
     .wrap{padding:0 18px}
     body{font-size:16px}
-    .steps li{grid-template-columns:32px 1fr; gap:12px}
+    html{scroll-padding-top:60px}
+    .bar{height:46px}
+    .toc{padding:18px 0 24px}
+    .road{grid-template-columns:1fr 15px 1fr 15px 1.25fr}
+    .road-step{padding:11px 10px 12px; border-radius:13px; gap:5px}
+    .road-no{font-size:10px; letter-spacing:.04em}
+    .road-name{font-size:14.5px}
+    .road-links{display:grid; grid-template-columns:minmax(0,1fr); row-gap:1px; font-size:10.5px; line-height:1.45; letter-spacing:-0.02em}
+    .road-links a:not(:last-child)::after{content:none}
+    .road-step:last-child .road-links{grid-template-columns:auto minmax(0,1fr); column-gap:6px}
+    .road-arrow{font-size:11px}
+    .step-tag{margin-bottom:11px; padding:5px 10px 5px 9px; gap:6px; font-size:11px}
+    .step-tag em{font-size:9px; letter-spacing:.1em}
+    .hero{padding:18px 0 14px}
+    .hero-art{align-self:start; margin-top:2px}
+    h1{margin:8px 0 10px; font-size:23.5px; line-height:1.08}
+    .hero-grid{gap:12px}
+    .hero-art img{width:100px}
+    .eyebrow{font-size:10.5px}
+    .hero p.lead{font-size:13.5px; line-height:1.55}
+    .meta-line{font-size:11px; margin-top:8px}
+    .steps li{grid-template-columns:30px 1fr; gap:11px}
+    .hello-card{border-radius:22px}
+    .quick{border-radius:22px}
+    .peek{max-width:none}
   }
 </style>
 </head>
@@ -243,177 +319,57 @@
 <header class="bar">
   <div class="wrap">
     <div class="brand">@unprompted.note <span>· 생존치트키 #001</span></div>
-    <nav class="nav">
-      <a href="#ready">시작 전에</a>
-      <a href="#prep">5분 준비</a>
-      <a href="#prompt">메인 프롬프트</a>
-      <a href="#daily">하루 사용법</a>
-      <a href="#weekly">주 1회 정리</a>
-      <a href="#alarm">마감 알림</a>
-      <a href="#fix">고치기</a>
-      <a href="#faq">FAQ</a>
-    </nav>
   </div>
 </header>
 
 <main>
 
-<!-- HERO -->
+<!-- HERO : 제목 왼쪽 + 캐릭터 오른쪽 (같은 줄) -->
 <div class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-txt">
       <div class="eyebrow">Life OS Guide · P001</div>
       <h1>나만의<br />Life OS<br />만들기</h1>
-      <p class="lead">머릿속에 흩어진 할 일을 노션으로 전부 꺼내 놓는 5분 세팅. 페이지는 클로드가 직접 짓습니다.</p>
-      <div class="meta">
-        <span class="chip">클로드 Pro + 노션 무료</span>
-        <span class="chip">준비 5분</span>
-        <span class="chip">읽는 시간 8분</span>
-      </div>
+      <p class="lead">머릿속 할 일을 노션으로 꺼내 놓는 15분 세팅. 페이지는 클로드가 직접 짓습니다.</p>
+      <p class="meta-line">클로드 Pro + 노션 무료 · 세팅 15분</p>
     </div>
     <div class="hero-art">
-      <img src="assets/UPD_A_13_typing.png" alt="안경을 쓰고 노트북으로 작업하는 물방울 캐릭터" />
+      <img src="./assets/UPD_A_13_typing.png" alt="안경을 쓰고 노트북으로 작업하는 물방울 캐릭터" />
     </div>
   </div>
 </div>
 
-<!-- INTRO -->
-<div class="intro">
-  <div class="wrap narrow">
-    <div class="intro-card body">
-      <p class="hi">안녕하세요, @unprompted.note입니다.</p>
-      <p>회사에서는 AX 프로젝트를 운영하고, 집에서는 Home PM으로 일하는 1X년차 연구원이에요.</p>
-      <p>노션에 안 쓰는 페이지가 쌓이는 이른바 <span class="nw">‘정크 노션’이</span> 싫어서, 한 번 열면 바로 쓰게 되는 좋은 자료를 만들려고 계속 고쳐 쓰고 있어요.</p>
-      <p>릴스에서 보신 Life OS 만드는 법, 순서 그대로 정리했습니다. 중간에 막히는 지점은 미리 적어뒀으니 <span class="k">위에서부터 그냥 따라오시면 돼요.</span> DM도 좋아요. 제가 먼저 막혔던 자리들이라 답은 대부분 이 안에 있어요.</p>
+<!-- 간단 인사박스 -->
+<div class="hello">
+  <div class="wrap">
+    <div class="hello-card">
+      <p><b>안녕하세요, @unprompted.note입니다.</b> 릴스에서 보신 Life OS 만드는 법, 순서 그대로 정리했어요.</p>
+      <p>노션에 안 쓰는 페이지가 쌓이는 <span class="nw">‘정크 노션’이</span> 싫어서, 한 번 열면 바로 쓰는 자료를 만들려고 계속 고쳐 쓰고 있어요.</p>
       <div class="sign">
-        <img src="assets/UPD_A_10_front-open.png" alt="" />
+        <img src="./assets/UPD_A_10_front-open.png" alt="" />
         <span>1X년차 연구원 · Home PM</span>
       </div>
     </div>
   </div>
 </div>
 
-<!-- TOC -->
-<div class="toc">
+<!-- ⚡️ 바로 복붙 (내용 숨김 · 복사 버튼만) -->
+<div class="quick-wrap" id="quick">
   <div class="wrap">
-    <div class="toc-head"><h2>목차</h2><span style="font-size:12.5px;color:var(--faint)">누르면 바로 이동해요</span></div>
-    <ol>
-      <li><a href="#ready"><span class="no">0</span>시작 전에 — 뭐가 필요한지<span class="tag">3분</span></a></li>
-      <li><a href="#prep"><span class="no">1</span>5분 준비<span class="tag">5분</span></a></li>
-      <li><a href="#prompt"><span class="no">2</span>메인 프롬프트 하나<span class="tag">복사</span></a></li>
-      <li><a href="#daily"><span class="no">3</span>하루 사용법 — 아침과 밤<span class="tag">읽기</span></a></li>
-      <li><a href="#weekly"><span class="no">4</span>주 1회 정리 프롬프트<span class="tag">복사</span></a></li>
-      <li><a href="#alarm"><span class="no">5</span>마감 알림 받기<span class="tag">10분</span></a></li>
-      <li><a href="#fix"><span class="no">6</span>고치고 싶을 때<span class="tag">복사</span></a></li>
-      <li><a href="#faq"><span class="no">7</span>자주 묻는 질문<span class="tag">Q&amp;A</span></a></li>
-    </ol>
+    <div class="quick">
+      <div>
+        <div class="quick-eyebrow">이미 세팅 끝난 분</div>
+        <h2 class="quick-title">⚡️ 바로 복붙 프롬프트</h2>
+        <p>클로드 Pro와 노션 연결이 끝났다면, 복사해서 [ ] 안만 바꿔 붙여넣으세요.</p>
+      </div>
+      <button class="quick-btn" data-copy="p1">프롬프트 복사하기</button>
+    </div>
+    <p class="quick-note">프롬프트 내용은 아래 <a href="#setup">세팅 순서</a>에서 볼 수 있어요.</p>
   </div>
 </div>
 
-<!-- 0 READY -->
-<section class="sec" id="ready">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">00 — 시작 전에</div>
-      <h2 class="title">먼저 솔직하게,<br />공짜로는 반쯤에서 멈춥니다</h2>
-      <p class="sec-lead">페이지와 데이터베이스를 여러 개 한 번에 만드는 작업이라, 무료 요금제는 중간에 사용량 한도에 걸립니다. 만들다가 멈추면 처음부터 다시 시켜야 하고요.</p>
-    </div>
-
-    <div class="body narrow" style="max-width:none">
-      <table class="tbl">
-        <thead><tr><th>준비물</th><th>왜 필요한지</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>클로드 Pro<small>월 $20 · 연간 결제 시 월 약 $17</small></td>
-            <td>세팅을 한 번에 끝내려면 Pro가 편합니다. 무료로도 시작은 되지만, 도중에 멈추면 흐름이 끊깁니다. <b>언제든 해지</b>되니 한 달만 써보고 정하셔도 됩니다.</td>
-          </tr>
-          <tr>
-            <td>노션 계정<small>무료 요금제로 충분</small></td>
-            <td>Life OS가 살 집입니다. 무료 플랜 기능 범위 내에서 충분합니다.</td>
-          </tr>
-          <tr>
-            <td>클로드에 노션 연결</td>
-            <td>클로드가 노션에 직접 손을 대려면 필요해요. 준비 2번에서 1분이면 끝납니다.</td>
-          </tr>
-          <tr>
-            <td>폰의 노션 앱</td>
-            <td>마감 알림을 폰으로 받으려면 필요해요. 설치할 때 알림 허용까지 눌러두세요.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3 class="sub">시작하기 전, 10초 자가진단</h3>
-      <ul class="check" id="check">
-        <li><i class="box"></i><span>클로드 계정이 있다 (없으면 5분이면 만들어요)</span></li>
-        <li><i class="box"></i><span>노션 계정이 있다 (회사 계정 말고 개인 계정으로)</span></li>
-        <li><i class="box"></i><span>오늘 30분을 낼 수 있다</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 1 PREP -->
-<section class="sec alt" id="prep">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">01 — 준비</div>
-      <h2 class="title">5분 준비, 딱 세 가지</h2>
-      <p class="sec-lead">여기서 제일 많이 하는 실수가 목록을 예쁘게 정리하려는 거예요. 정리는 클로드가 합니다. 지금은 그냥 쏟아내세요.</p>
-    </div>
-
-    <ol class="steps">
-      <li>
-        <div>
-          <h4>클로드 Pro 가입</h4>
-          <p>claude.ai → 요금제 → Pro. 카드 등록까지 1분이면 됩니다.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h4>노션 연결</h4>
-          <p>클로드 설정 → 커넥터(Connectors) → Notion → 연결 → 노션에서 <b>허용</b>.</p>
-          <p class="tiny">허용할 때 페이지를 하나 골라야 해요. 개인 워크스페이스에 빈 페이지 하나 만들어 두고 그걸 허용하면 깔끔합니다. 회사 노션은 권한 문제가 생기니 피하세요.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h4>쏟아낼 목록 준비</h4>
-          <p>메모장을 열고 머릿속 할 일·걱정·하고 싶은 것을 생각나는 대로 적으세요. 한 줄에 하나, 맞춤법 신경 쓰지 마세요.</p>
-          <p class="tiny">분류는 미리 정하지 않아도 됩니다. 적은 내용을 보고 클로드가 알아서 만듭니다. 미리 정리하려고 애쓰면 5분이 30분이 돼요.</p>
-        </div>
-      </li>
-    </ol>
-
-    <h3 class="sub">그다음 4단계, 총 15분</h3>
-    <table class="tbl">
-      <thead><tr><th>단계</th><th>하는 일 · 걸리는 시간</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>클로드 새 채팅에 프롬프트 붙여넣기 — <b>1분</b></td></tr>
-        <tr><td>2</td><td>[ ] 안을 내 내용으로 바꾸기 — <b>5분</b></td></tr>
-        <tr><td>3</td><td>클로드가 노션에 만드는 동안 기다리기 — <b>3~5분</b></td></tr>
-        <tr><td>4</td><td>노션 열어서 확인하고, 고칠 점을 말로 요청 — <b>5분</b></td></tr>
-      </tbody>
-    </table>
-
-    <div class="note blue">
-      <span class="label">기다리는 동안</span>
-      클로드가 만드는 중에 채팅을 멈추거나 새로 고치지 마세요. 중간에 끊으면 페이지가 반쯤 만들어진 채로 남습니다. 그때는 “만들다 만 Life OS 이어서 마저 만들어줘”라고 하면 이어서 합니다.
-    </div>
-  </div>
-</section>
-
-<!-- 2 PROMPT -->
-<section class="sec" id="prompt">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">02 — 메인 프롬프트</div>
-      <h2 class="title">이거 하나면 됩니다</h2>
-      <p class="sec-lead">클로드 새 채팅에 붙여넣고, <b>[ ] 안만</b> 내 상황으로 바꾸세요. 노션 연결만 되어 있으면 클로드가 노션에 직접 만듭니다.</p>
-    </div>
-
-    <div class="prompt">
-      <div class="prompt-top"><span>MAIN PROMPT · Life OS 세팅</span><button class="copy" data-copy="p1">복사</button></div>
-      <pre id="p1">노션에 나만의 Life OS를 만들어줘. 노션 커넥터로 직접 만들어줘.
+<!-- 숨긴 원본 프롬프트 (위 버튼이 복사하는 본문) -->
+<pre id="p1" class="sr-only" aria-hidden="true">노션에 나만의 Life OS를 만들어줘. 노션 커넥터로 직접 만들어줘.
 노션 연결 때 접근을 허용한 페이지 아래에 만들어줘.
 
 [구조]
@@ -438,11 +394,149 @@
 [규칙]
 - 노션 무료 요금제에서 되는 기능만 써줘
 - 다 만들면 페이지 링크와 하루 사용법(아침·저녁)을 3줄로 알려줘</pre>
+
+<!-- 목차 = 로드맵 (한 번만 · 준비 → 세팅 → 사용) -->
+<div class="toc" id="toc">
+  <div class="wrap">
+    <span class="toc-cap">로드맵</span>
+    <nav class="road" aria-label="준비 · 세팅 · 사용 로드맵">
+      <div class="road-step">
+        <a class="road-top" href="#ready"><span class="road-no">01</span><span class="road-name">준비</span></a>
+        <div class="road-links"><a href="#ready">준비물</a><a href="#diagnose">자가진단</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#setup"><span class="road-no">02</span><span class="road-name">세팅</span></a>
+        <div class="road-links"><a href="#setup">15분 세팅 순서</a><a href="#paste">복붙</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#daily"><span class="road-no">03</span><span class="road-name">사용</span></a>
+        <div class="road-links"><a href="#daily">하루 3분</a><a href="#weekly">주 1회</a><a href="#alarm">알림</a><a href="#fix">고치기</a><a href="#faq">FAQ</a></div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- 1 READY -->
+<section class="sec" id="ready">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 1</em><i>·</i>준비</span>
+      <h2 class="title">준비물은 세 가지입니다</h2>
+      <p class="sec-lead">딱 세 가지입니다. 하나라도 없으면 세팅이 중간에 멈춰요.</p>
     </div>
 
-    <div class="body narrow" style="max-width:none">
-      <p><b>[ ] 안만 바꾸면 됩니다.</b> 루틴이 딱히 없으면 비워두세요. 그러면 클로드가 만들기 전에 물어봅니다. 분류를 미리 정해두지 않은 것도 일부러예요. 내가 정한 분류는 결국 안 쓰게 되더라고요.</p>
+    <div class="body">
+      <table class="tbl">
+        <thead><tr><th>준비물</th><th>왜 필요한지</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>클로드 Pro<small>월 $20 · 연간 결제 시 월 약 $17</small></td>
+            <td>세팅을 한 번에 끝내려면 Pro가 편합니다. 무료로도 시작은 되지만, 도중에 멈추면 흐름이 끊깁니다. <b>언제든 해지</b>되니 한 달만 써보고 정하셔도 됩니다.</td>
+          </tr>
+          <tr>
+            <td>노션 계정<small>무료 요금제로 충분</small></td>
+            <td>Life OS가 살 집입니다. 무료 플랜 기능 범위 내에서 충분합니다.</td>
+          </tr>
+          <tr>
+            <td>폰의 노션 앱</td>
+            <td>마감 알림을 폰으로 받으려면 필요해요. 설치할 때 알림 허용까지 눌러두세요.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub" id="diagnose">시작하기 전, 10초 자가진단</h3>
+      <ul class="check" id="check">
+        <li><i class="box"></i><span>클로드 계정이 있다 (없으면 5분이면 만들어요)</span></li>
+        <li><i class="box"></i><span>노션 계정이 있다 (회사 계정 말고 개인 계정으로)</span></li>
+        <li><i class="box"></i><span>오늘 30분을 낼 수 있다</span></li>
+      </ul>
     </div>
+  </div>
+</section>
+
+<!-- 2 SETUP -->
+<section class="sec alt" id="setup">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 2</em><i>·</i>세팅</span>
+      <h2 class="title">세팅은 이 순서로, 15분</h2>
+      <p class="sec-lead">가입하고, 연결하고, 프롬프트 한 번 붙이면 끝입니다. 중간에 끊기지만 않으면 돼요.</p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <div>
+          <h4>클로드 Pro 가입<em>1분</em></h4>
+          <p>claude.ai → 요금제 → Pro. 카드 등록까지 1분이면 됩니다.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>노션 연결<em>1분</em></h4>
+          <p>클로드 설정 → 커넥터(Connectors) → Notion → 연결 → 노션에서 <b>허용</b>.</p>
+          <p class="tiny">허용할 때 페이지를 하나 골라야 해요. 개인 워크스페이스에 빈 페이지 하나 만들어 두고 그걸 허용하면 깔끔합니다. 회사 노션은 권한 문제가 생기니 피하세요.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>쏟아낼 목록 준비<em>5분</em></h4>
+          <p>메모장에 머릿속 할 일·걱정·하고 싶은 것을 한 줄에 하나씩 적으세요. 맞춤법은 신경 쓰지 마세요.</p>
+          <p class="tiny">분류는 미리 정하지 않아도 됩니다. 적은 내용을 보고 클로드가 알아서 만듭니다. 예쁘게 정리하려다 5분이 30분이 돼요.</p>
+        </div>
+      </li>
+      <li id="paste">
+        <div>
+          <h4>프롬프트 붙여넣기<em>2분</em></h4>
+          <p>클로드 새 채팅에 붙여넣고, <b>[ ] 안만</b> 내 상황으로 바꾸세요. 루틴이 없으면 비워두면 클로드가 먼저 물어봅니다.</p>
+          <details class="peek">
+            <summary>프롬프트 내용 보기 <span>[ ] 안만 바꿔서 쓰세요</span></summary>
+            <div class="prompt">
+              <div class="prompt-top"><span>MAIN PROMPT · Life OS 세팅</span><button class="copy" data-copy="p2">복사</button></div>
+              <pre id="p2">노션에 나만의 Life OS를 만들어줘. 노션 커넥터로 직접 만들어줘.
+노션 연결 때 접근을 허용한 페이지 아래에 만들어줘.
+
+[구조]
+페이지 이름: Life OS
+1. 대시보드(맨 위): 이번 주 고른 할 일 3개, 마감 3일 안 남은 할 일, 이번 주 루틴 달성률
+2. 루틴: 데이터베이스. 이름, 요일별 체크, 연속 일수, 이번 주 달성률
+   내 루틴: [예: 물 마시기, 독서]
+   내 루틴 칸이 비어 있거나 예시 그대로면, 만들기 전에 내 루틴을 먼저 물어봐줘.
+3. 할 일(인박스): 데이터베이스. 내용, 분류, 중요도, 마감일, 상태(인박스/이번 주/완료)
+   분류는 정해져 있지 않아. 아래에 쏟아낸 내용을 보고 어울리는 분류 3~5개를 네가 직접 만들어줘.
+4. 리마인드: 마감일이 3일 안으로 다가온 할 일만 모아 보여주는 보기
+   마감일에는 시간까지 넣고, 마감 [1시간] 전에 알림(리마인더)이 오게 켜줘.
+   알림을 직접 켤 수 없으면, 내가 노션에서 켜는 방법을 알려줘.
+
+[머릿속 쏟아내기]
+아래 내용을 할 일 인박스에 모두 넣고, 내용에 맞게 네가 만든 분류로 나눠줘.
+어떤 분류로 나눴는지 마지막에 알려줘.
+고르는 건 내가 할 테니, 이번 주에 하면 좋을 후보 5개만 표시해줘.
+- [생각나는 대로, 한 줄에 하나씩]
+- [예: 보고서 마감, 병원 예약, 세금 서류, 장보기 ...]
+
+[규칙]
+- 노션 무료 요금제에서 되는 기능만 써줘
+- 다 만들면 페이지 링크와 하루 사용법(아침·저녁)을 3줄로 알려줘</pre>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>기다리기<em>3~5분</em></h4>
+          <p>클로드가 노션에 만드는 동안 채팅을 멈추거나 새로 고치지 마세요.</p>
+          <p class="tiny">중간에 끊겨 페이지가 반쯤 남았다면 “만들다 만 Life OS 이어서 마저 만들어줘”라고 하면 이어서 합니다.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>노션에서 확인<em>3분</em></h4>
+          <p>대시보드·루틴·할 일이 생겼는지 보고, 고칠 점은 말로 요청하세요.</p>
+        </div>
+      </li>
+    </ol>
 
     <div class="note">
       <span class="label">막혔을 때</span>
@@ -453,24 +547,24 @@
 </section>
 
 <!-- 3 DAILY -->
-<section class="sec alt" id="daily">
+<section class="sec" id="daily">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-no">03 — 하루 사용법</div>
-      <h2 class="title">만들고 끝내면<br />안 만든 것과 같습니다</h2>
-      <p class="sec-lead">Life OS는 쓰는 시간이 하루 3분이에요. 아침에 보고, 틈틈이 넣고, 밤에 한 번 닫으면 됩니다.</p>
+      <span class="step-tag"><em>STEP 3</em><i>·</i>사용</span>
+      <h2 class="title">쓰는 시간은 하루 3분</h2>
+      <p class="sec-lead">아침에 보고, 틈틈이 넣고, 밤에 한 번 닫으면 됩니다. 만들고 끝내면 안 만든 것과 같아요.</p>
     </div>
 
     <dl class="day">
-      <div class="day-row"><dt>처음 한 번</dt><dd>클로드가 표시한 후보 5개 중 <b>이번 주에 꼭 할 3개</b>를 골라, 할 일에서 상태를 ‘이번 주’로 바꿔요. 그 3개가 대시보드에 뜹니다. 5개를 다 하려고 하면 못 지켜요. 3개가 핵심입니다.</dd></div>
+      <div class="day-row"><dt>처음 한 번</dt><dd>클로드가 표시한 후보 5개 중 <b>이번 주에 꼭 할 3개</b>를 골라, 할 일에서 상태를 ‘이번 주’로 바꿔요. 그 3개가 대시보드에 뜹니다. 5개를 다 하려고 하면 못 지켜요.</dd></div>
       <div class="day-row"><dt>아침</dt><dd>대시보드에서 루틴 체크, 이번 주 고른 할 일 3개 확인. 1분.</dd></div>
       <div class="day-row"><dt>틈틈이</dt><dd>생각나는 건 인박스에 와르르. 정리는 나중에 클로드에게 시키세요. 넣을 때 분류를 고민하지 않는 게 포인트예요.</dd></div>
       <div class="day-row"><dt>밤</dt><dd>루틴 한 칸 채우고, 리마인드 보기로 마감 다가온 것만 훑기. 2분.</dd></div>
-      <div class="day-row"><dt>마감 전</dt><dd>폰으로 노션 알림이 옵니다. 아래 <a href="#alarm" style="color:var(--blue);font-weight:600">마감 알림 받기</a>에서 한 번만 켜두세요.</dd></div>
-      <div class="day-row"><dt>주 1회</dt><dd>클로드에게 인박스 정리를 시키고, 후보 5개 중 3개를 내가 고릅니다. 일요일 밤 10분이면 충분해요.</dd></div>
+      <div class="day-row"><dt>마감 전</dt><dd>폰으로 노션 알림이 옵니다. 아래 <a href="#alarm" style="color:var(--blue);font-weight:600">마감 알림</a>에서 한 번만 켜두세요.</dd></div>
+      <div class="day-row"><dt>주 1회</dt><dd>인박스 정리를 시키고, 후보 5개 중 3개를 내가 고릅니다. 일요일 밤 10분이면 충분해요.</dd></div>
     </dl>
 
-    <div class="note blue" style="margin-top:34px">
+    <div class="note blue" style="margin-top:28px">
       <span class="label">2주 써보고 알게 된 것</span>
       루틴은 3개부터 시작하세요. 저도 처음엔 욕심을 냈다가 지킬 수 있는 개수만 남겼습니다. 물 마시기, 스트레칭, 11시 전에 눕기. <b>지킬 수 있는 개수</b>만 남기면 되고, 나머지는 소원이에요.
     </div>
@@ -478,46 +572,44 @@
 </section>
 
 <!-- 4 WEEKLY -->
-<section class="sec" id="weekly">
+<section class="sec alt" id="weekly">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-no">04 — 주 1회 정리</div>
-      <h2 class="title">일요일 밤 10분,<br />인박스를 비우는 프롬프트</h2>
+      <h2 class="title">일요일 밤 10분, 인박스 비우기</h2>
       <p class="sec-lead">인박스는 원래 더러워야 정상이에요. 일주일에 한 번만 정리하면 됩니다. 고르는 건 클로드가 아니라 내가 합니다.</p>
     </div>
 
     <div class="prompt">
-      <div class="prompt-top"><span>WEEKLY PROMPT · 인박스 정리</span><button class="copy" data-copy="p2">복사</button></div>
-      <pre id="p2">노션 Life OS 인박스를 정리해서 이번 주에 하면 좋을 후보 5개를 골라줘.
+      <div class="prompt-top"><span>WEEKLY PROMPT · 인박스 정리</span><button class="copy" data-copy="p3">복사</button></div>
+      <pre id="p3">노션 Life OS 인박스를 정리해서 이번 주에 하면 좋을 후보 5개를 골라줘.
 고르는 건 내가 할게. 마감일이 가까운 것부터 보여줘.</pre>
     </div>
 
-    <div class="body narrow" style="max-width:none">
+    <div class="body">
       <p>후보 5개를 받으면 3개만 ‘이번 주’로 옮깁니다. 나머지 2개는 다음 주로 넘어가도 괜찮아요. 이 “5개 중 3개”가 이 시스템의 전부라고 봐도 됩니다.</p>
     </div>
   </div>
 </section>
 
 <!-- 5 ALARM -->
-<section class="sec alt" id="alarm">
+<section class="sec" id="alarm">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-no">05 — 마감 알림</div>
-      <h2 class="title">알림이 안 오면<br />대부분 시간이 빠져 있습니다</h2>
+      <h2 class="title">알림이 안 오면 시간이 빠진 경우가 많아요</h2>
       <p class="sec-lead">프롬프트에 알림을 켜 달라고 넣어뒀지만, 클로드가 직접 못 켜는 경우가 있어요. 안 보이면 아래를 한 번만 손으로 켜 주세요.</p>
     </div>
 
     <ol class="steps">
       <li><div><h4>할 일에서 마감이 있는 항목 열기</h4><p>노션 Life OS → 할 일.</p></div></li>
-      <li><div><h4>마감일을 눌러 달력 열고 '시간 포함' 켜기</h4><p>날짜만 있으면 알림이 안 와요. 시간이 있어야 합니다.</p></div></li>
+      <li><div><h4>마감일을 눌러 달력 열고 ‘시간 포함’ 켜기</h4><p>날짜만 있으면 알림이 안 와요. 시간이 있어야 합니다.</p></div></li>
       <li><div><h4>알림(Remind)에서 1시간 전 또는 1일 전 고르기</h4><p>메뉴 이름은 앱 버전에 따라 조금 다를 수 있어요.</p></div></li>
       <li><div><h4>폰 노션 앱 알림 허용 확인</h4><p>폰 설정 → 알림 → Notion → 허용. 여기까지 해두면 정한 시간에 폰으로 옵니다.</p></div></li>
     </ol>
 
     <h3 class="sub">항목이 많으면, 한꺼번에 켜기</h3>
-    <div class="prompt">
-      <div class="prompt-top"><span>ALARM PROMPT · 알림 일괄 설정</span><button class="copy" data-copy="p3">복사</button></div>
-      <pre id="p3">노션 Life OS 할 일에서 마감일이 있는 항목마다, 마감 [1시간] 전에 알림이 오게 켜줘.
+    <div class="prompt" style="margin-top:0">
+      <div class="prompt-top"><span>ALARM PROMPT · 알림 일괄 설정</span><button class="copy" data-copy="p4">복사</button></div>
+      <pre id="p4">노션 Life OS 할 일에서 마감일이 있는 항목마다, 마감 [1시간] 전에 알림이 오게 켜줘.
 직접 켤 수 없으면 내가 노션에서 켜는 방법을 항목별로 짧게 알려줘.</pre>
     </div>
 
@@ -529,12 +621,11 @@
 </section>
 
 <!-- 6 FIX -->
-<section class="sec" id="fix">
+<section class="sec alt" id="fix">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-no">06 — 고치고 싶을 때</div>
-      <h2 class="title">만든 채팅에서<br />그냥 말하면 됩니다</h2>
-      <p class="sec-lead">새 채팅이면 “노션 Life OS 페이지를 찾아서”로 시작하세요. 그 한 줄이 없으면 클로드가 페이지를 못 찾습니다.</p>
+      <h2 class="title">고치고 싶으면 그냥 말하면 됩니다</h2>
+      <p class="sec-lead">만든 채팅에서 이어서 말해도 되고, 새 채팅이면 “노션 Life OS 페이지를 찾아서”로 시작하세요. 그 한 줄이 없으면 클로드가 페이지를 못 찾습니다.</p>
     </div>
 
     <table class="tbl">
@@ -548,27 +639,27 @@
     </table>
 
     <h3 class="sub">그대로 복사해서 쓰는 프롬프트</h3>
-    <p class="body" style="font-size:15px;color:var(--muted)">[ ] 안만 바꿔서 쓰세요. 새 채팅에서도 그대로 됩니다.</p>
+    <p class="body" style="font-size:14.5px;color:var(--muted)">[ ] 안만 바꿔서 쓰세요. 새 채팅에서도 그대로 됩니다.</p>
     <div class="prompt-grid">
 
     <div class="prompt">
-      <div class="prompt-top"><span>루틴 바꾸기</span><button class="copy" data-copy="p4">복사</button></div>
-      <pre id="p4">노션 Life OS 페이지를 찾아서, 루틴에서 [명상] 빼고 [스트레칭] 추가해줘.</pre>
+      <div class="prompt-top"><span>루틴 바꾸기</span><button class="copy" data-copy="p5">복사</button></div>
+      <pre id="p5">노션 Life OS 페이지를 찾아서, 루틴에서 [명상] 빼고 [스트레칭] 추가해줘.</pre>
     </div>
 
     <div class="prompt">
-      <div class="prompt-top"><span>분류 추가하기</span><button class="copy" data-copy="p5">복사</button></div>
-      <pre id="p5">노션 Life OS 페이지를 찾아서, 할 일 분류에 [돈] 칸을 추가하고 [가계부] 관련 항목을 옮겨줘.</pre>
+      <div class="prompt-top"><span>분류 추가하기</span><button class="copy" data-copy="p6">복사</button></div>
+      <pre id="p6">노션 Life OS 페이지를 찾아서, 할 일 분류에 [돈] 칸을 추가하고 [가계부] 관련 항목을 옮겨줘.</pre>
     </div>
 
     <div class="prompt">
-      <div class="prompt-top"><span>대시보드 간단하게</span><button class="copy" data-copy="p6">복사</button></div>
-      <pre id="p6">노션 Life OS 페이지를 찾아서, 대시보드는 오늘 할 일 3개랑 루틴만 남기고 정리해줘.</pre>
+      <div class="prompt-top"><span>대시보드 간단하게</span><button class="copy" data-copy="p7">복사</button></div>
+      <pre id="p7">노션 Life OS 페이지를 찾아서, 대시보드는 오늘 할 일 3개랑 루틴만 남기고 정리해줘.</pre>
     </div>
 
     <div class="prompt">
-      <div class="prompt-top"><span>인박스 비우기</span><button class="copy" data-copy="p7">복사</button></div>
-      <pre id="p7">노션 Life OS 페이지를 찾아서, 인박스에서 2주 넘게 안 건드린 항목 목록만 보여줘.
+      <div class="prompt-top"><span>인박스 비우기</span><button class="copy" data-copy="p8">복사</button></div>
+      <pre id="p8">노션 Life OS 페이지를 찾아서, 인박스에서 2주 넘게 안 건드린 항목 목록만 보여줘.
 지울지는 내가 정할게. 내가 허락하기 전에는 아무것도 지우지 마.</pre>
     </div>
     </div>
@@ -581,50 +672,49 @@
 </section>
 
 <!-- 7 FAQ -->
-<section class="sec alt" id="faq">
+<section class="sec" id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-no">07 — 자주 묻는 질문</div>
-      <h2 class="title">여기까지 해봤는데<br />안 되는 것들</h2>
+      <h2 class="title">여기까지 했는데 안 될 때</h2>
       <p class="sec-lead">DM으로 가장 많이 받은 순서입니다.</p>
     </div>
 
     <div class="faq">
-      <details open>
+      <details class="faq-item" open>
         <summary>노션에 아무것도 안 생겨요</summary>
         <div class="answer">
           <p>세 군데를 확인하세요. 클로드 설정 → 커넥터에서 Notion이 <b>‘연결됨’</b>인지, 채팅 입력창 도구 메뉴에서 Notion이 <b>켜져 있는지</b>, 노션에서 Life OS를 만들 <b>페이지 접근을 허용했는지</b>.</p>
           <p>세 개가 다 맞는데도 안 되면 “지금 접근 가능한 노션 페이지 목록을 보여주고, 어디에 만들 수 있는지 알려줘”라고 물어보세요. 대부분 허용한 페이지가 따로 있어서 생기는 문제입니다.</p>
         </div>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>'사용량 한도에 도달했다'고 떠요</summary>
         <div class="answer">
           <p>Pro도 몇 시간 단위로 쓸 수 있는 양이 정해져 있어요. 시간이 지나면 다시 풀립니다.</p>
           <p>한 채팅에서 세팅과 수정을 끝내면 덜 써요. 새 채팅을 여러 개 열어 같은 작업을 반복하면 한도를 빨리 먹습니다.</p>
         </div>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>챗GPT로도 되나요?</summary>
         <div class="answer">
           <p>프롬프트 내용 자체는 챗GPT에서도 써요. 다만 <b>노션에 직접 만들어 주는 건</b> 노션 연결이 되는 AI에서만 됩니다.</p>
           <p>연결이 없으면 이렇게 덧붙이세요. "노션에 붙여넣을 수 있는 형태로, 페이지별로 나눠서 줘." 그러면 내가 복사해서 붙이면 됩니다. 다만 손이 두 배로 갑니다.</p>
         </div>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>마감 알림이 안 와요</summary>
         <div class="answer">
-          <p>마감일에 <b>시간</b>이 들어가 있고 <b>알림</b>이 켜져 있는지(위 마감 알림 받기), 폰 설정에서 노션 앱 알림이 허용되어 있는지 확인하세요.</p>
+          <p>마감일에 <b>시간</b>이 들어가 있고 <b>알림</b>이 켜져 있는지(마감 알림 섹션), 폰 설정에서 노션 앱 알림이 허용되어 있는지 확인하세요.</p>
           <p>노션 알림은 정한 시간보다 몇 분 늦게 올 수 있어요.</p>
         </div>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>폰에서도 쓸 수 있나요?</summary>
         <div class="answer">
           <p>폰에서도 다 됩니다. 노션 앱에서 루틴 체크와 인박스 추가는 물론, 처음 만들 때도요. 다만 데이터베이스 구조를 크게 고칠 때는 화면이 넓은 쪽이 조금 편해요.</p>
         </div>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>회사 노션에 만들면 안 되나요?</summary>
         <div class="answer">
           <p>권하지 않습니다. 회사 워크스페이스는 관리자 권한과 보안 정책이 걸려 있어서 커넥터 연결이 막히는 경우가 많고, 개인 할 일이 회사 계정에 남는 것도 좋지 않아요.</p>
@@ -638,10 +728,10 @@
 <!-- CLOSING -->
 <div class="closing">
   <div class="wrap">
-    <img src="assets/UPD_A_21c_done-final.png" alt="두 팔을 번쩍 든 물방울 캐릭터" />
+    <img src="./assets/UPD_A_21c_done-final.png" alt="두 팔을 번쩍 든 물방울 캐릭터" />
     <h2>여기까지예요</h2>
     <p>이 페이지를 저장해두고, 루틴이 바뀔 때마다 다시 꺼내 쓰세요.</p>
-    <p>만드는 데서 끝내지 말고 <b>2주만 써보세요.</b> 뭐가 안 맞는지는 그때 보이고, 고치는 법은 위 <a href="#fix" style="color:var(--blue);font-weight:600">06번</a>에 정리해뒀어요.</p>
+    <p>만드는 데서 끝내지 말고 <b>2주만 써보세요.</b> 뭐가 안 맞는지는 그때 보이고, 고치는 법은 위 <a href="#fix" style="color:var(--blue);font-weight:600">고치기</a>에 정리해뒀어요.</p>
     <div class="save">🫧 생존치트키와 효율화 시스템은 @unprompted.note에서 계속 올려요</div>
   </div>
 </div>
@@ -657,17 +747,18 @@
 
 <script>
 (function(){
-  // copy buttons
-  document.querySelectorAll('.copy').forEach(function(btn){
+  // copy buttons (본문 텍스트를 그대로 복사 — 숨김 프롬프트도 동작)
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.dataset.label = btn.textContent;
     btn.addEventListener('click', function(){
       var el = document.getElementById(btn.dataset.copy);
       if(!el) return;
-      var text = el.innerText;
+      var text = (el.textContent || '').trim();
       var done = function(){
         btn.textContent = '복사됐어요 ✓';
         btn.classList.add('done');
         clearTimeout(btn._t);
-        btn._t = setTimeout(function(){ btn.textContent='복사'; btn.classList.remove('done'); }, 2000);
+        btn._t = setTimeout(function(){ btn.textContent = btn.dataset.label; btn.classList.remove('done'); }, 2000);
       };
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
