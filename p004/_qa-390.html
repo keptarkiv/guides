@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>P004 QA · 390px</title>
+<style>
+  body{margin:0;background:#d9d9de;font:13px/1.5 -apple-system,system-ui,sans-serif;color:#222}
+  .bar{padding:10px 14px;background:#fff;border-bottom:1px solid #ccc;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .bar b{font-weight:600}
+  .ok{color:#0a7d2c}
+  .bad{color:#c00}
+  #stage{display:flex;gap:16px;padding:16px;align-items:flex-start}
+  iframe{border:0;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.18);flex:0 0 auto}
+  #errs{white-space:pre-wrap;font:12px/1.5 ui-monospace,monospace}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>P004 QA</b>
+  <span id="dim">width 390 · height …</span>
+  <span id="stat">loading…</span>
+  <span id="errbox">errors: <span id="errn">–</span></span>
+</div>
+<div id="stage"><iframe id="f" width="390" height="844" title="p004 at 390px"></iframe></div>
+<div id="errs" style="padding:0 16px 24px"></div>
+<script>
+(function(){
+  var f = document.getElementById('f');
+  var ERR = [];
+  fetch('./index.html', {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(html){
+    var inject = '<script>window.__qaerrs=[];' +
+      'window.addEventListener("error",function(e){window.__qaerrs.push("pageerror: "+(e.message||e.type));});' +
+      'window.addEventListener("unhandledrejection",function(e){window.__qaerrs.push("rejection: "+e.reason);});' +
+      '(function(){var ce=console.error;console.error=function(){window.__qaerrs.push("console.error: "+Array.prototype.join.call(arguments," "));return ce.apply(console,arguments);};})();' +
+      '<\/script>';
+    var doc = html.replace('<head>', '<head>' + inject);
+    f.addEventListener('load', onLoad);
+    f.srcdoc = doc;
+  }).catch(function(e){ document.getElementById('stat').textContent = 'fetch failed: ' + e; });
+
+  function onLoad(){
+    try{
+      var d = f.contentDocument, w = f.contentWindow;
+      var h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);
+      f.height = h;
+      document.getElementById('dim').textContent = 'width 390 · height ' + h + ' · innerWidth ' + w.innerWidth;
+      var imgs = Array.prototype.map.call(d.images, function(i){ return i.currentSrc.split('/').pop() + ':' + (i.complete && i.naturalWidth>0 ? i.naturalWidth+'w' : 'FAIL'); });
+      var overflow = w.innerWidth === 390 && d.documentElement.scrollWidth <= 390;
+      var fonts = d.fonts && d.fonts.check('600 16px Pretendard');
+      ERR = (w.__qaerrs || []).slice();
+      document.getElementById('stat').innerHTML = (overflow ? '<span class="ok">no h-overflow</span>' : '<span class="bad">overflow ' + d.documentElement.scrollWidth + '</span>') +
+        ' · imgs ' + imgs.filter(function(s){return s.indexOf('FAIL')<0}).length + '/' + imgs.length +
+        ' · Pretendard ' + (fonts ? 'ok' : 'fallback');
+      document.getElementById('errn').innerHTML = ERR.length ? '<span class="bad">' + ERR.length + '</span>' : '<span class="ok">0</span>';
+      document.getElementById('errs').textContent = imgs.join('\n') + (ERR.length ? '\n\n' + ERR.join('\n') : '\n\n(no errors)');
+    }catch(e){ document.getElementById('stat').textContent = 'harness error: ' + e; }
+  }
+})();
+</script>
+</body>
+</html>
