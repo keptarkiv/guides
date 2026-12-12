@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>[P004] 카드뉴스 밤티 없애는 이미지 생성 프롬프트</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d1d1f'/%3E%3C/svg%3E">
+<meta name="description" content="AI가 만든 티 덜 나는 배경 사진을 뽑는 프롬프트. 복사해서 붙여넣으면 카드뉴스 배경 한 장이 나옵니다. 네 모델 비교와 실제 결과 포함." />
+<style>
+  @font-face{font-family:Pretendard;src:url(assets/fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(assets/fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(assets/fonts/Pretendard-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(assets/fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+  :root{
+    --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --faint:#86868b;
+    --bg:#ffffff; --soft:#f5f5f7; --soft-2:#fafafa; --line:#e6e6eb;
+    --blue:#0071e3; --blue-soft:#eaf3ff;
+    --r-lg:26px; --r-md:18px; --r-sm:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:66px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:16.5px; line-height:1.7; letter-spacing:-0.012em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  .wrap{width:100%; max-width:980px; margin:0 auto; padding:0 24px}
+  .narrow{max-width:760px}
+  .body p{color:var(--ink-2)}
+  .body strong,.body b{color:var(--ink); font-weight:600}
+  .k{background:linear-gradient(transparent 62%, #dcebff 62%); font-weight:600; color:var(--ink)}
+  .nw{white-space:nowrap}
+
+  /* ── top bar ── */
+  .bar{
+    position:sticky; top:0; z-index:50; height:52px; display:flex; align-items:center;
+    background:rgba(255,255,255,.78); backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.07);
+  }
+  .bar .wrap{display:flex; align-items:center; gap:14px}
+  .brand{font-size:13.5px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap}
+  .brand span{color:var(--faint); font-weight:400}
+
+  /* ── hero : 제목(왼쪽) + 캐릭터(오른쪽) 같은 줄 ── */
+  .hero{padding:46px 0 30px}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(12px,3vw,48px); align-items:center}
+  .eyebrow{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
+  h1{
+    margin:10px 0 14px; font-size:clamp(23px,5.2vw,64px); line-height:1.06;
+    letter-spacing:-0.045em; font-weight:700;
+  }
+  .hero p.lead{font-size:clamp(14px,1.5vw,19px); line-height:1.58; color:var(--ink-2); margin:0; max-width:36ch; letter-spacing:-0.02em}
+  .meta-line{font-size:11.5px; color:var(--faint); margin:10px 0 0; letter-spacing:0}
+  .hero-art{position:relative; display:flex; justify-content:center}
+  .hero-art::before{
+    content:""; position:absolute; inset:-8% -4% -6% -4%; border-radius:50%;
+    background:radial-gradient(circle at 52% 42%, #eef4ff 0%, #f7f7fa 46%, rgba(255,255,255,0) 72%);
+    filter:blur(2px);
+  }
+  .hero-art img{position:relative; width:clamp(88px,24vw,330px); filter:drop-shadow(0 20px 30px rgba(40,60,90,.13))}
+
+  /* ── 간단 인사박스 ── */
+  .hello{padding:0 0 0}
+  .hello-card{
+    background:var(--soft-2); border:1px solid var(--line); border-radius:var(--r-lg);
+    padding:clamp(16px,2.4vw,30px) clamp(18px,3.2vw,38px);
+  }
+  .hello-card p{margin:0 0 9px; color:var(--ink-2); font-size:clamp(14px,1.1vw,15.5px); line-height:1.65}
+  .hello-card p:last-child{margin-bottom:0}
+  .hello-card b{color:var(--ink); font-weight:600}
+  .sign{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px; color:var(--faint); line-height:1}
+  .sign img{width:24px; height:24px; object-fit:contain}
+
+  /* ── ⚡️ 바로 복붙 (내용 숨김 · 버튼만) ── */
+  .quick-wrap{padding:16px 0 0}
+  .quick{
+    background:var(--ink); color:#fff; border-radius:var(--r-lg);
+    padding:clamp(18px,2.6vw,26px) clamp(18px,3vw,30px);
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+  }
+  .quick-eyebrow{font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:6px}
+  .quick-title{font-size:clamp(19px,2.4vw,24px); font-weight:700; letter-spacing:-0.03em; margin:0 0 5px; line-height:1.25}
+  .quick p{margin:0; font-size:clamp(13.5px,1.1vw,14.5px); line-height:1.55; color:rgba(255,255,255,.72)}
+  .quick-btn{
+    appearance:none; border:0; cursor:pointer; flex:0 0 auto;
+    font:inherit; font-size:15px; font-weight:600; letter-spacing:-0.01em;
+    color:var(--ink); background:#fff; border-radius:999px; padding:14px 22px;
+    transition:transform .15s, background .15s, color .15s; white-space:nowrap;
+  }
+  .quick-btn:hover{transform:translateY(-1px)}
+  .quick-btn.done{background:#34c759; color:#fff}
+  .quick-note{margin:9px 2px 0; font-size:12px; color:var(--faint)}
+  .quick-note a{color:var(--muted); border-bottom:1px solid var(--line)}
+
+  /* ── 로드맵 목차 (한 번만 · 준비 → 세팅 → 사용) ── */
+  .toc{padding:24px 0 30px}
+  .toc-cap{display:block; font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); margin:0 0 10px}
+  .road{display:grid; align-items:stretch; grid-template-columns:1fr 36px 1fr 36px 1fr}
+  .road-step{
+    min-width:0; display:flex; flex-direction:column; gap:7px;
+    border:1px solid var(--line); border-radius:16px; background:#fff;
+    padding:14px 16px 15px; transition:border-color .18s, box-shadow .18s;
+  }
+  .road-step:hover{border-color:#d5d5da; box-shadow:0 8px 20px rgba(0,0,0,.045)}
+  .road-top{display:flex; align-items:baseline; gap:8px; min-width:0}
+  .road-no{font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--blue); font-variant-numeric:tabular-nums}
+  .road-name{font-size:16px; font-weight:600; letter-spacing:-0.025em; color:var(--ink); white-space:nowrap}
+  .road-links{display:flex; flex-wrap:wrap; align-items:baseline; row-gap:1px; font-size:12.5px; line-height:1.5; letter-spacing:-0.012em}
+  .road-links a{color:var(--muted); transition:color .15s; white-space:nowrap}
+  .road-links a:hover{color:var(--ink)}
+  .road-links a:not(:last-child)::after{content:"·"; color:#c7c7cc; margin:0 6px; font-weight:400}
+  .road-arrow{display:flex; align-items:center; justify-content:center; color:#b4b4bb; font-size:13px; line-height:1}
+
+  /* ── 챕터 배지 (큰 흐름이 바뀌는 3곳에만) ── */
+  .step-tag{
+    display:inline-flex; align-items:center; gap:7px; margin:0 0 13px;
+    padding:6px 12px 6px 11px; border-radius:999px;
+    background:#fff; border:1px solid var(--line);
+    font-size:11.5px; font-weight:600; letter-spacing:-0.005em; color:var(--ink-2); line-height:1;
+  }
+  .step-tag em{font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.11em; color:var(--blue)}
+  .step-tag i{font-style:normal; color:#c7c7cc; font-weight:400}
+
+  /* ── sections ── */
+  section.sec{padding:54px 0; border-top:1px solid var(--line)}
+  section.sec.alt{background:var(--soft)}
+  .sec-head{margin-bottom:26px}
+  h2.title{font-size:clamp(24px,3.2vw,36px); line-height:1.22; letter-spacing:-0.035em; margin:0 0 12px; font-weight:700}
+  .sec-lead{font-size:16px; color:var(--ink-2); margin:0; max-width:62ch}
+  h3.sub{font-size:14.5px; font-weight:600; letter-spacing:-0.01em; margin:34px 0 10px; color:var(--ink)}
+  p{margin:0 0 16px}
+
+  /* table */
+  .tbl{width:100%; border-collapse:collapse; margin:6px 0 8px; font-size:15.5px}
+  .tbl th{
+    text-align:left; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint);
+    font-weight:600; padding:0 0 10px; border-bottom:1px solid var(--ink);
+  }
+  .tbl td{padding:16px 16px 16px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2); line-height:1.64}
+  .tbl td:first-child{width:31%; color:var(--ink); font-weight:600; padding-right:24px}
+  .tbl td:first-child small{display:block; font-weight:400; font-size:12px; color:var(--faint); margin-top:4px; letter-spacing:0}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl .say{color:var(--ink); font-weight:500}
+  .tbl .num{font-variant-numeric:tabular-nums; white-space:nowrap}
+
+  /* callout */
+  .note{
+    background:var(--soft); border-radius:var(--r-md); padding:18px 22px 18px 24px;
+    margin:20px 0; font-size:14.5px; line-height:1.68; color:var(--ink-2);
+  }
+  .note.blue{background:var(--blue-soft)}
+  .note b{color:var(--ink)}
+  .note .label{display:block; font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin-bottom:6px}
+  .note p{margin:0 0 8px}
+  .note p:last-child{margin-bottom:0}
+
+  /* steps */
+  .steps{counter-reset:s; list-style:none; margin:4px 0 0; padding:0}
+  .steps li{counter-increment:s; display:grid; grid-template-columns:34px 1fr; gap:14px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    content:counter(s); width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff;
+    font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:2px;
+  }
+  .steps h4{margin:0 0 3px; font-size:15.5px; font-weight:600; letter-spacing:-0.015em}
+  .steps h4 em{font-style:normal; font-weight:500; font-size:12px; color:var(--faint); margin-left:6px}
+  .steps p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.62}
+  .steps .tiny{font-size:13px; color:var(--faint); margin-top:5px}
+
+  /* prompt */
+  .prompt-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:4px}
+  .prompt{position:relative; margin:18px 0 8px; background:#1d1d1f; border-radius:var(--r-md); overflow:hidden}
+  .prompt-top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px 10px 16px; border-bottom:1px solid rgba(255,255,255,.09)}
+  .prompt-top span{font-size:11.5px; color:rgba(255,255,255,.55); letter-spacing:.04em}
+  .copy{
+    appearance:none; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff;
+    font:inherit; font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer;
+    transition:background .15s, border-color .15s, color .15s; white-space:nowrap;
+  }
+  .copy:hover{background:rgba(255,255,255,.16)}
+  .copy.done{background:#fff; color:#1d1d1f; border-color:#fff}
+  .prompt pre{
+    margin:0; padding:16px 18px 20px; overflow-x:auto; color:#f2f2f4;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,"NanumGothicCoding",monospace;
+    font-size:12.8px; line-height:1.8; letter-spacing:0; white-space:pre-wrap; word-break:break-word;
+  }
+
+  /* invisible prompt (내용은 숨기고 위 버튼이 이 본문을 복사) */
+  .sr-only{
+    position:absolute !important; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+
+  /* prompt peek */
+  .peek{margin:10px 0 0; max-width:640px; border:1px solid var(--line); border-radius:var(--r-md); background:#fff; overflow:hidden}
+  .peek summary{
+    list-style:none; cursor:pointer; position:relative; padding:13px 40px 13px 16px;
+    font-size:13.5px; font-weight:600; color:var(--ink-2);
+  }
+  .peek summary::-webkit-details-marker{display:none}
+  .peek summary::after{
+    content:""; position:absolute; right:18px; top:50%; width:8px; height:8px;
+    border-right:1.5px solid var(--faint); border-bottom:1.5px solid var(--faint);
+    transform:translateY(-70%) rotate(45deg); transition:transform .2s;
+  }
+  .peek[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  .peek summary span{font-weight:400; color:var(--faint); font-size:12.5px; margin-left:6px}
+  .peek .prompt{margin:0; border-radius:0}
+  .peek .prompt-top{border-top:1px solid rgba(255,255,255,.09)}
+
+  /* checklist */
+  .check{list-style:none; margin:12px 0 0; padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden}
+  .check li{display:flex; gap:12px; align-items:flex-start; padding:13px 18px; border-bottom:1px solid var(--line); cursor:pointer; background:#fff; transition:background .15s}
+  .check li:last-child{border-bottom:none}
+  .check li:hover{background:var(--soft-2)}
+  .box{width:19px; height:19px; border-radius:6px; border:1.5px solid #c7c7cc; flex:0 0 auto; margin-top:2px; position:relative; transition:.15s}
+  .check li.on .box{background:var(--ink); border-color:var(--ink)}
+  .check li.on .box::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+  .check li.on span{color:var(--faint); text-decoration:line-through}
+  .check span{font-size:14.5px; color:var(--ink-2); line-height:1.55}
+  .check span b{color:var(--ink); font-weight:600; display:block; margin-bottom:2px}
+  .check span i{font-style:normal; color:var(--muted); font-size:13.5px}
+  .check.rich li.on span{text-decoration:none; color:var(--muted)}
+  .check.rich li.on span b{text-decoration:line-through; color:var(--faint)}
+  .check.rich li.on span i{color:var(--faint)}
+
+  /* timeline */
+  .day{display:grid; gap:0; border-top:1px solid var(--line); margin:0}
+  .day-row{display:grid; grid-template-columns:96px 1fr; gap:22px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .day-row dt{font-size:12.5px; font-weight:600; color:var(--faint); letter-spacing:.02em; padding-top:2px}
+  .day-row dd{margin:0; font-size:15px; color:var(--ink-2); line-height:1.64}
+  .day-row dd b{color:var(--ink); font-weight:600}
+
+  /* figure */
+  .fig{margin:26px 0 0; display:flex; justify-content:center}
+  .fig img{
+    width:min(100%,280px); border-radius:22px;
+    box-shadow:0 18px 46px rgba(0,0,0,.18);
+    -webkit-mask-image:linear-gradient(#000 82%, rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(#000 82%, rgba(0,0,0,0) 100%);
+  }
+  .figcap{font-size:12.5px; color:var(--faint); text-align:center; margin:12px 0 0; line-height:1.6}
+
+  /* before · after */
+  .ba{margin:22px 0 0}
+  .ba img{width:100%; border-radius:16px; box-shadow:0 16px 40px rgba(0,0,0,.16)}
+  .ba figcaption{font-size:12.5px; color:var(--faint); margin:12px 2px 0; line-height:1.6}
+
+  /* model gallery (dark panel) */
+  .panel{background:var(--ink); border-radius:var(--r-lg); padding:clamp(14px,2.4vw,24px); margin:18px 0 0}
+  .gal{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .gal-item{min-width:0}
+  .gal-item img{width:100%; border-radius:12px; background:#111}
+  .gal-cap{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; margin:8px 2px 0; font-size:12.5px; line-height:1.4}
+  .gal-cap b{color:#fff; font-weight:600; letter-spacing:-0.01em}
+  .gal-cap span{font-size:11.5px; color:rgba(255,255,255,.55); font-variant-numeric:tabular-nums}
+  .strip-scroll{
+    overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:16px; border-radius:12px;
+    scrollbar-width:thin;
+  }
+  .strip-scroll img{height:clamp(148px,20vw,232px); width:auto; max-width:none; border-radius:10px}
+  .strip-hint{font-size:11.5px; color:rgba(255,255,255,.5); margin:9px 2px 0}
+  .panel-cap{font-size:11.5px; color:rgba(255,255,255,.55); margin:0 2px 12px}
+
+  /* faq */
+  .faq{border-top:1px solid var(--line)}
+  details.faq-item{border-bottom:1px solid var(--line)}
+  details.faq-item summary{
+    list-style:none; cursor:pointer; padding:18px 40px 18px 0; position:relative;
+    font-size:16px; font-weight:600; letter-spacing:-0.02em; color:var(--ink);
+  }
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{
+    content:""; position:absolute; right:6px; top:50%; width:10px; height:10px;
+    border-right:1.6px solid var(--faint); border-bottom:1.6px solid var(--faint);
+    transform:translateY(-70%) rotate(45deg); transition:transform .2s;
+  }
+  details.faq-item[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details.faq-item .answer{padding:0 40px 20px 0; font-size:14.8px; color:var(--muted); line-height:1.7}
+  details.faq-item .answer p{margin:0 0 8px}
+  details.faq-item .answer p:last-child{margin:0}
+
+  /* closing */
+  .closing{padding:64px 0 72px; border-top:1px solid var(--line); text-align:center}
+  .closing img{width:170px; margin:0 auto 22px; filter:drop-shadow(0 16px 26px rgba(40,60,90,.12))}
+  .closing h2{font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.035em; margin:0 0 14px; font-weight:700}
+  .closing p{color:var(--muted); max-width:52ch; margin:0 auto 12px; font-size:15.5px}
+  .closing .save{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:13.5px; font-weight:600; color:var(--blue)}
+  footer{padding:26px 0 40px; border-top:1px solid var(--line); font-size:12px; color:var(--faint)}
+  footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+  @media (max-width:860px){
+    .hero{padding:30px 0 20px}
+    .road{grid-template-columns:1fr 22px 1fr 22px 1.2fr}
+    .road-step{padding:12px 13px 13px; border-radius:14px; gap:6px}
+    .road-name{font-size:15px}
+    .road-links{font-size:12px}
+    section.sec{padding:42px 0}
+    .tbl td:first-child{width:38%; padding-right:14px}
+    .tbl td{padding:13px 10px 13px 0; font-size:14.5px}
+    .day-row{grid-template-columns:1fr; gap:4px}
+    .day-row dt{padding-top:0}
+    .prompt pre{font-size:12.2px; line-height:1.74; padding:14px}
+    .prompt-grid{grid-template-columns:1fr}
+    .quick{flex-direction:column; align-items:flex-start; gap:14px}
+    .quick-btn{width:100%; text-align:center}
+  }
+  @media (max-width:640px){
+    .tbl thead{display:none}
+    .tbl, .tbl tbody, .tbl tr, .tbl td{display:block; width:auto}
+    .tbl tr{padding:15px 0; border-bottom:1px solid var(--line)}
+    .tbl tr:last-child{border-bottom:none}
+    .tbl td{border:none; padding:0}
+    .tbl td:first-child{width:auto; padding:0 0 5px; font-size:15px}
+    .tbl td:first-child small{margin-top:2px}
+    .tbl td:last-child{color:var(--muted); font-size:14.5px}
+  }
+  @media (max-width:430px){
+    .wrap{padding:0 18px}
+    body{font-size:16px}
+    html{scroll-padding-top:60px}
+    .bar{height:46px}
+    .toc{padding:18px 0 24px}
+    .road{grid-template-columns:1fr 15px 1fr 15px 1.25fr}
+    .road-step{padding:11px 10px 12px; border-radius:13px; gap:5px}
+    .road-no{font-size:10px; letter-spacing:.04em}
+    .road-name{font-size:14.5px}
+    .road-links{display:grid; grid-template-columns:minmax(0,1fr); row-gap:1px; font-size:10.5px; line-height:1.45; letter-spacing:-0.02em}
+    .road-links a:not(:last-child)::after{content:none}
+    .road-step:last-child .road-links{grid-template-columns:auto minmax(0,1fr); column-gap:6px}
+    .road-arrow{font-size:11px}
+    .step-tag{margin-bottom:11px; padding:5px 10px 5px 9px; gap:6px; font-size:11px}
+    .step-tag em{font-size:9px; letter-spacing:.1em}
+    .hero{padding:18px 0 14px}
+    .hero-art{align-self:start; margin-top:2px}
+    h1{margin:8px 0 10px; font-size:23.5px; line-height:1.08}
+    .hero-grid{gap:12px}
+    .hero-art img{width:100px}
+    .eyebrow{font-size:10.5px}
+    .hero p.lead{font-size:13.5px; line-height:1.55}
+    .meta-line{font-size:11px; margin-top:8px}
+    .steps li{grid-template-columns:30px 1fr; gap:11px}
+    .hello-card{border-radius:22px}
+    .quick{border-radius:22px}
+    .peek{max-width:none}
+    .panel{border-radius:22px; padding:12px}
+    .gal{gap:8px}
+    .gal-cap{font-size:11.5px; gap:4px; margin-top:6px}
+    .gal-cap span{font-size:10.5px}
+    .strip-scroll img{height:132px}
+    .ba img{border-radius:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">@unprompted.note <span>· 생존치트키 #004</span></div>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO : 제목 왼쪽 + 캐릭터 오른쪽 (같은 줄) -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <div class="eyebrow">Image Prompt Guide · P004</div>
+      <h1>밤티<br />없애는<br />이미지</h1>
+      <p class="lead">카드뉴스 배경으로 쓸 사진, AI로 뽑으면 왠지 촌스러워집니다. 그 느낌을 빼는 프롬프트 한 장입니다.</p>
+      <p class="meta-line">이미지 생성 AI 하나 · 무료로 가능 · 붙여넣기 1분</p>
+    </div>
+    <div class="hero-art">
+      <img src="assets/UPD_A_06_build.png" alt="안전모를 쓰고 망치를 든 물방울 캐릭터" />
+    </div>
+  </div>
+</div>
+
+<!-- 간단 인사박스 -->
+<div class="hello">
+  <div class="wrap">
+    <div class="hello-card">
+      <p><b>안녕하세요, @unprompted.note입니다.</b> 릴스에서 보신 ‘밤티 없애는 이미지 프롬프트’, 길게 설명하지 않고 한 장에 담았어요.</p>
+      <p>노션에 안 쓰는 페이지가 쌓이는 <span class="nw">‘정크 노션’이</span> 싫어서, 한 번 열면 바로 쓰는 자료를 만들고 있습니다. 이건 열자마자 복사해서 붙여넣으면 끝나는 쪽으로요.</p>
+      <div class="sign">
+        <img src="assets/UPD_A_13_typing.png" alt="" />
+        <span>1X년차 연구원 · Home PM</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ⚡️ 바로 복붙 (내용 숨김 · 복사 버튼만) -->
+<div class="quick-wrap" id="quick">
+  <div class="wrap">
+    <div class="quick">
+      <div>
+        <div class="quick-eyebrow">설명은 나중에, 결과부터</div>
+        <h2 class="quick-title">⚡️ 바로 복붙 프롬프트</h2>
+        <p>복사해서 이미지 생성 AI에 그대로 붙여넣으면 됩니다. 세로 9:16은 첫 줄에 적혀 있어요.</p>
+      </div>
+      <button class="quick-btn" data-copy="p1">프롬프트 복사하기</button>
+    </div>
+    <p class="quick-note">프롬프트 전문은 아래 <a href="#setup">세팅 순서</a>에서 볼 수 있어요.</p>
+  </div>
+</div>
+
+<!-- 숨긴 원본 프롬프트 (위 버튼이 복사하는 본문) -->
+<pre id="p1" class="sr-only" aria-hidden="true">세로 9:16 비율의 극사실적인 자연 사진. 바위 사이에 형성된 작고 맑은 천연 물웅덩이를 가까이에서 비스듬히 내려다본 구도.
+
+화면 왼쪽에서 성인의 한쪽 팔과 손이 들어온다. 손등이 보이고, 자연스럽게 벌린 손가락 끝이 화면 중앙보다 약간 아래의 수면을 살짝 건드린다. 손끝을 중심으로 여러 겹의 섬세한 동심원 물결이 넓게 퍼진다.
+
+강한 오후 햇빛이 잔물결에 반사되어 눈부신 은백색 윤슬을 만든다. 물결을 따라 가늘고 끊어진 빛의 호와 작은 반짝임이 불규칙하게 나타난다. 실제 햇빛이 물 표면에서 반사되는 자연스러운 모습이며, 물결 자체가 발광하거나 흰색 선으로 그려진 것처럼 보이지 않는다.
+
+물은 깊은 청록색과 에메랄드빛이며, 매우 투명해서 바닥의 돌과 바위 질감이 선명하게 보인다. 물속 바위에는 햇빛의 굴절로 생긴 금빛 그물무늬가 일렁인다. 그늘진 수면은 짙고 차분하며, 햇빛이 닿는 물결은 밝게 빛나 강한 명암 대비를 이룬다.
+
+화면 위쪽과 오른쪽에는 거칠고 젖은 자연 바위가 물웅덩이를 둘러싸고, 오른쪽 아래 전경의 바위는 부드럽게 흐려진다. 초점은 손끝과 주변 물결에 맞춘다. 손의 피부결과 힘줄은 사실적이고, 손가락의 개수와 관절 구조는 해부학적으로 자연스럽다.
+
+여름날의 고요하고 청량한 분위기. 실제 카메라로 촬영한 듯한 색감과 질감, 물리적으로 자연스러운 반사와 굴절, 밝은 윤슬의 섬세한 디테일. 인물의 얼굴이나 몸통 없이 한쪽 손과 팔 일부만 담는다.
+
+일러스트나 3D 렌더링 느낌, 플라스틱 같은 피부, 과도한 HDR, 네온빛, 발광하는 물, 완벽한 기하학적 원, 흰색으로 그린 물결, 거품, 큰 물보라, 불투명한 물은 제외한다. 손가락이 추가되거나 손이 뒤틀리지 않도록 한다. 여러 개의 손, 글자, 워터마크, 테두리, 앱 인터페이스는 넣지 않는다.</pre>
+
+<!-- 목차 = 로드맵 (한 번만 · 준비 → 세팅 → 사용) -->
+<div class="toc" id="toc">
+  <div class="wrap">
+    <span class="toc-cap">로드맵</span>
+    <nav class="road" aria-label="준비 · 세팅 · 사용 로드맵">
+      <div class="road-step">
+        <a class="road-top" href="#ready"><span class="road-no">01</span><span class="road-name">준비</span></a>
+        <div class="road-links"><a href="#ready">준비물</a><a href="#words">용어 5개</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#setup"><span class="road-no">02</span><span class="road-name">세팅</span></a>
+        <div class="road-links"><a href="#paste">복붙</a><a href="#seven">7문단</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#use"><span class="road-no">03</span><span class="road-name">사용</span></a>
+        <div class="road-links"><a href="#compare">결과 비교</a><a href="#card">카드에 까는 법</a><a href="#faq">FAQ</a></div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- 1 READY -->
+<section class="sec" id="ready">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 1</em><i>·</i>준비</span>
+      <h2 class="title">필요한 건 이미지 생성 AI 하나,<br />그리고 프롬프트 한 장</h2>
+      <p class="sec-lead">포토샵도, 사진 구하는 일도 필요 없어요. 글 넣을 자리만 비워두면 사진이 그 자리를 채웁니다.</p>
+    </div>
+
+    <div class="body">
+      <table class="tbl">
+        <thead><tr><th>준비물</th><th>왜 필요한지</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>이미지 생성 AI 하나<small>챗GPT · 피클 · 뮤즈 중 아무거나</small></td>
+            <td>아래 네 개를 같은 프롬프트로 돌려봤어요. 무료로 되는 걸로 시작하면 됩니다.</td>
+          </tr>
+          <tr>
+            <td>이 페이지의 프롬프트<small>한 글자도 안 바꿔도 됨</small></td>
+            <td>구도부터 네거티브까지 다 적혀 있어요. 복사해서 붙여넣기만 하면 됩니다.</td>
+          </tr>
+          <tr>
+            <td>카드뉴스에 올릴 글<small>제목 + 부제 두 줄</small></td>
+            <td>사진의 어두운 자리에 얹을 글입니다. 사진을 먼저 만들고 글을 맞추면 편해요.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub" id="words">먼저, 다섯 단어만 알고 가요</h3>
+      <table class="tbl">
+        <thead><tr><th>단어</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><td>이미지 생성</td><td>글로 설명해서 AI가 사진·그림을 만들게 하는 것</td></tr>
+          <tr><td>프롬프트</td><td>그릴 것(구도·빛·색·분위기)을 적은 글</td></tr>
+          <tr><td>네거티브 프롬프트</td><td>빼고 싶은 것을 적은 글. “~는 제외한다”, “~는 넣지 않는다”로 씁니다</td></tr>
+          <tr><td>밤티</td><td>AI가 만든 티가 나는 촌스러운 결과물</td></tr>
+          <tr><td>배경으로 깔기</td><td>이미지를 박스에 넣지 않고 카드 전체 배경으로 쓰기</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note blue">
+        <span class="label">이 프롬프트의 절반은 ‘빼기’</span>
+        넣고 싶은 것만 적으면 AI는 자기가 아는 제일 흔한 그림을 그려요. 그래서 마지막 문단에 <b>넣지 말아야 할 것을 몰아 적었습니다.</b> 이게 밤티를 줄이는 부분이에요.
+      </div>
+
+      <h3 class="sub" id="limit">시작 전에 알아두면 실망이 적어요</h3>
+      <dl class="day">
+        <div class="day-row"><dt>매번 다름</dt><dd>같은 프롬프트라도 만들 때마다 결과가 조금씩 달라요. 한 번에 나오는 게 아니라, 두세 번 중에 제일 나은 걸 고르는 쪽입니다.</dd></div>
+        <div class="day-row"><dt>손가락·글자</dt><dd>AI가 자주 틀리는 부분이에요. 네거티브 프롬프트로 줄일 수는 있지만 0이 되지는 않아요. 마음에 안 들면 다시 만들면 됩니다.</dd></div>
+        <div class="day-row"><dt>광고에 쓸 때</dt><dd>실제 인물 사진처럼 보이는 이미지를 홍보에 쓰면, 진짜 사진으로 오해받을 수 있어요. 그럴 땐 설정이나 문구로 밝혀주세요.</dd></div>
+      </dl>
+
+      <h3 class="sub">10초 자가진단</h3>
+      <ul class="check" id="check">
+        <li><i class="box"></i><span>이미지가 만들어지는 AI 계정이 있다</span></li>
+        <li><i class="box"></i><span>카드뉴스에 넣을 제목·부제를 정했다</span></li>
+        <li><i class="box"></i><span>지금 3분을 낼 수 있다</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2 SETUP -->
+<section class="sec alt" id="setup">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 2</em><i>·</i>세팅</span>
+      <h2 class="title">복사하고, 붙여넣고,<br />기다리면 끝이에요</h2>
+      <p class="sec-lead">이미지 하나에 걸리는 시간은 17초에서 1분 5초. 그 사이에 카드 글자를 다듬으면 됩니다.</p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <div>
+          <h4>AI 대화창 열기<em>1분</em></h4>
+          <p>챗GPT, 피클, 뮤즈 중 하나를 새 대화로 엽니다. 이미지가 만들어지는 모델인지 먼저 확인하세요.</p>
+          <p class="tiny">GPT-6.3 Astra는 무료 요금제에서 안 됩니다. GPT-6.2 Sol은 무료로 됩니다.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>세로 9:16 맞추기<em>10초</em></h4>
+          <p>앱에 비율 선택이 있으면 9:16으로 고르세요. 없으면 그냥 넘어가도 됩니다. 프롬프트 첫 줄이 비율을 지정해요.</p>
+        </div>
+      </li>
+      <li id="paste">
+        <div>
+          <h4>프롬프트 붙여넣기<em>30초</em></h4>
+          <p>아래 프롬프트를 통째로 붙여넣고 보내면 됩니다. 문장을 다듬거나 줄을 지우지 않아도 돼요.</p>
+          <details class="peek">
+            <summary>프롬프트 내용 보기 <span>그대로 붙여넣으세요</span></summary>
+            <div class="prompt">
+              <div class="prompt-top"><span>MAIN PROMPT · 물웅덩이와 손</span><button class="copy" data-copy="p2">복사</button></div>
+              <pre id="p2">세로 9:16 비율의 극사실적인 자연 사진. 바위 사이에 형성된 작고 맑은 천연 물웅덩이를 가까이에서 비스듬히 내려다본 구도.
+
+화면 왼쪽에서 성인의 한쪽 팔과 손이 들어온다. 손등이 보이고, 자연스럽게 벌린 손가락 끝이 화면 중앙보다 약간 아래의 수면을 살짝 건드린다. 손끝을 중심으로 여러 겹의 섬세한 동심원 물결이 넓게 퍼진다.
+
+강한 오후 햇빛이 잔물결에 반사되어 눈부신 은백색 윤슬을 만든다. 물결을 따라 가늘고 끊어진 빛의 호와 작은 반짝임이 불규칙하게 나타난다. 실제 햇빛이 물 표면에서 반사되는 자연스러운 모습이며, 물결 자체가 발광하거나 흰색 선으로 그려진 것처럼 보이지 않는다.
+
+물은 깊은 청록색과 에메랄드빛이며, 매우 투명해서 바닥의 돌과 바위 질감이 선명하게 보인다. 물속 바위에는 햇빛의 굴절로 생긴 금빛 그물무늬가 일렁인다. 그늘진 수면은 짙고 차분하며, 햇빛이 닿는 물결은 밝게 빛나 강한 명암 대비를 이룬다.
+
+화면 위쪽과 오른쪽에는 거칠고 젖은 자연 바위가 물웅덩이를 둘러싸고, 오른쪽 아래 전경의 바위는 부드럽게 흐려진다. 초점은 손끝과 주변 물결에 맞춘다. 손의 피부결과 힘줄은 사실적이고, 손가락의 개수와 관절 구조는 해부학적으로 자연스럽다.
+
+여름날의 고요하고 청량한 분위기. 실제 카메라로 촬영한 듯한 색감과 질감, 물리적으로 자연스러운 반사와 굴절, 밝은 윤슬의 섬세한 디테일. 인물의 얼굴이나 몸통 없이 한쪽 손과 팔 일부만 담는다.
+
+일러스트나 3D 렌더링 느낌, 플라스틱 같은 피부, 과도한 HDR, 네온빛, 발광하는 물, 완벽한 기하학적 원, 흰색으로 그린 물결, 거품, 큰 물보라, 불투명한 물은 제외한다. 손가락이 추가되거나 손이 뒤틀리지 않도록 한다. 여러 개의 손, 글자, 워터마크, 테두리, 앱 인터페이스는 넣지 않는다.</pre>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>기다리기<em>17초 ~ 1분 5초</em></h4>
+          <p>모델마다 다릅니다. 만드는 동안 창을 닫거나 새로 고치지 마세요. 처음부터 다시 시작합니다.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>마음에 안 들면 한 번 더<em>같은 프롬프트</em></h4>
+          <p>같은 프롬프트로 다시 만들어 보세요. 손 모양이나 물빛이 매번 조금씩 달라집니다. 세 번까지는 그냥 뽑아보는 쪽이 빨라요.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h3 class="sub" id="seven">프롬프트는 일곱 문단이에요</h3>
+    <div class="body">
+      <p>순서대로 읽으면 왜 이렇게 썼는지 보입니다. 직접 고칠 때도 이 순서를 기억하면 덜 헤매요.</p>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>문단</th><th>무엇을 시키는지</th></tr></thead>
+      <tbody>
+        <tr><td>① 비율·장르·구도</td><td>세로 9:16, 극사실적인 자연 사진, 물웅덩이를 비스듬히 내려다본 구도</td></tr>
+        <tr><td>② 주인공의 위치·동작</td><td>왼쪽에서 팔과 손이 들어오고, 손끝이 수면을 살짝 건드린다</td></tr>
+        <tr><td>③ 빛</td><td>강한 오후 햇빛, 잔물결에 반사된 은백색 윤슬</td></tr>
+        <tr><td>④ 색·질감</td><td>깊은 청록과 에메랄드, 물이 투명해서 바닥 돌이 보인다</td></tr>
+        <tr><td>⑤ 배경·초점</td><td>거칠고 젖은 바위가 둘러싸고, 초점은 손끝과 물결</td></tr>
+        <tr><td>⑥ 분위기</td><td>여름날의 고요하고 청량한 공기</td></tr>
+        <tr><td>⑦ 네거티브</td><td>일러스트·3D·네온·발광하는 물·글자·워터마크는 제외</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note blue">
+      <span class="label">⑦번은 지우지 마세요</span>
+      앞의 여섯 문단은 “이렇게 그려줘”이고, 마지막 문단은 “이렇게는 하지 마”입니다. 빼는 말을 뒤에 몰아두면 앞에서 시킨 걸 AI가 덜 망쳐요.
+    </div>
+
+    <div class="note">
+      <span class="label">막혔을 때</span>
+      <p><b>“이미지가 안 나와요”</b> — 텍스트만 답하는 모델일 수 있어요. 이미지 생성이 되는 모델인지 확인하고, 무료 요금제에서 되는지도 같이 보세요.</p>
+      <p><b>“비율이 안 맞아요”</b> — 앱에 비율 선택이 있으면 9:16을 직접 고르세요. 첫 줄의 ‘세로 9:16’ 문장은 그대로 두면 됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 USE -->
+<section class="sec" id="use">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 3</em><i>·</i>사용</span>
+      <h2 class="title">달라지는 건 배경 한 장입니다</h2>
+      <p class="sec-lead">같은 글, 같은 레이아웃이에요. 왼쪽은 색만 깐 카드, 오른쪽은 같은 카드에 사진을 배경으로 깐 것입니다.</p>
+    </div>
+
+    <figure class="ba">
+      <img src="assets/p004_before_after.jpg" alt="왼쪽은 이미지 없이 짙은 초록색만 깐 카드뉴스, 오른쪽은 같은 카드에 물웅덩이와 손 사진을 배경으로 깐 카드뉴스" />
+      <figcaption>왼쪽(이미지 없음)과 오른쪽(생성 이미지 배경). 글자 위치와 크기는 똑같습니다.</figcaption>
+    </figure>
+
+    <h3 class="sub" id="compare">네 개 모델로 돌려봤어요</h3>
+    <div class="body">
+      <p>같은 프롬프트를 폰으로 넣고 시간을 쟀습니다. 무료로 되는지도 같이 적었어요. 결과 차이는 생각보다 크지 않았습니다.</p>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>모델</th><th>걸린 시간 · 무료</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><td>GPT-6.2 Sol</td><td class="num">46초 · 무료 가능</td><td>이끼 바위와 물결이 가장 차분하고 자연스러움</td></tr>
+        <tr><td>GPT-6.3 Astra</td><td class="num">1분 5초 · 무료 불가</td><td>햇빛 반짝임이 가장 사진 같음. Sol과 차이는 미미</td></tr>
+        <tr><td>뮤즈</td><td class="num">약 17초 · 무료</td><td>가장 빠름. 대비가 세서 살짝 AI 느낌</td></tr>
+        <tr><td>피클</td><td class="num">약 37초 · 무료</td><td>9:16(941×1672)으로 바로 줌. 손등 결이 조금 어색</td></tr>
+      </tbody>
+    </table>
+
+    <div class="panel">
+      <p class="panel-cap">같은 프롬프트, 같은 날 폰으로 만든 결과예요.</p>
+      <div class="gal">
+        <div class="gal-item">
+          <img src="assets/p004_model1_sol.jpg" alt="GPT-6.2 Sol로 만든 결과. 손끝이 수면을 건드리고 물결이 퍼지는 물웅덩이 사진" loading="lazy" />
+          <p class="gal-cap"><b>1 GPT-6.2 Sol</b><span>46초 · 무료</span></p>
+        </div>
+        <div class="gal-item">
+          <img src="assets/p004_model2_astra.jpg" alt="GPT-6.3 Astra로 만든 결과. 물결에 햇빛 반짝임이 많은 사진" loading="lazy" />
+          <p class="gal-cap"><b>2 GPT-6.3 Astra</b><span>1분 5초 · 유료</span></p>
+        </div>
+        <div class="gal-item">
+          <img src="assets/p004_model3_muse.jpg" alt="뮤즈로 만든 결과. 대비가 세고 물빛이 짙은 사진" loading="lazy" />
+          <p class="gal-cap"><b>3 뮤즈</b><span>약 17초 · 무료</span></p>
+        </div>
+        <div class="gal-item">
+          <img src="assets/p004_model4_pickle.jpg" alt="피클로 만든 결과. 손이 왼쪽에서 들어와 물결을 건드리는 사진" loading="lazy" />
+          <p class="gal-cap"><b>4 피클</b><span>약 37초 · 무료</span></p>
+        </div>
+      </div>
+      <div class="strip-scroll">
+        <img src="assets/p004_compare_4models.jpg" alt="네 모델 결과를 카드뉴스 배경으로 깐 모습을 나란히 놓은 비교 이미지" loading="lazy" />
+      </div>
+      <p class="strip-hint">네 개를 한 줄로 놓으면 이렇게 달라요. 사진을 옆으로 넘겨 보세요.</p>
+    </div>
+
+    <div class="body">
+      <p>힉스필드는 비싸서 이번 비교에서 뺐어요. 무료로 쓰는 게 목적이라면 Sol이나 피클로 충분합니다.</p>
+    </div>
+
+    <h3 class="sub" id="card">카드에 까는 법</h3>
+    <ol class="steps">
+      <li>
+        <div>
+          <h4>박스에 넣지 말고 배경으로</h4>
+          <p>이미지를 작은 박스에 넣으면 다시 그냥 카드가 됩니다. 카드 전체 배경으로 깔고, 글자는 사진의 어두운 곳(바위·그늘)에 얹으세요.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>글자가 안 읽히면 어둡게</h4>
+          <p>사진 위에 검정을 15~20%만 덮으면 글자가 살아납니다. 너무 덮으면 사진이 죽어요.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h4>글자는 두 단계만</h4>
+          <p>흰색 하나, 굵은 제목 + 작은 부제. 색을 더 넣으면 사진과 싸웁니다.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="note">
+      <span class="label">글자는 이미지에 넣지 마세요</span>
+      AI가 만든 글자는 거의 다 이상하게 나옵니다. 그래서 프롬프트 마지막 문단에도 ‘글자는 넣지 않는다’가 들어 있어요. <b>글은 카드 편집 앱에서 얹는 쪽이 열 배 깔끔합니다.</b>
+    </div>
+
+    <h3 class="sub" id="fix">마음에 안 드는 부분만 고치기</h3>
+    <div class="body">
+      <p>처음부터 다시 시키지 말고, 바꾸고 싶은 부분만 말하세요. 같은 대화에서 이어서 물으면 됩니다.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-top"><span>RE-RUN PROMPT · 한 부분만 고치기</span><button class="copy" data-copy="p3">복사</button></div>
+      <pre id="p3">방금 만든 이미지에서 [예: 손가락이 어색한 부분]만 고쳐서 다시 만들어 줘.
+구도와 색, 빛은 그대로 유지하고, 그 부분만 자연스럽게 바꿔줘.</pre>
+    </div>
+
+    <table class="tbl" style="margin-top:18px">
+      <thead><tr><th>이럴 때</th><th>이렇게 말하기</th></tr></thead>
+      <tbody>
+        <tr><td>손가락이 이상해요</td><td class="say">“손가락 개수와 관절 구조를 자연스럽게 고쳐서 다시 만들어줘”</td></tr>
+        <tr><td>너무 밝아요</td><td class="say">“노출을 조금 낮추고 그늘을 살려서 차분하게 다시 만들어줘”</td></tr>
+        <tr><td>물이 빛나는 것 같아요</td><td class="say">“물결이 스스로 빛나지 않게 하고, 햇빛 반사만 남겨줘”</td></tr>
+        <tr><td>가로로도 필요해요</td><td class="say">“같은 장면을 4:5 비율로 다시 만들어줘”</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title">여기까지 했는데 안 될 때</h2>
+      <p class="sec-lead">DM으로 가장 많이 받은 순서입니다.</p>
+    </div>
+
+    <div class="faq">
+      <details class="faq-item" open>
+        <summary>무료로 어디까지 되나요?</summary>
+        <div class="answer">
+          <p>GPT-6.2 Sol, 뮤즈, 피클은 무료로 됩니다. GPT-6.3 Astra만 무료로 안 돼요.</p>
+          <p>이번 비교에서는 Astra와 Sol의 결과 차이가 크지 않았습니다. 무료로 되는 것부터 쓰셔도 충분해요.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>피클은 뭔가요?</summary>
+        <div class="answer">
+          <p>폰에서 대화하듯 쓰는 개인 비서 앱이에요. 이미지 생성도 되기 때문에, 대화창에 프롬프트를 그대로 붙여넣으면 사진이 나옵니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>사진에 글자가 같이 나와요</summary>
+        <div class="answer">
+          <p>프롬프트 마지막 문단에 ‘글자, 워터마크는 넣지 않는다’가 들어 있는데도 나올 때가 있어요.</p>
+          <p>그때는 그 문장을 프롬프트 맨 앞쪽으로 옮겨서 한 번 더 만들어 보세요. 뒤에 있을수록 AI가 덜 봅니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>9:16이 안 맞고 잘려요</summary>
+        <div class="answer">
+          <p>앱에서 세로 비율을 직접 고를 수 있으면 9:16으로 고르세요. 인스타 피드용이면 4:5로 다시 만들어도 됩니다.</p>
+          <p>프롬프트 첫 줄의 ‘세로 9:16’은 그대로 두고, 뒤에 ‘4:5로 다시’ 한 줄만 덧붙이는 쪽이 간단해요.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>프롬프트를 제 상황에 맞게 바꿔도 되나요?</summary>
+        <div class="answer">
+          <p>됩니다. ①~⑥번은 자유롭게 바꾸세요. 장면만 바꾸고 구조는 그대로 두면 결과가 안정적이에요.</p>
+          <p>다만 ⑦번 네거티브 문단은 지우지 마세요. 그 부분이 밤티를 줄이는 핵심입니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>만든 이미지를 광고에 써도 되나요?</summary>
+        <div class="answer">
+          <p>실제 인물 사진처럼 보이는 이미지는 진짜 사진으로 오해받을 수 있어요. 광고·홍보에 쓸 때는 그런 오해가 없게 한 줄 밝혀두세요.</p>
+          <p>제품 사진처럼 사실 확인이 필요한 자리에는 쓰지 않는 게 안전합니다.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div class="wrap">
+    <img src="assets/UPD_A_21c_done-final.png" alt="두 팔을 번쩍 든 물방울 캐릭터" />
+    <h2>여기까지예요</h2>
+    <p>이 페이지를 저장해두고, 카드뉴스 배경이 필요할 때 꺼내 쓰세요.</p>
+    <p>완벽한 사진을 한 번에 뽑으려고 하면 오래 걸립니다. 두세 번 돌려서 <b>제일 나은 걸 고르는 쪽</b>이 마음도 편해요.</p>
+    <div class="save">🫧 생존치트키와 효율화 시스템은 @unprompted.note에서 계속 올려요</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 @unprompted.note</span>
+    <span>P004 · 카드뉴스 밤티 없애는 이미지 생성 프롬프트</span>
+  </div>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  // copy buttons (본문 텍스트를 그대로 복사 — 숨김 프롬프트도 동작)
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.dataset.label = btn.textContent;
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.dataset.copy);
+      if(!el) return;
+      var text = (el.textContent || '').trim();
+      var done = function(){
+        btn.textContent = '복사됐어요 ✓';
+        btn.classList.add('done');
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function(){ btn.textContent = btn.dataset.label; btn.classList.remove('done'); }, 2000);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+      } else { fallback(text, done); }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  // checklist
+  document.querySelectorAll('.check li').forEach(function(li){
+    li.addEventListener('click', function(){ li.classList.toggle('on'); });
+  });
+})();
+</script>
+</body>
+</html>
