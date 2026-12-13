@@ -1345,10 +1345,14 @@ Every tap deserves an answer. Make your buttons talk back.</pre>
         if(!holding && !locked) lbl.textContent = IDLE;
       }, 1100);
     }
-    b.addEventListener('pointerdown', function(e){ e.preventDefault(); start(); });
+    b.addEventListener('pointerdown', function(e){
+      e.preventDefault(); start();
+      try{ b.setPointerCapture(e.pointerId); }catch(err){}
+    });
     b.addEventListener('pointerup', cancel);
     b.addEventListener('pointerleave', cancel);
     b.addEventListener('pointercancel', cancel);
+    b.addEventListener('lostpointercapture', cancel);
     b.addEventListener('keydown', function(e){
       if(e.key !== ' ' && e.key !== 'Enter') return;
       if(e.repeat) return;
