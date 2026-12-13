@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>[P006] Apple 디자인 스킬 3가지 — HIG 123페이지 · WWDC 모션 · 리퀴드 글래스</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d1d1f'/%3E%3C/svg%3E">
-<meta name="description" content="클로드로 만든 앱·웹이 촌스러운 이유는 애플 규칙을 안 줘서입니다. HIG 123페이지, WWDC 모션 규칙, 리퀴드 글래스 — 설치 명령과 리뷰 프롬프트를 한 장에 정리했습니다." />
+<meta name="description" content="클로드로 만든 앱·웹이 촌스러운 이유는 애플 규칙을 안 줘서입니다. HIG 123페이지, WWDC 모션 규칙, 리퀴드 글래스 — 설치 명령 2줄과 읽기 1문장, 리뷰 프롬프트를 한 장에 정리했습니다." />
 <style>
   @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -378,6 +378,13 @@
     font-size:13.5px; line-height:1.66; color:var(--ink-2)}
   .warn b{color:var(--ink)}
   @media (max-width:640px){ .rules{grid-template-columns:1fr} }
+
+  /* ── P006 : 준비물 표 첫 칸 — 라벨과 설명이 붙어 읽히지 않게 ── */
+  .tbl td:first-child .cell-lbl{display:block; line-height:1.36}
+  .tbl td:first-child small{display:block; margin-top:6px; line-height:1.5; word-break:keep-all; color:var(--faint)}
+  @media (max-width:640px){
+    .tbl td:first-child small{margin-top:5px; font-size:12.5px}
+  }
 </style>
 </head>
 <body>
@@ -424,7 +431,7 @@
     <div class="quick">
       <div>
         <h2 class="quick-title">⚡️ 바로 복붙 세팅 프롬프트</h2>
-        <p>클로드 코드에 통째로 붙여넣으면 세 개를 설치하고, 지금 화면을 애플 규칙으로 리뷰합니다.</p>
+        <p>클로드 코드에 통째로 붙여넣으면 세 스킬을 세팅하고, 지금 화면을 애플 규칙으로 리뷰합니다.</p>
       </div>
       <button class="quick-btn" data-copy="q1">세팅 프롬프트 복사하기</button>
     </div>
@@ -435,7 +442,7 @@
 <!-- 숨긴 원본 프롬프트 (위 버튼이 복사하는 본문) -->
 <pre id="q1" class="sr-only" aria-hidden="true">내 프로젝트에 애플 디자인 스킬을 설치하고, 설치한 규칙으로 지금 화면을 리뷰해줘.
 
-[1] 설치
+[1] 설치 — 명령 2줄
 npx skills add dickwu/apple-design-skill
 npx skills@latest add emilkowalski/skills --skill apple-design
 
@@ -492,15 +499,15 @@ npx skills@latest add emilkowalski/skills --skill apple-design
         <thead><tr><th>준비물</th><th>왜 필요한지</th></tr></thead>
         <tbody>
           <tr>
-            <td>클로드 코드<small>터미널에서 쓰는 클로드</small></td>
+            <td><span class="cell-lbl">클로드 코드</span><small>· 터미널에서 쓰는 클로드</small></td>
             <td>설치 명령이 <b>npx</b>로 시작해요. 클로드 코드가 이미 돌아간다면 node도 같이 있으니 따로 깔 것은 없습니다.</td>
           </tr>
           <tr>
-            <td>프로젝트 폴더 하나<small>앱이든 웹이든</small></td>
+            <td><span class="cell-lbl">프로젝트 폴더 하나</span><small>· 앱이든 웹이든</small></td>
             <td>스킬은 그 폴더 안에서만 켜집니다. 만들던 게 없으면 빈 폴더를 하나 만들고 그 안에서 시작해도 돼요.</td>
           </tr>
           <tr>
-            <td>10분<small>설치 2줄 + 리뷰 1번</small></td>
+            <td><span class="cell-lbl">10분</span><small>· 설치 명령 2줄 + 읽기 1문장</small></td>
             <td>설치 자체는 1분입니다. 리뷰가 길어질 수 있으니 10분 정도 여유를 두세요.</td>
           </tr>
         </tbody>
@@ -527,7 +534,7 @@ npx skills@latest add emilkowalski/skills --skill apple-design
     <div class="sec-head">
       <span class="step-tag"><em>STEP 2</em><i>·</i>설치</span>
       <h2 class="title">설치하면 클로드가<br />만들면서 규칙을 따라요</h2>
-      <p class="sec-lead">첫 두 개는 명령 한 줄, 세 번째는 클로드에게 저장소를 읽히면 끝입니다. 셋 다 깃허브에 공개돼 있고 설치에 비용은 없어요.</p>
+      <p class="sec-lead">첫 두 개는 설치 명령 한 줄, 세 번째는 저장소를 읽히는 한 문장이면 끝입니다. 셋 다 깃허브에 공개돼 있고 설치에 비용은 없어요.</p>
     </div>
 
     <div class="skills">
