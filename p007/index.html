@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>[P007] AI 티 안 나는 앱 버튼 11개 — 언제 쓰고, 어떻게 움직이는지 + 복붙 프롬프트</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d1d1f'/%3E%3C/svg%3E">
+<meta name="description" content="버튼 하나만 눌러봐도 앱 퀄리티가 티 납니다. AI가 만든 버튼이 죽어 보이는 이유와, AI 티 안 나는 버튼 11가지 패턴을 직접 눌러보고 복붙 프롬프트로 바로 적용하세요." />
+<style>
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+  :root{
+    --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --faint:#86868b;
+    --bg:#ffffff; --soft:#f5f5f7; --soft-2:#fafafa; --line:#e6e6eb;
+    --blue:#0071e3; --blue-soft:#eaf3ff; --cyan:#5CE1E6;
+    --r-lg:26px; --r-md:18px; --r-sm:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:66px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:16.5px; line-height:1.7; letter-spacing:-0.012em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  .wrap{width:100%; max-width:980px; margin:0 auto; padding:0 24px}
+  .narrow{max-width:760px}
+  .body p{color:var(--ink-2)}
+  .body strong,.body b{color:var(--ink); font-weight:600}
+  .nw{white-space:nowrap}
+
+  /* ── top bar ── */
+  .bar{
+    position:sticky; top:0; z-index:50; height:52px; display:flex; align-items:center;
+    background:rgba(255,255,255,.78); backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.07);
+  }
+  .bar .wrap{display:flex; align-items:center; gap:14px}
+  .brand{font-size:13.5px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap}
+  .brand span{color:var(--faint); font-weight:400}
+
+  /* ── hero ── */
+  .hero{padding:46px 0 30px}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(12px,3vw,48px); align-items:center}
+  .eyebrow{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
+  h1{margin:10px 0 14px; font-size:clamp(23px,5.2vw,64px); line-height:1.06; letter-spacing:-0.045em; font-weight:700}
+  .hero p.lead{font-size:clamp(14px,1.5vw,19px); line-height:1.58; color:var(--ink-2); margin:0; max-width:36ch; letter-spacing:-0.02em}
+  .hero-art{position:relative; display:flex; justify-content:center}
+  .hero-art::before{
+    content:""; position:absolute; inset:-8% -4% -6% -4%; border-radius:50%;
+    background:radial-gradient(circle at 52% 42%, #eef4ff 0%, #f7f7fa 46%, rgba(255,255,255,0) 72%);
+    filter:blur(2px);
+  }
+  .hero-art img{position:relative; width:clamp(88px,24vw,330px); filter:drop-shadow(0 20px 30px rgba(40,60,90,.13))}
+
+  /* ── 인사박스 ── */
+  .hello{padding:0}
+  .hello-card{background:var(--soft-2); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(16px,2.4vw,30px) clamp(18px,3.2vw,38px)}
+  .hello-card p{margin:0 0 9px; color:var(--ink-2); font-size:clamp(14px,1.1vw,15.5px); line-height:1.65}
+  .hello-card p:last-of-type{margin-bottom:0}
+  .hello-card b{color:var(--ink); font-weight:600}
+  .sign{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px; color:var(--faint); line-height:1}
+  .sign img{width:24px; height:24px; object-fit:contain}
+
+  /* ── ⚡️ 바로 복붙 ── */
+  .quick-wrap{padding:16px 0 0}
+  .quick{background:var(--ink); color:#fff; border-radius:var(--r-lg); padding:clamp(18px,2.6vw,26px) clamp(18px,3vw,30px); display:flex; align-items:center; justify-content:space-between; gap:18px}
+  .quick-title{font-size:clamp(19px,2.4vw,24px); font-weight:700; letter-spacing:-0.03em; margin:0 0 5px; line-height:1.25}
+  .quick p{margin:0; font-size:clamp(13.5px,1.1vw,14.5px); line-height:1.55; color:rgba(255,255,255,.72)}
+  .quick-btn{appearance:none; border:0; cursor:pointer; flex:0 0 auto; font:inherit; font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); background:#fff; border-radius:999px; padding:14px 22px; transition:transform .15s, background .15s, color .15s; white-space:nowrap}
+  .quick-btn:hover{transform:translateY(-1px)}
+  .quick-btn.done{background:#34c759; color:#fff}
+  .quick-note{margin:9px 2px 0; font-size:12px; color:var(--faint)}
+  .quick-note a{color:var(--muted); border-bottom:1px solid var(--line)}
+
+  /* ── 로드맵 ── */
+  .toc{padding:24px 0 30px}
+  .toc-cap{display:block; font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); margin:0 0 10px}
+  .road{display:grid; align-items:stretch; grid-template-columns:1fr 36px 1fr 36px 1fr}
+  .road-step{min-width:0; display:flex; flex-direction:column; gap:7px; border:1px solid var(--line); border-radius:16px; background:#fff; padding:14px 16px 15px; transition:border-color .18s, box-shadow .18s}
+  .road-step:hover{border-color:#d5d5da; box-shadow:0 8px 20px rgba(0,0,0,.045)}
+  .road-top{display:flex; align-items:baseline; gap:8px; min-width:0}
+  .road-no{font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--blue); font-variant-numeric:tabular-nums}
+  .road-name{font-size:16px; font-weight:600; letter-spacing:-0.025em; color:var(--ink); white-space:nowrap}
+  .road-links{display:flex; flex-wrap:wrap; align-items:baseline; row-gap:1px; font-size:12.5px; line-height:1.5; letter-spacing:-0.012em}
+  .road-links a{color:var(--muted); transition:color .15s; white-space:nowrap}
+  .road-links a:hover{color:var(--ink)}
+  .road-links a:not(:last-child)::after{content:"·"; color:#c7c7cc; margin:0 6px; font-weight:400}
+  .road-arrow{display:flex; align-items:center; justify-content:center; color:#b4b4bb; font-size:13px; line-height:1}
+
+  .step-tag{display:inline-flex; align-items:center; gap:7px; margin:0 0 13px; padding:6px 12px 6px 11px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:11.5px; font-weight:600; letter-spacing:-0.005em; color:var(--ink-2); line-height:1}
+  .step-tag em{font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.11em; color:var(--blue)}
+  .step-tag i{font-style:normal; color:#c7c7cc; font-weight:400}
+
+  /* ── sections ── */
+  section.sec{padding:54px 0; border-top:1px solid var(--line)}
+  section.sec.alt{background:var(--soft)}
+  .sec-head{margin-bottom:26px}
+  h2.title{font-size:clamp(24px,3.2vw,36px); line-height:1.22; letter-spacing:-0.035em; margin:0 0 12px; font-weight:700}
+  .sec-lead{font-size:16px; color:var(--ink-2); margin:0; max-width:62ch}
+  h3.sub{font-size:14.5px; font-weight:600; letter-spacing:-0.01em; margin:34px 0 10px; color:var(--ink)}
+  p{margin:0 0 16px}
+
+  /* table */
+  .tbl{width:100%; border-collapse:collapse; margin:6px 0 8px; font-size:15.5px}
+  .tbl th{text-align:left; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); font-weight:600; padding:0 0 10px; border-bottom:1px solid var(--ink)}
+  .tbl td{padding:16px 16px 16px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2); line-height:1.64}
+  .tbl td:first-child{width:31%; color:var(--ink); font-weight:600; padding-right:24px}
+  .tbl td:first-child small{display:block; font-weight:400; font-size:12px; color:var(--faint); margin-top:5px; letter-spacing:0; line-height:1.5}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl .say{color:var(--ink); font-weight:500}
+  .tbl .num{font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--faint); font-weight:600; font-size:12.5px}
+  .tbl td .cell-lbl{display:block; line-height:1.36}
+
+  /* note */
+  .note{background:var(--soft); border-radius:var(--r-md); padding:18px 22px 18px 24px; margin:20px 0; font-size:14.5px; line-height:1.68; color:var(--ink-2)}
+  .note.blue{background:var(--blue-soft)}
+  .note b{color:var(--ink)}
+  .note .label{display:block; font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin-bottom:6px}
+  .note p{margin:0 0 8px}
+  .note p:last-child{margin-bottom:0}
+
+  /* steps */
+  .steps{counter-reset:s; list-style:none; margin:4px 0 0; padding:0}
+  .steps li{counter-increment:s; display:grid; grid-template-columns:34px 1fr; gap:14px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{content:counter(s); width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:2px}
+  .steps h4{margin:0 0 3px; font-size:15.5px; font-weight:600; letter-spacing:-0.015em}
+  .steps h4 em{font-style:normal; font-weight:500; font-size:12px; color:var(--faint); margin-left:6px}
+  .steps p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.62}
+  .steps > li > div{min-width:0}
+
+  /* prompt */
+  .prompt{position:relative; margin:18px 0 8px; background:#1d1d1f; border-radius:var(--r-md); overflow:hidden}
+  .prompt-top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px 10px 16px; border-bottom:1px solid rgba(255,255,255,.09)}
+  .prompt-top span{font-size:11.5px; color:rgba(255,255,255,.55); letter-spacing:.04em}
+  .copy{appearance:none; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff; font:inherit; font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer; transition:background .15s, border-color .15s, color .15s; white-space:nowrap}
+  .copy:hover{background:rgba(255,255,255,.16)}
+  .copy.done{background:#fff; color:#1d1d1f; border-color:#fff}
+  .prompt pre{margin:0; padding:16px 18px 20px; overflow-x:auto; color:#f2f2f4; font-family:"SF Mono",ui-monospace,Menlo,Consolas,"NanumGothicCoding",monospace; font-size:12.8px; line-height:1.8; letter-spacing:0; white-space:pre-wrap; word-break:break-word}
+  .copy.lite{color:var(--ink); background:#fff; border-color:#d8d8de; font-size:12px; padding:6px 12px}
+  .copy.lite:hover{background:var(--soft)}
+  .copy.lite.done{background:var(--ink); color:#fff; border-color:var(--ink)}
+
+  .sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+  /* peek */
+  .peek{margin:10px 0 0; max-width:100%; border:1px solid var(--line); border-radius:var(--r-md); background:#fff; overflow:hidden}
+  .peek summary{list-style:none; cursor:pointer; position:relative; padding:13px 40px 13px 16px; font-size:13.5px; font-weight:600; color:var(--ink-2)}
+  .peek summary::-webkit-details-marker{display:none}
+  .peek summary::after{content:""; position:absolute; right:18px; top:50%; width:8px; height:8px; border-right:1.5px solid var(--faint); border-bottom:1.5px solid var(--faint); transform:translateY(-70%) rotate(45deg); transition:transform .2s}
+  .peek[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  .peek summary span{font-weight:400; color:var(--faint); font-size:12.5px; margin-left:6px}
+  .peek .prompt{margin:0; border-radius:0}
+  .peek .prompt-top{border-top:1px solid rgba(255,255,255,.09)}
+
+  /* checklist */
+  .check{list-style:none; margin:12px 0 0; padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden}
+  .check li{display:flex; gap:12px; align-items:flex-start; padding:13px 18px; border-bottom:1px solid var(--line); cursor:pointer; background:#fff; transition:background .15s}
+  .check li:last-child{border-bottom:none}
+  .check li:hover{background:var(--soft-2)}
+  .box{width:19px; height:19px; border-radius:6px; border:1.5px solid #c7c7cc; flex:0 0 auto; margin-top:2px; position:relative; transition:.15s}
+  .check li.on .box{background:var(--ink); border-color:var(--ink)}
+  .check li.on .box::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+  .check span{font-size:14.5px; color:var(--ink-2); line-height:1.55; min-width:0}
+  .check span b{color:var(--ink); font-weight:600; display:block; margin-bottom:2px}
+  .check span i{font-style:normal; color:var(--muted); font-size:13.5px}
+  .check.rich li.on span{text-decoration:none; color:var(--muted)}
+  .check.rich li.on span b{text-decoration:line-through; color:var(--faint)}
+  .check.rich li.on span i{color:var(--faint)}
+
+  /* faq */
+  .faq{border-top:1px solid var(--line)}
+  details.faq-item{border-bottom:1px solid var(--line)}
+  details.faq-item summary{list-style:none; cursor:pointer; padding:18px 40px 18px 0; position:relative; font-size:16px; font-weight:600; letter-spacing:-0.02em; color:var(--ink)}
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{content:""; position:absolute; right:6px; top:50%; width:10px; height:10px; border-right:1.6px solid var(--faint); border-bottom:1.6px solid var(--faint); transform:translateY(-70%) rotate(45deg); transition:transform .2s}
+  details.faq-item[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details.faq-item .answer{padding:0 40px 20px 0; font-size:14.8px; color:var(--muted); line-height:1.7}
+  details.faq-item .answer p{margin:0 0 8px}
+  details.faq-item .answer p:last-child{margin:0}
+
+  /* cards for patterns */
+  .cards{display:grid; gap:12px; margin:24px 0 0}
+  .card{border:1px solid var(--line); border-radius:var(--r-md); background:#fff; padding:clamp(15px,2.2vw,22px) clamp(16px,2.4vw,24px)}
+  .card-top{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .card-no{font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--blue); font-variant-numeric:tabular-nums}
+  .card-name{font-size:16.5px; font-weight:600; letter-spacing:-0.025em; color:var(--ink)}
+  .card p{font-size:14.5px; color:var(--ink-2); margin:9px 0 0; line-height:1.64}
+  .card p.small{font-size:13px; color:var(--muted); margin-top:6px}
+  .card .when{display:inline-block; margin-top:8px; font-size:12px; font-weight:600; color:var(--muted); background:var(--soft); border-radius:999px; padding:3px 10px}
+
+  /* closing */
+  .closing{padding:64px 0 72px; border-top:1px solid var(--line); text-align:center}
+  .closing img{width:170px; margin:0 auto 22px; filter:drop-shadow(0 16px 26px rgba(40,60,90,.12))}
+  .closing h2{font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.035em; margin:0 0 14px; font-weight:700}
+  .closing p{color:var(--muted); max-width:52ch; margin:0 auto 12px; font-size:15.5px}
+  .closing .save{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:13.5px; font-weight:600; color:var(--blue)}
+  footer{padding:26px 0 40px; border-top:1px solid var(--line); font-size:12px; color:var(--faint)}
+  footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+  /* ═══ P007 : 버튼 체험 패널 (#btn-demo 안에서만) ═══ */
+  .demo-wrap{padding:24px 0 4px}
+  #btn-demo{
+    background:#0c0c0e; color:#fff; border-radius:var(--r-lg);
+    padding:clamp(15px,2.4vw,26px); overflow:hidden;
+  }
+  #btn-demo .demo-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+  #btn-demo .demo-top h3{margin:0; font-size:clamp(16.5px,2.1vw,20px); font-weight:700; letter-spacing:-0.03em; color:#fff}
+  #btn-demo .demo-top span{font-size:11.5px; color:rgba(255,255,255,.45); letter-spacing:-0.005em}
+  #btn-demo .dp{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9px}
+  #btn-demo .dp-item{
+    min-width:0; display:flex; flex-direction:column; gap:9px;
+    background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.09);
+    border-radius:15px; padding:12px 13px 11px;
+  }
+  #btn-demo .dp-item.wide{grid-column:1 / -1}
+  #btn-demo .dp-head{display:flex; align-items:baseline; gap:7px; min-width:0}
+  #btn-demo .dp-no{font-size:10px; font-weight:700; letter-spacing:.08em; color:var(--cyan); font-variant-numeric:tabular-nums; flex:0 0 auto}
+  #btn-demo .dp-name{font-size:13px; font-weight:600; color:#fff; letter-spacing:-0.015em; line-height:1.35; min-width:0}
+  #btn-demo .dp-stage{position:relative; min-height:52px; display:flex; align-items:center; justify-content:center; min-width:0}
+  #btn-demo .dp-hint{margin:0; font-size:11px; line-height:1.45; color:rgba(255,255,255,.44); letter-spacing:-0.005em}
+
+  #btn-demo .dbtn{
+    position:relative; overflow:hidden; appearance:none; border:0; cursor:pointer;
+    font:inherit; font-size:13.5px; font-weight:600; letter-spacing:-0.01em; line-height:1.2;
+    color:#111; background:#fff; border-radius:11px; padding:12px 16px; min-width:124px;
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    transition:transform .15s ease, background .2s ease, color .2s ease;
+    -webkit-tap-highlight-color:transparent; white-space:nowrap;
+  }
+  #btn-demo .dbtn:active{transform:scale(.97)}
+  #btn-demo .dbtn .sp{
+    display:none; width:13px; height:13px; border-radius:50%;
+    border:2px solid rgba(17,17,17,.18); border-top-color:#111; animation:pdspin .7s linear infinite;
+  }
+  #btn-demo .dbtn .ck{display:none; width:14px; height:8px; border-left:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(-45deg); margin-bottom:3px}
+  #btn-demo .dbtn.is-busy{background:#f1f1f4}
+  #btn-demo .dbtn.is-busy .sp{display:block}
+  #btn-demo .dbtn.is-done{background:#2ec25a; color:#fff; box-shadow:0 6px 18px rgba(46,194,90,.28)}
+  #btn-demo .dbtn.is-done .ck{display:block}
+  @keyframes pdspin{to{transform:rotate(360deg)}}
+
+  /* 02 길게 눌러 채우기 */
+  #btn-demo .dbtn.hold{background:rgba(255,255,255,.10); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+  #btn-demo .dbtn.hold .fill{position:absolute; left:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,rgba(92,225,230,.95),rgba(58,199,214,.95)); transition:width .2s ease; pointer-events:none}
+  #btn-demo .dbtn.hold.is-pressing .fill{transition:none}
+  #btn-demo .dbtn.hold .lbl{position:relative; z-index:1}
+  #btn-demo .dbtn.hold.is-done{background:#2ec25a; box-shadow:0 6px 18px rgba(46,194,90,.28)}
+
+  /* 03 밀어서 확정 */
+  #btn-demo .slide{position:relative; width:100%; height:52px; border-radius:999px; background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center; overflow:hidden}
+  #btn-demo .slide-bar{position:absolute; left:0; top:0; bottom:0; width:0; background:rgba(92,225,230,.20)}
+  #btn-demo .slide-lbl{font-size:12px; color:rgba(255,255,255,.6); letter-spacing:.02em; padding-left:28px; transition:color .2s}
+  #btn-demo .knob{position:absolute; left:3px; top:3px; width:46px; height:46px; border-radius:999px; border:0; background:#fff; color:#111; font-size:15px; display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none; transition:transform .3s cubic-bezier(.22,1,.36,1); -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+  #btn-demo .knob span{transform:translateX(1px)}
+  #btn-demo .slide.is-done{background:rgba(46,194,90,.16); box-shadow:inset 0 0 0 1px rgba(46,194,90,.5)}
+  #btn-demo .slide.is-done .slide-lbl{color:#8ef0a8}
+
+  /* 04 흔들림 */
+  #btn-demo .shake-row{display:flex; gap:7px; width:100%; max-width:330px; min-width:0}
+  #btn-demo .code-in{flex:1 1 auto; min-width:0; width:100%; font:inherit; font-size:15px; letter-spacing:.16em; text-align:center; color:#fff; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:11px; padding:10px 8px; outline:none; -webkit-appearance:none}
+  #btn-demo .code-in::placeholder{letter-spacing:0; color:rgba(255,255,255,.34); font-size:12px}
+  #btn-demo .code-in:focus{border-color:rgba(92,225,230,.6)}
+  #btn-demo .code-in.bad{border-color:#ff453a; animation:pdshake .42s}
+  #btn-demo .code-in.good{border-color:#2ec25a; color:#8ef0a8}
+  #btn-demo .shake-row .dbtn{min-width:0; padding:11px 14px; font-size:13px}
+  @keyframes pdshake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+
+  /* 05 하트 팝 */
+  #btn-demo .heart{position:relative; width:54px; height:54px; border-radius:999px; border:0; background:rgba(255,255,255,.09); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); display:flex; align-items:center; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  #btn-demo .heart svg{width:25px; height:25px; fill:none; stroke:rgba(255,255,255,.85); stroke-width:2; transition:fill .18s, stroke .18s}
+  #btn-demo .heart.on svg{fill:#ff375f; stroke:#ff375f; animation:pdpop .42s cubic-bezier(.3,1.6,.5,1)}
+  #btn-demo .burst{position:absolute; inset:0; pointer-events:none}
+  #btn-demo .burst i{position:absolute; left:50%; top:50%; width:4px; height:4px; border-radius:50%; background:#ff375f; opacity:0; margin:-2px 0 0 -2px}
+  #btn-demo .heart.on .burst i{animation:pdburst .6s ease-out}
+  #btn-demo .burst i:nth-child(1){--x:-19px; --y:-16px}
+  #btn-demo .burst i:nth-child(2){--x:17px; --y:-18px}
+  #btn-demo .burst i:nth-child(3){--x:-22px; --y:8px}
+  #btn-demo .burst i:nth-child(4){--x:21px; --y:9px}
+  #btn-demo .burst i:nth-child(5){--x:-4px; --y:-24px}
+  #btn-demo .burst i:nth-child(6){--x:3px; --y:21px}
+  @keyframes pdpop{0%{transform:scale(.82)}45%{transform:scale(1.28)}100%{transform:scale(1)}}
+  @keyframes pdburst{0%{opacity:1; transform:translate(0,0) scale(1)}100%{opacity:0; transform:translate(var(--x),var(--y)) scale(.4)}}
+
+  /* 06 화면으로 커지기 */
+  #btn-demo .grow-stage{position:relative; width:100%; max-width:340px; height:168px; margin:0 auto}
+  #btn-demo .grow-card{
+    position:absolute; left:14px; right:14px; top:52px; bottom:14px; border-radius:13px; background:#fff; color:#111; overflow:hidden;
+    transition:left .34s cubic-bezier(.22,1,.36,1), right .34s cubic-bezier(.22,1,.36,1), top .34s cubic-bezier(.22,1,.36,1), bottom .34s cubic-bezier(.22,1,.36,1), border-radius .3s ease;
+    box-shadow:0 12px 28px rgba(0,0,0,.38);
+  }
+  #btn-demo .grow-card.open{left:0; right:0; top:0; bottom:0; border-radius:15px}
+  #btn-demo .g-mini{position:absolute; inset:0; display:flex; align-items:center; gap:10px; padding:0 12px; transition:opacity .16s ease}
+  #btn-demo .grow-card.open .g-mini{opacity:0; pointer-events:none}
+  #btn-demo .g-thumb{width:30px; height:30px; border-radius:8px; flex:0 0 auto; background:linear-gradient(135deg,#5CE1E6,#7c5cff)}
+  #btn-demo .g-txt{flex:1 1 auto; min-width:0; font-size:13px; font-weight:600; letter-spacing:-0.015em; display:block; text-align:left; color:#111; border:0; background:none; font-family:inherit; padding:0; cursor:pointer}
+  #btn-demo .g-txt i{display:block; font-style:normal; font-size:11px; font-weight:500; color:#86868b; margin-top:2px}
+  #btn-demo .g-full{position:absolute; inset:0; padding:13px 15px; opacity:0; transition:opacity .22s ease .08s; display:flex; flex-direction:column; gap:7px; pointer-events:none}
+  #btn-demo .grow-card.open .g-full{opacity:1; pointer-events:auto}
+  #btn-demo .g-full b{font-size:13.5px; letter-spacing:-0.02em}
+  #btn-demo .g-full p{margin:0; font-size:11.5px; line-height:1.5; color:#6e6e73}
+  #btn-demo .g-back{margin-top:auto; align-self:flex-start; appearance:none; border:1px solid #e0e0e6; background:#f5f5f7; color:#1d1d1f; font:inherit; font-size:11.5px; font-weight:600; border-radius:999px; padding:5px 12px; cursor:pointer}
+
+  /* 07 복사됨 */
+  #btn-demo .copy-demo{background:rgba(255,255,255,.10); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  #btn-demo .copy-demo.is-done{background:#2ec25a; box-shadow:0 6px 18px rgba(46,194,90,.28); color:#fff}
+
+  /* 08 왜 회색인지 */
+  #btn-demo .gray-wrap{display:flex; flex-direction:column; align-items:center; gap:7px; width:100%; min-width:0}
+  #btn-demo .dbtn.ghost{background:rgba(255,255,255,.13); color:rgba(255,255,255,.40); box-shadow:none; cursor:not-allowed}
+  #btn-demo .dbtn.ghost.live{background:#fff; color:#111; cursor:pointer; box-shadow:0 6px 18px rgba(255,255,255,.14)}
+  #btn-demo .gray-note{margin:0; font-size:11px; line-height:1.45; color:rgba(255,255,255,.52); text-align:center; transition:color .2s}
+  #btn-demo .gray-note.pulse{animation:pdnudge .5s}
+  @keyframes pdnudge{0%,100%{transform:none}45%{transform:scale(1.05); color:#ffd60a}}
+  #btn-demo .mini-chk{display:inline-flex; align-items:center; gap:6px; font-size:11px; color:rgba(255,255,255,.5); cursor:pointer; -webkit-user-select:none; user-select:none}
+  #btn-demo .mini-chk input{accent-color:#5CE1E6; width:13px; height:13px; margin:0}
+
+  /* 09 플러스 메뉴 */
+  #btn-demo .plus-wrap{position:relative; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0}
+  #btn-demo .plus-menu{max-height:0; padding-top:0; padding-bottom:0; border-width:0; margin-top:0; overflow:hidden}
+  #btn-demo .plus-btn{width:48px; height:48px; border-radius:999px; border:0; background:#fff; color:#111; font-size:23px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .3s cubic-bezier(.22,1,.36,1), background .2s; -webkit-tap-highlight-color:transparent; z-index:2; padding:0 0 2px}
+  #btn-demo .plus-btn.open{transform:rotate(45deg); background:var(--cyan)}
+  #btn-demo .plus-menu{display:flex; flex-direction:column; gap:2px; padding:0 7px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:13px; box-shadow:0 10px 24px rgba(0,0,0,.4); opacity:0; transition:max-height .24s ease, opacity .18s ease, margin .24s ease, padding .24s ease}
+  #btn-demo .plus-menu.open{max-height:132px; margin-top:8px; padding:7px; border-width:1px; opacity:1}
+  #btn-demo .plus-menu button{appearance:none; border:0; background:transparent; color:#fff; font:inherit; font-size:12px; font-weight:500; padding:7px 15px; border-radius:8px; cursor:pointer; white-space:nowrap; text-align:left}
+  #btn-demo .plus-menu button:hover{background:rgba(255,255,255,.1)}
+
+  /* 10 통통 스위치 */
+  #btn-demo .switch{appearance:none; border:0; width:56px; height:33px; border-radius:999px; background:rgba(255,255,255,.2); position:relative; cursor:pointer; transition:background .28s ease; -webkit-tap-highlight-color:transparent; padding:0}
+  #btn-demo .switch::after{content:""; position:absolute; left:3px; top:3px; width:27px; height:27px; border-radius:999px; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,.3); transition:transform .42s cubic-bezier(.34,1.7,.5,1)}
+  #btn-demo .switch[aria-checked="true"]{background:#2ec25a}
+  #btn-demo .switch[aria-checked="true"]::after{transform:translateX(23px)}
+
+  /* 11 리퀴드 글래스 */
+  #btn-demo .glass-stage{
+    min-height:112px; max-width:520px; margin:0 auto; border-radius:13px; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(120px 78px at 18% 26%, #ff6b9d 0%, rgba(255,107,157,0) 66%),
+      radial-gradient(140px 88px at 84% 18%, #5CE1E6 0%, rgba(92,225,230,0) 62%),
+      radial-gradient(160px 110px at 62% 96%, #7c5cff 0%, rgba(124,92,255,0) 66%),
+      linear-gradient(135deg,#1a2340,#0b0d16);
+  }
+  #btn-demo .glass-btn{
+    appearance:none; border:1px solid rgba(255,255,255,.55); cursor:pointer;
+    padding:12px 22px; border-radius:999px; color:#fff; font:inherit; font-size:13.5px; font-weight:600; letter-spacing:-0.01em;
+    background:linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.10));
+    backdrop-filter:blur(9px) saturate(160%); -webkit-backdrop-filter:blur(9px) saturate(160%);
+    box-shadow:0 6px 20px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .16s ease, background .16s ease; -webkit-tap-highlight-color:transparent;
+  }
+  #btn-demo .glass-btn:active{transform:scale(.96)}
+
+  /* 코드 스니펫 */
+  .snippets{display:grid; gap:12px; margin-top:16px}
+  .snip{background:var(--soft); border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden}
+  .snip-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 10px 9px 15px}
+  .snip-top span{font-size:12px; font-weight:600; color:var(--ink-2); letter-spacing:-0.01em}
+  .snip pre{margin:0; padding:0 15px 15px; overflow-x:auto; font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:12.2px; line-height:1.72; color:#333336; white-space:pre; letter-spacing:0}
+
+  @media (max-width:860px){
+    .hero{padding:30px 0 20px}
+    .road{grid-template-columns:1fr 22px 1fr 22px 1.2fr}
+    .road-step{padding:12px 13px 13px; border-radius:14px; gap:6px}
+    .road-name{font-size:15px}
+    .road-links{font-size:12px}
+    section.sec{padding:42px 0}
+    .tbl td:first-child{width:38%; padding-right:14px}
+    .tbl td{padding:13px 10px 13px 0; font-size:14.5px}
+    .prompt pre{font-size:12.2px; line-height:1.74; padding:14px}
+    .quick{flex-direction:column; align-items:flex-start; gap:14px}
+    .quick-btn{width:100%; text-align:center}
+  }
+  @media (max-width:680px){
+    #btn-demo .dp{grid-template-columns:minmax(0,1fr)}
+    #btn-demo .dp-item, #btn-demo .dp-item.wide{grid-column:auto}
+  }
+  @media (max-width:640px){
+    .tbl thead{display:none}
+    .tbl, .tbl tbody, .tbl tr, .tbl td{display:block; width:auto}
+    .tbl tr{padding:15px 0; border-bottom:1px solid var(--line)}
+    .tbl tr:last-child{border-bottom:none}
+    .tbl td{border:none; padding:0}
+    .tbl td:first-child{width:auto; padding:0 0 5px; font-size:15px}
+    .tbl td:first-child small{margin-top:3px}
+    .tbl td:last-child{color:var(--muted); font-size:14.5px}
+  }
+  @media (max-width:430px){
+    .wrap{padding:0 18px}
+    body{font-size:16px}
+    html{scroll-padding-top:60px}
+    .bar{height:46px}
+    .toc{padding:18px 0 24px}
+    .road{grid-template-columns:1fr 15px 1fr 15px 1.25fr}
+    .road-step{padding:11px 10px 12px; border-radius:13px; gap:5px}
+    .road-no{font-size:10px; letter-spacing:.04em}
+    .road-name{font-size:14.5px}
+    .road-links{display:grid; grid-template-columns:minmax(0,1fr); row-gap:1px; font-size:10.5px; line-height:1.45; letter-spacing:-0.02em}
+    .road-links a:not(:last-child)::after{content:none}
+    .road-step:last-child .road-links{grid-template-columns:auto minmax(0,1fr); column-gap:6px}
+    .road-arrow{font-size:11px}
+    .step-tag{margin-bottom:11px; padding:5px 10px 5px 9px; gap:6px; font-size:11px}
+    .step-tag em{font-size:9px; letter-spacing:.1em}
+    .hero{padding:18px 0 14px}
+    .hero-art{align-self:start; margin-top:2px}
+    h1{margin:8px 0 10px; font-size:23.5px; line-height:1.08}
+    .hero-grid{gap:12px}
+    .hero-art img{width:100px}
+    .eyebrow{font-size:10.5px}
+    .hero p.lead{font-size:13.5px; line-height:1.55}
+    .steps li{grid-template-columns:30px 1fr; gap:11px}
+    .hello-card{border-radius:22px}
+    .quick{border-radius:22px}
+    .peek{max-width:none}
+    #btn-demo{border-radius:22px; padding:14px}
+    #btn-demo .dbtn{font-size:13px; padding:11px 14px; min-width:112px}
+    #btn-demo .grow-stage{height:158px}
+    #btn-demo .dp-hint{font-size:10.5px}
+    .snip pre{font-size:11.6px}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">@unprompted.note <span>· 생존치트키 #007</span></div>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <div class="eyebrow">App Button Guide · P007</div>
+      <h1>AI 티 안 나는<br />앱 버튼<br />11개</h1>
+      <p class="lead">버튼 하나만 눌러봐도 앱 퀄리티가 티 나요. AI 티 안 나는 버튼 11가지 패턴과 복붙 프롬프트예요.</p>
+    </div>
+    <div class="hero-art">
+      <img src="./assets/UPD_A_08_wave.png" alt="손을 들어 가리키는 물방울 캐릭터" />
+    </div>
+  </div>
+</div>
+
+<!-- 인사 -->
+<div class="hello">
+  <div class="wrap">
+    <div class="hello-card">
+      <p><b>1X년차 대기업 연구원으로 회사에서는 AX 프로젝트를 운영하고, 집에서는 Home PM으로 일하는 워킹맘입니다.</b></p>
+      <p>회사에서 사내 툴을 두 번 갈아엎으면서 배운 게 하나 있어요. 사람들은 기능 목록이 아니라 <b>누르는 느낌</b>으로 앱을 평가한다는 것.</p>
+      <p>이 페이지의 버튼은 전부 직접 눌러볼 수 있게 만들었어요. 마음에 드는 것만 골라서 프롬프트에 실어 보내세요 🫧</p>
+      <p>‘정크노션’, ‘AI Slop’ 정말 싫어합니다. 자료 직접 테스트하고 수정하며 정성스럽게 만들고있어요.</p>
+      <div class="sign">
+        <img src="./assets/UPD_A_13_typing.png" alt="" />
+        <span>1X년차 연구원 · Home PM</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ⚡️ 바로 복붙 -->
+<div class="quick-wrap" id="quick">
+  <div class="wrap">
+    <div class="quick">
+      <div>
+        <h2 class="quick-title">⚡️ 바로 복붙 프롬프트</h2>
+        <p>클로드 코드나 커서에 붙여넣으면, 내 앱 버튼을 14개 패턴에 맞춰 바꿔줍니다.</p>
+      </div>
+      <button class="quick-btn" data-copy="q1">프롬프트 복사하기</button>
+    </div>
+    <p class="quick-note">먼저 눌러보고 싶으면 <a href="#demo">버튼 11개 체험</a>부터, 순서가 궁금하면 <a href="#prompt">쓰는 순서</a>로 가세요.</p>
+  </div>
+</div>
+
+<pre id="q1" class="sr-only" aria-hidden="true">지금 열려 있는 내 앱의 버튼을 살아 있게 만들어줘. 시니어 iOS·Android·프론트엔드 엔지니어처럼, 인터랙션 디테일을 보는 눈으로 봐줘.
+
+왜 이걸 하냐면, AI가 만든 버튼은 눌러도 아무 일이 없다가 화면만 바뀌어서 죽은 느낌이 나. 사람들이 좋아하는 앱은 모든 탭에 대답해. 로딩·성공·실패·이유를 보여주는 버튼이 중복 결제와 중복 전송, 포기를 막아.
+목표는 중요한 버튼마다 살아 있고 분명하고 안전하게. 서커스가 되지 않게.
+
+[1단계] 내 앱 먼저 읽기
+- 지금 프레임워크가 뭔지 알려줘 (SwiftUI, UIKit, React Native, Expo, Flutter, 웹).
+- 이미 깔린 애니메이션·햅틱 라이브러리를 알려줘 (Reanimated, Gesture Handler, Moti, expo-haptics, Framer Motion 등).
+- 앱의 중요한 버튼과 토글을 전부 목록으로 뽑고, 각각 무슨 일을 하는지 한 줄씩 적어줘.
+
+[2단계] 아래 14개 패턴을 어디에 쓸지 매칭
+각 항목마다 내 앱 어디에 맞는지, 안 맞으면 왜 안 맞는지 알려줘.
+1. 스피너 → 체크: 서버를 부르는 버튼 (저장·전송·제출·구매).
+2. 길게 눌러 채우기: 크거나 위험한 동작 (결제·송금·계정 삭제).
+3. 밀어서 확정: 예약·주문처럼 실수로 되면 안 되는 것.
+4. 틀리면 흔들림: 잘못된 코드·비밀번호·입력값.
+5. 하트 팝: 좋아요·즐겨찾기·저장.
+6. 화면으로 커지기: 상세 화면으로 열리는 카드·버튼 (SwiftUI matchedTransitionSource + .navigationTransition(.zoom), 또는 Reanimated 공유 요소 전환).
+7. "복사됨": 복사하는 모든 곳 (코드·링크·추천인).
+8. 왜 회색인지 말하기: 회색으로 막힌 모든 버튼. 이유나 빠진 단계를 보여줘.
+9. 플러스 메뉴: 선택지가 여러 개인 '만들기' 버튼. 열리면 X로 바뀌게.
+10. 통통 스위치: 설정 토글.
+11. 리퀴드 글래스: 사진·지도 위에 떠 있는 버튼. iOS 26은 .glassEffect() 또는 .buttonStyle(.glass), 그 아래·안드로이드·웹은 blur 대체.
+12. 되돌리기: 취소해도 되는 삭제·보관 ("정말 지울까요?" 팝업 대신).
+13. 실제 진행률: 업로드·내보내기처럼 2초 넘는 작업.
+14. 햅틱: 성공·실패·중요한 탭에 다른 진동.
+
+[3단계] 만들기
+- 로딩 중에는 버튼을 막아서 두 번 눌리지 않게 하고, 서버 동작은 다시 시도해도 안전하게 만들어줘.
+- 애니메이션은 150~400ms, 터치는 스프링으로.
+- 동작 줄이기(Reduce Motion)를 존중해. 상태 변화는 남기고 큰 움직임만 빼줘.
+- 모든 상태에 스크린리더 라벨을 붙여줘 ("불러오는 중", "저장됨", "복사됨", "사용 안 함: 카드를 추가하세요").
+- 패턴마다 재사용 컴포넌트 하나로 만들어서, 모든 화면이 같은 걸 쓰게 해줘.
+
+내가 어디에 뭘 넣을지 승인하기 전에는 코드를 고치지 마.
+
+[결과물]
+1) 1단계에서 뽑은 버튼 목록.
+2) 14개 각각: 어디에 넣는지(또는 왜 빼는지)와 이유.
+3) 재사용 컴포넌트 코드.
+4) 화면별 코드 변경.
+5) 테스트 체크리스트: 느린 네트워크, 두 번 누르기, 에러, Reduce Motion, 스크린리더, 구형 폰.
+
+모든 탭에는 대답이 있어야 해. 버튼이 말을 걸게 해줘.</pre>
+
+<!-- 로드맵 -->
+<div class="toc" id="toc">
+  <div class="wrap">
+    <span class="toc-cap">로드맵</span>
+    <nav class="road" aria-label="준비 · 세팅 · 사용 로드맵">
+      <div class="road-step">
+        <a class="road-top" href="#ready"><span class="road-no">01</span><span class="road-name">준비</span></a>
+        <div class="road-links"><a href="#ready">준비물</a><a href="#why">죽은 버튼</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#demo"><span class="road-no">02</span><span class="road-name">세팅</span></a>
+        <div class="road-links"><a href="#demo">11개 체험</a><a href="#list">언제 쓰나</a><a href="#code">코드</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#prompt"><span class="road-no">03</span><span class="road-name">사용</span></a>
+        <div class="road-links"><a href="#prompt">프롬프트</a><a href="#order">적용 순서</a><a href="#faq">FAQ</a></div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- STEP 1 준비 -->
+<section class="sec" id="ready">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 1</em><i>·</i>준비</span>
+      <h2 class="title">버튼은 기능이 아니라<br />대답입니다</h2>
+      <p class="sec-lead">AI 코딩 도구는 <b>동작하는</b> 버튼을 잘 만듭니다. 눌러도 아무 일이 없고, 잠시 뒤 화면이 바뀌는 버튼이에요. 사람들은 그 0.5초에서 죽은 느낌을 받습니다.</p>
+    </div>
+
+    <div class="body">
+      <table class="tbl" id="why">
+        <thead><tr><th>장면</th><th>같은 기능, 다른 느낌</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="cell-lbl">죽은 버튼</span><small>· 누르고 나서 화면만 바뀜</small></td>
+            <td>눌렀는지조차 모르겠고, 반응이 없어서 <b>한 번 더 누릅니다</b>. 결제 버튼이면 두 번 결제될 수 있어요.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">살아 있는 버튼</span><small>· 누른 즉시 대답함</small></td>
+            <td>누르는 순간 스피너가 돌고, 끝나면 체크로 바뀝니다. 결과가 분명하니 <b>다시 누를 이유가 없어요</b>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note blue">
+        <span class="label">이 페이지에 있는 것</span>
+        <p>버튼 11개 + 보너스 3개, 직접 눌러보는 체험, 그리고 내 앱에 맞춰 배치해주는 <b>프롬프트 1개</b>입니다. 프롬프트에는 패턴 14개가 다 들어 있어요.</p>
+      </div>
+
+      <h3 class="sub">준비물은 셋입니다</h3>
+      <table class="tbl">
+        <thead><tr><th>준비물</th><th>왜 필요한지</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="cell-lbl">클로드 코드 또는 커서</span><small>· 프로젝트 폴더를 연 채로</small></td>
+            <td>버튼은 코드 안에 있으니, 파일을 직접 읽고 고칠 수 있는 도구가 필요해요. 채팅에 코드만 붙여넣는 방식은 파일을 두 번 오가게 됩니다.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">지금 만드는 앱이나 웹</span><small>· 화면 하나면 충분</small></td>
+            <td>빈 프로젝트에 넣는 것보다, <b>이미 있는 버튼</b>에 하나씩 입히는 쪽이 결과가 빨리 보여요.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">15분</span><small>· 리뷰 10분 + 적용 5분</small></td>
+            <td>리뷰 목록을 받아 읽는 데 시간이 걸립니다. 한 번에 다 고치지 말고 하나씩 고르세요.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <span class="label">프레임워크는 가리지 않습니다</span>
+        <p><b>SwiftUI·UIKit·React Native·Expo·Flutter·웹</b> 어디든 됩니다. 프롬프트가 먼저 내 프레임워크와 이미 깔린 애니메이션·햅틱 라이브러리를 확인한 뒤, 그 말로 코드를 씁니다.</p>
+      </div>
+
+      <h3 class="sub">10초 자가진단</h3>
+      <ul class="check" id="check">
+        <li><i class="box"></i><span>내 앱에서 사람들이 가장 많이 누르는 버튼을 하나 떠올릴 수 있다</span></li>
+        <li><i class="box"></i><span>그 버튼을 눌렀을 때 뭐가 일어나는지 0.5초 안에 설명할 수 있다</span></li>
+        <li><i class="box"></i><span>클로드 코드나 커서에서 내 프로젝트 폴더를 열 수 있다</span></li>
+      </ul>
+      <p style="margin-top:14px; font-size:14px; color:var(--muted)">두 번째 질문에서 막혔다면, 이 페이지가 할 일이 남아 있는 겁니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2 세팅 -->
+<section class="sec alt" id="demo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 2</em><i>·</i>세팅</span>
+      <h2 class="title">11개, 직접 눌러보세요</h2>
+      <p class="sec-lead">말로 설명하는 것보다 한 번 누르는 게 빠릅니다. 폰에서 아래 버튼을 눌러보고, 내 앱에 필요한 것만 골라 가세요.</p>
+    </div>
+
+    <div class="demo-wrap">
+      <div id="btn-demo">
+        <div class="demo-top">
+          <h3>버튼 11개 체험</h3>
+          <span>모두 실제로 동작합니다</span>
+        </div>
+
+        <div class="dp">
+          <!-- 01 -->
+          <div class="dp-item">
+            <div class="dp-head"><span class="dp-no">01</span><span class="dp-name">예약 → 스피너 → 체크</span></div>
+            <div class="dp-stage">
+              <button class="dbtn" id="dReserve" type="button">
+                <span class="sp" aria-hidden="true"></span><span class="lbl">예약하기</span><span class="ck" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="dp-hint">누르면 1.2초 뒤 체크로 끝나요.</p>
+          </div>
+
+          <!-- 02 -->
+          <div class="dp-item">
+            <div class="dp-head"><span class="dp-no">02</span><span class="dp-name">길게 눌러 채우기</span></div>
+            <div class="dp-stage">
+              <button class="dbtn hold" id="dHold" type="button">
+                <span class="fill" aria-hidden="true"></span><span class="lbl">길게 눌러 송금</span>
+              </button>
+            </div>
+            <p class="dp-hint">끝까지 채워야 송금돼요. 손을 떼면 취소.</p>
+          </div>
+
+          <!-- 03 -->
+          <div class="dp-item wide">
+            <div class="dp-head"><span class="dp-no">03</span><span class="dp-name">밀어서 확정</span></div>
+            <div class="dp-stage">
+              <div class="slide" id="dSlide">
+                <span class="slide-bar" aria-hidden="true"></span>
+                <span class="slide-lbl">밀어서 예약 확정</span>
+                <button class="knob" id="dKnob" type="button" aria-label="밀어서 예약 확정"><span>→</span></button>
+              </div>
+            </div>
+            <p class="dp-hint">동그라미를 오른쪽 끝까지 끌어보세요. 주머니 속 실수를 막는 방식이에요.</p>
+          </div>
+
+          <!-- 04 -->
+          <div class="dp-item">
+            <div class="dp-head"><span class="dp-no">04</span><span class="dp-name">틀리면 흔들림</span></div>
+            <div class="dp-stage">
+              <div class="shake-row">
+                <input class="code-in" id="dCode" type="text" inputmode="numeric" placeholder="인증번호" aria-label="인증번호 4자리" maxlength="4" />
+                <button class="dbtn" id="dCodeBtn" type="button">확인</button>
+              </div>
+            </div>
+            <p class="dp-hint">맞는 번호는 8241. 아니면 흔들려요.</p>
+          </div>
+
+          <!-- 05 -->
+          <div class="dp-item">
+            <div class="dp-head"><span class="dp-no">05</span><span class="dp-name">하트 팝 + 진동</span></div>
+            <div class="dp-stage">
+              <button class="heart" id="dHeart" type="button" aria-pressed="false" aria-label="좋아요">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-7.5-10.1A4.4 4.4 0 0 1 12 7.1a4.4 4.4 0 0 1 7.5 3.3C19.5 15.8 12 20.5 12 20.5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </button>
+            </div>
+            <p class="dp-hint">누르면 팝 터지고, 되는 폰은 살짝 진동.</p>
+          </div>
+
+          <!-- 06 -->
+          <div class="dp-item wide">
+            <div class="dp-head"><span class="dp-no">06</span><span class="dp-name">화면으로 커지기</span></div>
+            <div class="dp-stage">
+              <div class="grow-stage">
+                <div class="grow-card" id="dGrow">
+                  <div class="g-mini">
+                    <span class="g-thumb" aria-hidden="true"></span>
+                    <button class="g-txt" id="dGrowOpen" type="button">예약 상세<i>눌러서 열어보세요</i></button>
+                  </div>
+                  <div class="g-full">
+                    <b>예약 상세</b>
+                    <p>카드가 사라지고 새 화면이 툭 뜨는 대신, 누른 카드가 그대로 커집니다. 어디서 왔는지 잊지 않게요.</p>
+                    <button class="g-back" id="dGrowBack" type="button">← 닫기</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="dp-hint">카드를 눌러보세요. 잘린 화면이 아니라 자라나는 장면이에요.</p>
+          </div>
+
+          <!-- 07 -->
+          <div class="dp-item">
+            <div class="dp-head"><span class="dp-no">07</span><span class="dp-name">복사됨, 1초 뒤 복귀</span></div>
+            <div class="dp-stage">
+              <button class="dbtn copy-demo" id="dCopy" type="button">프롬프트 복사</button>
+            </div>
+            <p class="dp-hint">이 버튼은 진짜로 프롬프트를 복사해요.</p>
+          </div>
+
+          <!-- 08 -->
+          <div class="dp-item">
+            <div class="dp-head"><span class="dp-no">08</span><span class="dp-name">왜 회색인지 말하기</span></div>
+            <div class="dp-stage">
+              <div class="gray-wrap">
+                <button class="dbtn ghost" id="dGray" type="button" aria-disabled="true">결제하기</button>
+                <p class="gray-note" id="dGrayNote">카드를 추가하면 열려요</p>
+                <label class="mini-chk"><input type="checkbox" id="dCard" /> 카드 추가</label>
+              </div>
+            </div>
+            <p class="dp-hint">회색 버튼을 눌러보고, 카드를 추가해보세요.</p>
+          </div>
+
+          <!-- 09 -->
+          <div class="dp-item">
+            <div class="dp-head"><span class="dp-no">09</span><span class="dp-name">플러스 → 액션 3개</span></div>
+            <div class="dp-stage">
+              <div class="plus-wrap">
+                <button class="plus-btn" id="dPlus" type="button" aria-label="만들기 메뉴 열기" aria-expanded="false">+</button>
+                <div class="plus-menu" id="dPlusMenu">
+                  <button type="button" data-act="사진">사진 올리기</button>
+                  <button type="button" data-act="파일">파일 올리기</button>
+                  <button type="button" data-act="초대">사람 초대</button>
+                </div>
+              </div>
+            </div>
+            <p class="dp-hint">+가 X로 돌아가고 액션이 열려요.</p>
+          </div>
+
+          <!-- 10 -->
+          <div class="dp-item">
+            <div class="dp-head"><span class="dp-no">10</span><span class="dp-name">통통 스위치</span></div>
+            <div class="dp-stage">
+              <button class="switch" id="dSwitch" type="button" role="switch" aria-checked="false" aria-label="알림 받기"></button>
+            </div>
+            <p class="dp-hint">스프링으로 살짝 튀면서 밀려요.</p>
+          </div>
+
+          <!-- 11 -->
+          <div class="dp-item wide">
+            <div class="dp-head"><span class="dp-no">11</span><span class="dp-name">리퀴드 글래스</span></div>
+            <div class="dp-stage">
+              <div class="glass-stage" style="width:100%">
+                <button class="glass-btn" id="dGlass" type="button">지금 예약</button>
+              </div>
+            </div>
+            <p class="dp-hint">뒤가 비쳐 보이고 가장자리가 굴절돼요. 사진·지도 위에 한 곳만.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub" id="list">하나씩, 언제 쓰는지</h3>
+    <p style="font-size:14px; color:var(--muted); margin:-2px 0 14px">영상에서 다룬 10개에, 같은 계열인 <b>밀어서 확정</b>을 더해 11개로 정리했어요. 나머지 순서는 영상과 같습니다.</p>
+    <table class="tbl">
+      <thead><tr><th>버튼</th><th>언제 쓰고, 눌렀을 때 뭐가 일어나는지</th></tr></thead>
+      <tbody>
+        <tr><td><span class="cell-lbl">01 스피너 → 체크</span><small>서버를 부르는 곳</small></td><td>저장·전송·제출·구매. 누르면 버튼이 스피너로 바뀌고, 끝나면 체크로 끝납니다. 로딩 중엔 눌리지 않게 막아서 두 번 누르는 일이 없어요.</td></tr>
+        <tr><td><span class="cell-lbl">02 길게 눌러 채우기</span><small>크거나 위험한 동작</small></td><td>결제·송금·계정 삭제. 누르고 있는 동안 버튼이 차오르고, 끝까지 채워야 실행됩니다. 손을 떼면 아무 일도 없어요.</td></tr>
+        <tr><td><span class="cell-lbl">03 밀어서 확정</span><small>예약·주문</small></td><td>손잡이를 옆으로 끌어야 확정됩니다. 주머니 속에서 실수로 눌려 결제되는 걸 막는 방식이에요.</td></tr>
+        <tr><td><span class="cell-lbl">04 틀리면 흔들림</span><small>코드·비밀번호</small></td><td>잘못된 코드를 넣으면 입력칸이나 버튼이 좌우로 흔들립니다. 아이폰 잠금 화면이 쓰는 방법이라 설명이 필요 없어요.</td></tr>
+        <tr><td><span class="cell-lbl">05 하트 팝</span><small>좋아요·저장</small></td><td>누르면 하트가 팝 하고 튀며 작은 입자가 터집니다. 되는 폰에서는 짧은 진동이 같이 와요.</td></tr>
+        <tr><td><span class="cell-lbl">06 화면으로 커지기</span><small>상세로 열리는 카드</small></td><td>화면이 뚝 바뀌는 대신, 누른 카드가 그대로 커져서 다음 화면이 됩니다. 돌아왔을 때 어디서 왔는지 알 수 있어요.</td></tr>
+        <tr><td><span class="cell-lbl">07 “복사됨”</span><small>코드·링크 복사</small></td><td>복사 버튼이 “복사됨”과 체크로 바뀌었다가 1초 뒤 원래대로 돌아옵니다. 복사됐는지 확인하려고 다시 누르는 일이 없어요.</td></tr>
+        <tr><td><span class="cell-lbl">08 왜 회색인지</span><small>막힌 모든 버튼</small></td><td>회색 버튼이 침묵하지 않습니다. “카드를 추가하면 열려요”처럼 이유나 빠진 단계를 말해줘요. 사용자는 뭐가 문제인지 찾아 헤매지 않습니다.</td></tr>
+        <tr><td><span class="cell-lbl">09 플러스 메뉴</span><small>만들기 버튼</small></td><td>+를 누르면 작은 액션 메뉴가 열리고, +가 X로 바뀝니다. 만들기 버튼에 선택지가 여러 개일 때 씁니다.</td></tr>
+        <tr><td><span class="cell-lbl">10 통통 스위치</span><small>설정 토글</small></td><td>켜고 끌 때 손잡이가 스프링으로 살짝 튀며 밀립니다. 딱딱하게 움직이는 토글보다 물리적인 느낌이 나요.</td></tr>
+        <tr><td><span class="cell-lbl">11 리퀴드 글래스</span><small>사진·지도 위 버튼</small></td><td>뒤가 비쳐 보이고 가장자리가 굴절되는 유리 버튼. iOS 26에서는 네이티브 효과를 쓰고, 그 아래·안드로이드·웹은 blur로 대신합니다.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">보너스 3개</h3>
+    <div class="cards" style="margin-top:12px">
+      <div class="card">
+        <div class="card-top"><span class="card-no">B1</span><span class="card-name">“정말 지울까요?” 대신 되돌리기</span></div>
+        <p>지우고 바로 “되돌리기” 버튼을 몇 초 보여줍니다. 아무도 안 읽는 팝업보다 빠르고, 실수는 그대로 되돌릴 수 있어요.</p>
+        <span class="when">삭제·보관</span>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-no">B2</span><span class="card-name">진짜 진행률</span></div>
+        <p>업로드·내보내기처럼 2초가 넘는 작업은 끝없이 도는 스피너 대신 실제 퍼센트로 채웁니다. 얼마나 남았는지 보이면 기다릴 수 있어요.</p>
+        <span class="when">업로드·내보내기</span>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-no">B3</span><span class="card-name">손끝으로 대답하기</span></div>
+        <p>성공엔 가벼운 진동, 실패엔 다른 진동. 폰이 내 말에 대답하는 느낌은 이 한 번의 진동에서 옵니다.</p>
+        <span class="when">성공·실패·중요한 탭</span>
+      </div>
+    </div>
+
+    <h3 class="sub" id="code">코드로는 이렇게</h3>
+    <p style="font-size:14.5px; color:var(--ink-2); max-width:62ch">프롬프트를 쓰면 클로드가 알아서 만들어주지만, 원리가 궁금할 때 보라고 셋만 남깁니다. 웹 기준이라 앱에서는 같은 원리를 프레임워크 문법으로 옮기면 돼요.</p>
+    <div class="snippets">
+      <div class="snip">
+        <div class="snip-top"><span>길게 눌러 채우기 — 채우는 부분</span><button class="copy lite" data-copy="s1">복사</button></div>
+        <pre id="s1">.hold{position:relative;overflow:hidden;touch-action:none}
+.hold .fill{position:absolute;inset:0 auto 0 0;width:0;
+  background:#5CE1E6;transition:width .2s}
+.hold.pressing .fill{transition:none}   /* 누르는 동안엔 즉시 */</pre>
+      </div>
+      <div class="snip">
+        <div class="snip-top"><span>길게 눌러 채우기 — 손을 떼면 취소</span><button class="copy lite" data-copy="s2">복사</button></div>
+        <pre id="s2">let t, done = false;
+btn.addEventListener('pointerdown', () => {
+  done = false; btn.classList.add('pressing');
+  const start = performance.now();
+  const tick = (now) => {
+    const p = Math.min((now - start) / 900, 1);   // 0.9초
+    fill.style.width = (p * 100) + '%';
+    if (p < 1) t = requestAnimationFrame(tick);
+    else { done = true; onConfirm(); }
+  };
+  t = requestAnimationFrame(tick);
+});
+btn.addEventListener('pointerup', () => {
+  cancelAnimationFrame(t);
+  btn.classList.remove('pressing');
+  if (!done) fill.style.width = '0';             // 떼면 취소
+});</pre>
+      </div>
+      <div class="snip">
+        <div class="snip-top"><span>틀리면 흔들림 · 통통 스위치</span><button class="copy lite" data-copy="s3">복사</button></div>
+        <pre id="s3">@keyframes shake{
+  10%,90%{transform:translateX(-2px)}
+  20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-6px)}
+  40%,60%{transform:translateX(6px)}
+}
+.field.bad{animation:shake .42s}
+
+/* 통통 스위치는 이동 곡선 하나로 끝납니다 */
+.knob{transition:transform .42s cubic-bezier(.34,1.7,.5,1)}
+
+@media (prefers-reduced-motion: reduce){
+  .field.bad{animation:none}          /* 상태는 남기고 움직임만 뺌 */
+  .knob{transition-duration:.01ms}
+}</pre>
+      </div>
+    </div>
+    <div class="note">
+      <span class="label">왜 스프링인가</span>
+      <p>움직임이 150~400ms를 넘으면 느리게 느껴지고, 짧으면 튄 것처럼 보입니다. 손가락을 따라오다가 끝에서 살짝 튀는 곡선(<b>cubic-bezier(.34,1.7,.5,1)</b>)이 물리적인 느낌을 만들어요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3 사용 -->
+<section class="sec" id="prompt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 3</em><i>·</i>사용</span>
+      <h2 class="title">내 앱에 맞춰<br />배치하는 프롬프트</h2>
+      <p class="sec-lead">11개를 다 넣으라고 하면 앱이 서커스가 됩니다. 이 프롬프트는 <b>어디에 넣을지 먼저 정하고, 내가 승인한 것만</b> 고치라고 시킵니다.</p>
+    </div>
+
+    <div class="body">
+      <div class="prompt">
+        <div class="prompt-top"><span>CLAUDE CODE · BUTTON PROMPT</span><button class="copy" data-copy="p1">복사</button></div>
+        <pre id="p1">지금 열려 있는 내 앱의 버튼을 살아 있게 만들어줘. 시니어 iOS·Android·프론트엔드 엔지니어처럼, 인터랙션 디테일을 보는 눈으로 봐줘.
+
+왜 이걸 하냐면, AI가 만든 버튼은 눌러도 아무 일이 없다가 화면만 바뀌어서 죽은 느낌이 나. 사람들이 좋아하는 앱은 모든 탭에 대답해. 로딩·성공·실패·이유를 보여주는 버튼이 중복 결제와 중복 전송, 포기를 막아.
+목표는 중요한 버튼마다 살아 있고 분명하고 안전하게. 서커스가 되지 않게.
+
+[1단계] 내 앱 먼저 읽기
+- 지금 프레임워크가 뭔지 알려줘 (SwiftUI, UIKit, React Native, Expo, Flutter, 웹).
+- 이미 깔린 애니메이션·햅틱 라이브러리를 알려줘 (Reanimated, Gesture Handler, Moti, expo-haptics, Framer Motion 등).
+- 앱의 중요한 버튼과 토글을 전부 목록으로 뽑고, 각각 무슨 일을 하는지 한 줄씩 적어줘.
+
+[2단계] 아래 14개 패턴을 어디에 쓸지 매칭
+각 항목마다 내 앱 어디에 맞는지, 안 맞으면 왜 안 맞는지 알려줘.
+1. 스피너 → 체크: 서버를 부르는 버튼 (저장·전송·제출·구매).
+2. 길게 눌러 채우기: 크거나 위험한 동작 (결제·송금·계정 삭제).
+3. 밀어서 확정: 예약·주문처럼 실수로 되면 안 되는 것.
+4. 틀리면 흔들림: 잘못된 코드·비밀번호·입력값.
+5. 하트 팝: 좋아요·즐겨찾기·저장.
+6. 화면으로 커지기: 상세 화면으로 열리는 카드·버튼 (SwiftUI matchedTransitionSource + .navigationTransition(.zoom), 또는 Reanimated 공유 요소 전환).
+7. "복사됨": 복사하는 모든 곳 (코드·링크·추천인).
+8. 왜 회색인지 말하기: 회색으로 막힌 모든 버튼. 이유나 빠진 단계를 보여줘.
+9. 플러스 메뉴: 선택지가 여러 개인 '만들기' 버튼. 열리면 X로 바뀌게.
+10. 통통 스위치: 설정 토글.
+11. 리퀴드 글래스: 사진·지도 위에 떠 있는 버튼. iOS 26은 .glassEffect() 또는 .buttonStyle(.glass), 그 아래·안드로이드·웹은 blur 대체.
+12. 되돌리기: 취소해도 되는 삭제·보관 ("정말 지울까요?" 팝업 대신).
+13. 실제 진행률: 업로드·내보내기처럼 2초 넘는 작업.
+14. 햅틱: 성공·실패·중요한 탭에 다른 진동.
+
+[3단계] 만들기
+- 로딩 중에는 버튼을 막아서 두 번 눌리지 않게 하고, 서버 동작은 다시 시도해도 안전하게 만들어줘.
+- 애니메이션은 150~400ms, 터치는 스프링으로.
+- 동작 줄이기(Reduce Motion)를 존중해. 상태 변화는 남기고 큰 움직임만 빼줘.
+- 모든 상태에 스크린리더 라벨을 붙여줘 ("불러오는 중", "저장됨", "복사됨", "사용 안 함: 카드를 추가하세요").
+- 패턴마다 재사용 컴포넌트 하나로 만들어서, 모든 화면이 같은 걸 쓰게 해줘.
+
+내가 어디에 뭘 넣을지 승인하기 전에는 코드를 고치지 마.
+
+[결과물]
+1) 1단계에서 뽑은 버튼 목록.
+2) 14개 각각: 어디에 넣는지(또는 왜 빼는지)와 이유.
+3) 재사용 컴포넌트 코드.
+4) 화면별 코드 변경.
+5) 테스트 체크리스트: 느린 네트워크, 두 번 누르기, 에러, Reduce Motion, 스크린리더, 구형 폰.
+
+모든 탭에는 대답이 있어야 해. 버튼이 말을 걸게 해줘.</pre>
+      </div>
+
+      <details class="peek">
+        <summary>영어 원문도 있어요 <span>원문 그대로 쓰고 싶을 때</span></summary>
+        <div class="prompt">
+          <div class="prompt-top"><span>ORIGINAL · ENGLISH</span><button class="copy" data-copy="p2">복사</button></div>
+          <pre id="p2">Act as a senior iOS, Android, and front-end engineer who specializes in interaction design and the small details that make apps feel premium.
+I want you to upgrade the buttons in my app using the 14 patterns below, but only where each one actually makes the app better.
+
+Why this matters: AI coding tools make buttons that work but feel dead: tap, nothing happens, then the screen changes. The apps people love answer every tap. Buttons that show loading, success, errors, and reasons are also what stop people from double-charging, double-sending, and giving up.
+Your goal is to make every important button in my app feel alive, clear, and safe, without turning it into a circus.
+
+Step 1: Review my app
+Tell me my framework (SwiftUI, UIKit, React Native, Expo, Flutter, web), the animation and haptics libraries I already have (for example Reanimated, Gesture Handler, Moti, expo-haptics, Framer Motion), and list every important button and toggle in the app with what it does.
+
+Step 2: Match each pattern to the right place
+For each of these 14 patterns, tell me where it fits in my app, or that it doesn't fit and why:
+Spinner, then check: Any button that calls the server (save, send, submit, buy).
+Hold to fill: Big or risky actions (pay, send money, delete account).
+Slide to confirm: Bookings, orders, and anything that shouldn't happen by accident.
+Shake on error: Wrong codes, wrong passwords, invalid fields.
+Heart pop: Likes, favorites, saves.
+Grows to screen: Cards and buttons that open a detail screen (SwiftUI matchedTransitionSource with .navigationTransition(.zoom), or Reanimated shared element transitions).
+Says "Copied": Any copy-to-clipboard action (codes, links, referral codes).
+Says why it's gray: Every disabled button. Show the reason or the missing step.
+Plus menu: A main "create" button with several options.
+Bouncy switch: Settings toggles.
+Liquid glass: Floating buttons over photos or maps. On iOS 26 use the native Liquid Glass effect (.glassEffect() or .buttonStyle(.glass) in SwiftUI). On older iOS, Android, and web, use a blur fallback.
+Undo: Deletes and archives that are safe to undo.
+Real progress: Uploads, exports, and anything over 2 seconds.
+Haptics: Success, error, and important taps on mobile.
+
+Step 3: Build them
+Disable the button while it's loading so it can't be tapped twice, and make the server action safe to retry.
+Keep animations short (about 150 to 400 milliseconds) and use springs for touch.
+Respect Reduce Motion: keep the state change, drop the big movement.
+Give every state a screen reader label ("Loading", "Saved", "Copied", "Disabled: add a card to continue").
+Build each pattern as one reusable component so every screen uses the same version.
+Do not modify my code until I approve where each pattern goes.
+
+Required Output
+The button list from Step 1.
+For each of the 14 patterns: Where it goes (or why it's skipped) and Why.
+The reusable components, with code.
+The code changes, screen by screen.
+A test checklist: slow network, tapping twice, errors, Reduce Motion, screen reader, and an older phone.
+
+Every tap deserves an answer. Make your buttons talk back.</pre>
+        </div>
+      </details>
+
+      <h3 class="sub" id="order">쓰는 순서는 네 단계</h3>
+      <ol class="steps">
+        <li>
+          <div>
+            <h4>프로젝트 폴더에서 프롬프트 붙여넣기<em>1분</em></h4>
+            <p>클로드 코드나 커서를 내 앱 폴더에서 열고, 위 프롬프트를 그대로 붙여넣습니다. 프레임워크와 라이브러리를 먼저 읽으라고 했으니, 엉뚱한 문법으로 코드를 쓰지 않아요.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h4>버튼 목록과 매칭표를 먼저 받기<em>고치기 전</em></h4>
+            <p>1단계 버튼 목록과 2단계 매칭표가 먼저 나옵니다. 여기서 “이건 안 맞아”를 걸러내세요. 11개를 다 넣는 게 목표가 아닙니다. 한 화면에 두세 개면 충분해요.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h4>하나씩 승인하고 적용<em>가장 중요</em></h4>
+            <p>“3번만 먼저 만들어줘”처럼 고릅니다. 한 번에 다 적용하면 어디가 좋아졌는지 알 수 없고, 마음에 안 들 때 되돌리기도 어려워요.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h4>폰에서 직접 눌러 확인<em>3분</em></h4>
+            <p>PC 브라우저에서는 멀쩡하던 것이 폰에서 늦게 반응합니다. 두 번 누르기, 느린 네트워크, 그리고 설정에서 동작 줄이기를 켠 상태까지 봐두세요.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="sub" id="say">이럴 때 이렇게 말하기</h3>
+      <table class="tbl">
+        <thead><tr><th>증상</th><th>이렇게 말하면 됩니다</th></tr></thead>
+        <tbody>
+          <tr><td>버튼을 눌러도 반응이 없어요</td><td class="say">“누르는 즉시 스피너로 바뀌고, 끝나면 체크로 바꿔줘. 로딩 중엔 눌리지 않게 막아줘”</td></tr>
+          <tr><td>두 번 눌러서 두 번 저장됐어요</td><td class="say">“로딩 상태에서 버튼을 비활성화하고, 같은 요청이 두 번 가도 한 번만 처리되게 해줘”</td></tr>
+          <tr><td>회색 버튼이 왜 안 눌리는지 모르겠어요</td><td class="say">“비활성 버튼마다 이유를 한 줄로 붙여줘. ‘카드를 추가하면 열려요’처럼”</td></tr>
+          <tr><td>애니메이션이 너무 느리고 과해요</td><td class="say">“전부 150~400ms로 줄이고, 스프링은 끝에서 살짝만 튀게. 화면당 두 개까지만 남겨줘”</td></tr>
+          <tr><td>유리가 촌스럽고 글자가 안 읽혀요</td><td class="say">“블러는 줄이고 가장자리 굴절만 남겨줘. 유리 위 글자 대비부터 확인해줘”</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub">마지막 점검</h3>
+      <ul class="check rich" id="check2">
+        <li><i class="box"></i><span><b>버튼마다 대답이 있다</b><i>누르는 순간 로딩·성공·실패 중 하나가 보인다</i></span></li>
+        <li><i class="box"></i><span><b>한 화면에 두 개를 넘지 않는다</b><i>같은 화면에 통통 스위치와 하트 팝이 같이 있으면 산만해진다</i></span></li>
+        <li><i class="box"></i><span><b>회색 버튼이 말을 한다</b><i>막힌 이유나 빠진 단계가 한 줄로 붙어 있다</i></span></li>
+        <li><i class="box"></i><span><b>동작 줄이기에서도 쓸 수 있다</b><i>설정에서 모션을 줄여도 상태는 그대로 보인다</i></span></li>
+        <li><i class="box"></i><span><b>실제 폰에서 확인했다</b><i>두 번 누르기, 느린 네트워크, 구형 폰까지</i></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title">여기까지 했는데 안 될 때</h2>
+      <p class="sec-lead">가장 많이 받은 순서입니다.</p>
+    </div>
+
+    <div class="faq">
+      <details class="faq-item" open>
+        <summary>돈이 드나요?</summary>
+        <div class="answer">
+          <p>이 페이지와 프롬프트는 무료입니다. 로그인도 필요 없어요.</p>
+          <p>다만 프롬프트를 실행하는 도구는 각자 요금제를 따릅니다. 클로드 코드와 커서는 유료 플랜이 필요하고, 무료로 해보려면 만든 코드를 챗GPT나 클로드 채팅에 붙여넣어 물어보는 방식으로도 됩니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>어떤 앱이나 웹에 쓸 수 있나요?</summary>
+        <div class="answer">
+          <p>SwiftUI, UIKit, React Native, Expo, Flutter, 그리고 웹까지 됩니다. 프롬프트가 내 프레임워크를 먼저 확인하고 그 문법으로 코드를 씁니다.</p>
+          <p>앱이 아니라 웹사이트여도 괜찮아요. 버튼 스피너·복사됨·왜 회색인지는 웹에서도 그대로 체감이 큽니다. 햅틱처럼 폰에만 있는 것은 웹에서 자동으로 빠집니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>이미 만든 앱에도 되나요?</summary>
+        <div class="answer">
+          <p>됩니다. 오히려 그쪽이 결과가 빨리 보여요. 프롬프트가 지금 앱의 버튼을 먼저 목록으로 뽑고, 어디에 뭘 넣을지 매칭표를 먼저 줍니다.</p>
+          <p>코드를 고치기 전에 승인을 받게 해뒀으니, 목록을 읽고 원하는 것만 골라 적용하세요.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>리퀴드 글래스는 주의할 게 있나요?</summary>
+        <div class="answer">
+          <p>세 가지입니다. 첫째, <b>한 화면에 한 곳만</b>. 유리 효과는 뒤를 실제로 흐리게 만드니까 여러 개 겹치면 스크롤이 끊깁니다.</p>
+          <p>둘째, <b>유리 위 글자 대비</b>를 꼭 확인하세요. 밝은 사진 위에서는 흰 글자가 사라집니다. 셋째, iOS 26이 아니거나 안드로이드·웹이면 blur로 대신하고, 동작 줄이기·투명도 줄이기 설정에서는 효과를 꺼두게 하세요.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>버튼이 너무 화려해지지 않을까요?</summary>
+        <div class="answer">
+          <p>그게 진짜 위험입니다. AI에게 “다 넣어줘”라고 하면 스위치가 통통 튀고 하트가 터지고 유리가 반짝이는 화면이 나와요.</p>
+          <p>그래서 프롬프트에 <b>“내가 승인하기 전에는 고치지 마”</b>와 <b>“서커스가 되지 않게”</b>를 넣었습니다. 화면당 두 개, 애니메이션 150~400ms를 기준으로 잡으세요.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>클로드 코드 없이 챗GPT로도 되나요?</summary>
+        <div class="answer">
+          <p>됩니다. 다만 챗GPT는 내 파일을 직접 고치지 못해서, 코드를 붙여넣고 받은 답을 다시 붙여넣는 왕복이 생깁니다.</p>
+          <p>한두 개만 바꿀 거라면 채팅으로도 충분하고, 앱 전체 버튼을 정리하려면 파일을 읽고 고칠 수 있는 도구를 권합니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>어떤 버튼부터 바꾸면 좋을까요?</summary>
+        <div class="answer">
+          <p>가장 많이 눌리는 버튼 하나부터. 보통 <b>저장·전송·결제</b>예요. 여기에 스피너→체크 하나만 붙여도 앱이 다르게 느껴집니다.</p>
+          <p>그다음이 회색 버튼입니다. 이유를 말해주는 것만으로 “이 앱은 나를 알고 있다”는 느낌이 나요.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div class="wrap">
+    <img src="./assets/UPD_A_21c_done-final.png" alt="두 팔을 번쩍 든 물방울 캐릭터" />
+    <h2>여기까지예요</h2>
+    <p>버튼은 앱에서 가장 자주 만나는 얼굴입니다. 여기에 대답을 붙이는 것만으로 AI 티가 확 줄어요.</p>
+    <p>11개를 다 넣지 마세요. <b>가장 많이 눌리는 하나</b>부터 시작하는 쪽이 결국 빨라요.</p>
+    <div class="save">🫧 생존치트키와 효율화 시스템은 @unprompted.note에서 계속 올려요</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 @unprompted.note</span>
+    <span>P007 · AI 티 안 나는 앱 버튼 11개</span>
+  </div>
+</footer>
+
+</main>
+
+<pre id="s1" class="sr-only" aria-hidden="true">.hold{position:relative;overflow:hidden;touch-action:none}
+.hold .fill{position:absolute;inset:0 auto 0 0;width:0;
+  background:#5CE1E6;transition:width .2s}
+.hold.pressing .fill{transition:none}   /* 누르는 동안엔 즉시 */</pre>
+<pre id="s2" class="sr-only" aria-hidden="true">let t, done = false;
+btn.addEventListener('pointerdown', () => {
+  done = false; btn.classList.add('pressing');
+  const start = performance.now();
+  const tick = (now) => {
+    const p = Math.min((now - start) / 900, 1);   // 0.9초
+    fill.style.width = (p * 100) + '%';
+    if (p < 1) t = requestAnimationFrame(tick);
+    else { done = true; onConfirm(); }
+  };
+  t = requestAnimationFrame(tick);
+});
+btn.addEventListener('pointerup', () => {
+  cancelAnimationFrame(t);
+  btn.classList.remove('pressing');
+  if (!done) fill.style.width = '0';             // 떼면 취소
+});</pre>
+<pre id="s3" class="sr-only" aria-hidden="true">@keyframes shake{
+  10%,90%{transform:translateX(-2px)}
+  20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-6px)}
+  40%,60%{transform:translateX(6px)}
+}
+.field.bad{animation:shake .42s}
+
+/* 통통 스위치는 이동 곡선 하나로 끝납니다 */
+.knob{transition:transform .42s cubic-bezier(.34,1.7,.5,1)}
+
+@media (prefers-reduced-motion: reduce){
+  .field.bad{animation:none}          /* 상태는 남기고 움직임만 뺌 */
+  .knob{transition-duration:.01ms}
+}</pre>
+<pre id="p1" class="sr-only" aria-hidden="true">지금 열려 있는 내 앱의 버튼을 살아 있게 만들어줘. 시니어 iOS·Android·프론트엔드 엔지니어처럼, 인터랙션 디테일을 보는 눈으로 봐줘.
+
+왜 이걸 하냐면, AI가 만든 버튼은 눌러도 아무 일이 없다가 화면만 바뀌어서 죽은 느낌이 나. 사람들이 좋아하는 앱은 모든 탭에 대답해. 로딩·성공·실패·이유를 보여주는 버튼이 중복 결제와 중복 전송, 포기를 막아.
+목표는 중요한 버튼마다 살아 있고 분명하고 안전하게. 서커스가 되지 않게.
+
+[1단계] 내 앱 먼저 읽기
+- 지금 프레임워크가 뭔지 알려줘 (SwiftUI, UIKit, React Native, Expo, Flutter, 웹).
+- 이미 깔린 애니메이션·햅틱 라이브러리를 알려줘 (Reanimated, Gesture Handler, Moti, expo-haptics, Framer Motion 등).
+- 앱의 중요한 버튼과 토글을 전부 목록으로 뽑고, 각각 무슨 일을 하는지 한 줄씩 적어줘.
+
+[2단계] 아래 14개 패턴을 어디에 쓸지 매칭
+각 항목마다 내 앱 어디에 맞는지, 안 맞으면 왜 안 맞는지 알려줘.
+1. 스피너 → 체크: 서버를 부르는 버튼 (저장·전송·제출·구매).
+2. 길게 눌러 채우기: 크거나 위험한 동작 (결제·송금·계정 삭제).
+3. 밀어서 확정: 예약·주문처럼 실수로 되면 안 되는 것.
+4. 틀리면 흔들림: 잘못된 코드·비밀번호·입력값.
+5. 하트 팝: 좋아요·즐겨찾기·저장.
+6. 화면으로 커지기: 상세 화면으로 열리는 카드·버튼 (SwiftUI matchedTransitionSource + .navigationTransition(.zoom), 또는 Reanimated 공유 요소 전환).
+7. "복사됨": 복사하는 모든 곳 (코드·링크·추천인).
+8. 왜 회색인지 말하기: 회색으로 막힌 모든 버튼. 이유나 빠진 단계를 보여줘.
+9. 플러스 메뉴: 선택지가 여러 개인 '만들기' 버튼. 열리면 X로 바뀌게.
+10. 통통 스위치: 설정 토글.
+11. 리퀴드 글래스: 사진·지도 위에 떠 있는 버튼. iOS 26은 .glassEffect() 또는 .buttonStyle(.glass), 그 아래·안드로이드·웹은 blur 대체.
+12. 되돌리기: 취소해도 되는 삭제·보관 ("정말 지울까요?" 팝업 대신).
+13. 실제 진행률: 업로드·내보내기처럼 2초 넘는 작업.
+14. 햅틱: 성공·실패·중요한 탭에 다른 진동.
+
+[3단계] 만들기
+- 로딩 중에는 버튼을 막아서 두 번 눌리지 않게 하고, 서버 동작은 다시 시도해도 안전하게 만들어줘.
+- 애니메이션은 150~400ms, 터치는 스프링으로.
+- 동작 줄이기(Reduce Motion)를 존중해. 상태 변화는 남기고 큰 움직임만 빼줘.
+- 모든 상태에 스크린리더 라벨을 붙여줘 ("불러오는 중", "저장됨", "복사됨", "사용 안 함: 카드를 추가하세요").
+- 패턴마다 재사용 컴포넌트 하나로 만들어서, 모든 화면이 같은 걸 쓰게 해줘.
+
+내가 어디에 뭘 넣을지 승인하기 전에는 코드를 고치지 마.
+
+[결과물]
+1) 1단계에서 뽑은 버튼 목록.
+2) 14개 각각: 어디에 넣는지(또는 왜 빼는지)와 이유.
+3) 재사용 컴포넌트 코드.
+4) 화면별 코드 변경.
+5) 테스트 체크리스트: 느린 네트워크, 두 번 누르기, 에러, Reduce Motion, 스크린리더, 구형 폰.
+
+모든 탭에는 대답이 있어야 해. 버튼이 말을 걸게 해줘.</pre>
+<pre id="p2" class="sr-only" aria-hidden="true">Act as a senior iOS, Android, and front-end engineer who specializes in interaction design and the small details that make apps feel premium.
+I want you to upgrade the buttons in my app using the 14 patterns below, but only where each one actually makes the app better.
+
+Why this matters: AI coding tools make buttons that work but feel dead: tap, nothing happens, then the screen changes. The apps people love answer every tap. Buttons that show loading, success, errors, and reasons are also what stop people from double-charging, double-sending, and giving up.
+Your goal is to make every important button in my app feel alive, clear, and safe, without turning it into a circus.
+
+Step 1: Review my app
+Tell me my framework (SwiftUI, UIKit, React Native, Expo, Flutter, web), the animation and haptics libraries I already have (for example Reanimated, Gesture Handler, Moti, expo-haptics, Framer Motion), and list every important button and toggle in the app with what it does.
+
+Step 2: Match each pattern to the right place
+For each of these 14 patterns, tell me where it fits in my app, or that it doesn't fit and why:
+Spinner, then check: Any button that calls the server (save, send, submit, buy).
+Hold to fill: Big or risky actions (pay, send money, delete account).
+Slide to confirm: Bookings, orders, and anything that shouldn't happen by accident.
+Shake on error: Wrong codes, wrong passwords, invalid fields.
+Heart pop: Likes, favorites, saves.
+Grows to screen: Cards and buttons that open a detail screen (SwiftUI matchedTransitionSource with .navigationTransition(.zoom), or Reanimated shared element transitions).
+Says "Copied": Any copy-to-clipboard action (codes, links, referral codes).
+Says why it's gray: Every disabled button. Show the reason or the missing step.
+Plus menu: A main "create" button with several options.
+Bouncy switch: Settings toggles.
+Liquid glass: Floating buttons over photos or maps. On iOS 26 use the native Liquid Glass effect (.glassEffect() or .buttonStyle(.glass) in SwiftUI). On older iOS, Android, and web, use a blur fallback.
+Undo: Deletes and archives that are safe to undo.
+Real progress: Uploads, exports, and anything over 2 seconds.
+Haptics: Success, error, and important taps on mobile.
+
+Step 3: Build them
+Disable the button while it's loading so it can't be tapped twice, and make the server action safe to retry.
+Keep animations short (about 150 to 400 milliseconds) and use springs for touch.
+Respect Reduce Motion: keep the state change, drop the big movement.
+Give every state a screen reader label ("Loading", "Saved", "Copied", "Disabled: add a card to continue").
+Build each pattern as one reusable component so every screen uses the same version.
+Do not modify my code until I approve where each pattern goes.
+
+Required Output
+The button list from Step 1.
+For each of the 14 patterns: Where it goes (or why it's skipped) and Why.
+The reusable components, with code.
+The code changes, screen by screen.
+A test checklist: slow network, tapping twice, errors, Reduce Motion, screen reader, and an older phone.
+
+Every tap deserves an answer. Make your buttons talk back.</pre>
+
+<script>
+(function(){
+  /* ── 공통: 복사 ── */
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  function copyFrom(btn){
+    var id = btn.getAttribute('data-copy');
+    var el = id && document.getElementById(id);
+    if(!el) return false;
+    var text = (el.textContent || '').trim();
+    var label = btn.dataset.label || btn.textContent;
+    btn.dataset.label = label;
+    var done = function(){
+      btn.textContent = '복사됐어요 ✓';
+      btn.classList.add('done');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function(){ btn.textContent = label; btn.classList.remove('done'); }, 2000);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+    } else { fallback(text, done); }
+    return true;
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.dataset.label = btn.textContent;
+    btn.addEventListener('click', function(){ copyFrom(btn); });
+  });
+
+  /* ── 체크리스트 ── */
+  document.querySelectorAll('.check li').forEach(function(li){
+    li.addEventListener('click', function(){ li.classList.toggle('on'); });
+  });
+
+  /* ══ 버튼 11개 체험 (#btn-demo 안에서만) ══ */
+  var root = document.getElementById('btn-demo');
+  if(!root) return;
+  var q = function(sel){ return root.querySelector(sel); };
+
+  /* 01 스피너 → 체크 */
+  (function(){
+    var b = q('#dReserve'); if(!b) return;
+    var lbl = b.querySelector('.lbl'), t1, t2;
+    b.addEventListener('click', function(){
+      if(b.dataset.state) return;
+      b.dataset.state = 'busy';
+      b.classList.add('is-busy');
+      b.setAttribute('aria-busy','true');
+      lbl.textContent = '예약 중';
+      t1 = setTimeout(function(){
+        b.dataset.state = 'done';
+        b.classList.remove('is-busy');
+        b.classList.add('is-done');
+        b.setAttribute('aria-busy','false');
+        lbl.textContent = '예약됨';
+        t2 = setTimeout(function(){
+          b.dataset.state = '';
+          b.classList.remove('is-done');
+          lbl.textContent = '예약하기';
+        }, 1900);
+      }, 1200);
+    });
+  })();
+
+  /* 02 길게 눌러 채우기 */
+  (function(){
+    var b = q('#dHold'); if(!b) return;
+    var fill = b.querySelector('.fill'), lbl = b.querySelector('.lbl');
+    var raf = 0, start = 0, done = false, reset;
+    function stop(complete){
+      if(raf) cancelAnimationFrame(raf);
+      raf = 0;
+      b.classList.remove('is-pressing');
+      if(complete){
+        done = true;
+        b.classList.add('is-done');
+        lbl.textContent = '송금됨';
+        fill.style.width = '100%';
+        reset = setTimeout(function(){
+          done = false;
+          b.classList.remove('is-done');
+          fill.style.width = '0';
+          lbl.textContent = '길게 눌러 송금';
+        }, 1600);
+      } else if(!done){
+        fill.style.width = '0';
+        lbl.textContent = '길게 눌러 송금';
+      }
+    }
+    b.addEventListener('pointerdown', function(e){
+      if(done) return;
+      e.preventDefault();
+      clearTimeout(reset);
+      start = performance.now();
+      b.classList.add('is-pressing');
+      lbl.textContent = '누르고 있어요';
+      (function tick(now){
+        var p = Math.min((now - start) / 900, 1);
+        fill.style.width = (p * 100) + '%';
+        if(p < 1){ raf = requestAnimationFrame(tick); }
+        else { raf = 0; stop(true); }
+      })(start);
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+      b.addEventListener(ev, function(){ if(!done) stop(false); });
+    });
+  })();
+
+  /* 03 밀어서 확정 */
+  (function(){
+    var track = q('#dSlide'); if(!track) return;
+    var knob = q('#dKnob'), bar = track.querySelector('.slide-bar'), lbl = track.querySelector('.slide-lbl');
+    var dragging = false, sx = 0, maxX = 0, dx = 0, reset;
+    knob.addEventListener('pointerdown', function(e){
+      if(track.classList.contains('is-done')) return;
+      dragging = true; sx = e.clientX; dx = 0;
+      maxX = track.clientWidth - knob.offsetWidth - 6;
+      knob.style.transition = 'none';
+      knob.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    knob.addEventListener('pointermove', function(e){
+      if(!dragging) return;
+      dx = Math.max(0, Math.min(e.clientX - sx, maxX));
+      knob.style.transform = 'translateX(' + dx + 'px)';
+      bar.style.width = (dx + knob.offsetWidth) + 'px';
+      lbl.style.opacity = String(1 - dx / (maxX || 1) * 0.8);
+    });
+    function end(){
+      if(!dragging) return;
+      dragging = false;
+      knob.style.transition = '';
+      if(maxX && dx > maxX * 0.85){
+        knob.style.transform = 'translateX(' + maxX + 'px)';
+        bar.style.width = '100%';
+        track.classList.add('is-done');
+        lbl.textContent = '예약 확정됨';
+        lbl.style.opacity = '1';
+        reset = setTimeout(function(){
+          track.classList.remove('is-done');
+          knob.style.transform = 'translateX(0)';
+          bar.style.width = '0';
+          lbl.textContent = '밀어서 예약 확정';
+        }, 2000);
+      } else {
+        knob.style.transform = 'translateX(0)';
+        bar.style.width = '0';
+        lbl.style.opacity = '1';
+      }
+    }
+    knob.addEventListener('pointerup', end);
+    knob.addEventListener('pointercancel', end);
+  })();
+
+  /* 04 틀리면 흔들림 */
+  (function(){
+    var inp = q('#dCode'), btn = q('#dCodeBtn'); if(!inp || !btn) return;
+    function check(){
+      var v = (inp.value || '').trim();
+      inp.classList.remove('bad','good');
+      void inp.offsetWidth;
+      if(v === '8241'){
+        inp.classList.add('good');
+      } else {
+        inp.classList.add('bad');
+        try{ if(navigator.vibrate) navigator.vibrate(18); }catch(e){}
+      }
+    }
+    btn.addEventListener('click', check);
+    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); check(); } });
+    inp.addEventListener('input', function(){ inp.classList.remove('bad','good'); });
+  })();
+
+  /* 05 하트 팝 */
+  (function(){
+    var h = q('#dHeart'); if(!h) return;
+    h.addEventListener('click', function(){
+      var on = h.classList.contains('on');
+      h.classList.remove('on');
+      h.setAttribute('aria-pressed', String(!on));
+      void h.offsetWidth;
+      if(!on){
+        h.classList.add('on');
+        try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+      }
+    });
+  })();
+
+  /* 06 화면으로 커지기 */
+  (function(){
+    var card = q('#dGrow'), open = q('#dGrowOpen'), back = q('#dGrowBack');
+    if(!card || !open || !back) return;
+    open.addEventListener('click', function(){ card.classList.add('open'); back.focus({preventScroll:true}); });
+    back.addEventListener('click', function(){ card.classList.remove('open'); open.focus({preventScroll:true}); });
+  })();
+
+  /* 07 복사됨 (실제 복사 + 상태 변화) */
+  (function(){
+    var b = q('#dCopy'); if(!b) return;
+    var lbl = '프롬프트 복사', t;
+    b.addEventListener('click', function(){
+      var el = document.getElementById('q1');
+      if(!el) return;
+      var text = (el.textContent || '').trim();
+      var done = function(){
+        b.textContent = '복사됨 ✓';
+        b.classList.add('is-done');
+        clearTimeout(t);
+        t = setTimeout(function(){ b.textContent = lbl; b.classList.remove('is-done'); }, 1400);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+      } else { fallback(text, done); }
+    });
+  })();
+
+  /* 08 왜 회색인지 */
+  (function(){
+    var b = q('#dGray'), note = q('#dGrayNote'), chk = q('#dCard');
+    if(!b || !note || !chk) return;
+    b.addEventListener('click', function(){
+      if(b.classList.contains('live')){
+        var old = b.textContent;
+        b.textContent = '결제 화면으로 →';
+        setTimeout(function(){ b.textContent = old; }, 1200);
+        return;
+      }
+      note.classList.remove('pulse');
+      void note.offsetWidth;
+      note.classList.add('pulse');
+    });
+    chk.addEventListener('change', function(){
+      if(chk.checked){
+        b.classList.add('live');
+        b.setAttribute('aria-disabled','false');
+        b.textContent = '결제하기';
+        note.textContent = '이제 열렸어요. 눌러보세요.';
+      } else {
+        b.classList.remove('live');
+        b.setAttribute('aria-disabled','true');
+        b.textContent = '결제하기';
+        note.textContent = '카드를 추가하면 열려요';
+      }
+    });
+  })();
+
+  /* 09 플러스 메뉴 */
+  (function(){
+    var b = q('#dPlus'), menu = q('#dPlusMenu');
+    if(!b || !menu) return;
+    function toggle(on){
+      var isOpen = on === undefined ? !menu.classList.contains('open') : on;
+      menu.classList.toggle('open', isOpen);
+      b.classList.toggle('open', isOpen);
+      b.setAttribute('aria-expanded', String(isOpen));
+    }
+    b.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
+    menu.querySelectorAll('button').forEach(function(item){
+      item.addEventListener('click', function(e){
+        e.stopPropagation();
+        toggle(false);
+      });
+    });
+    document.addEventListener('click', function(){ if(menu.classList.contains('open')) toggle(false); });
+  })();
+
+  /* 10 통통 스위치 */
+  (function(){
+    var s = q('#dSwitch'); if(!s) return;
+    s.addEventListener('click', function(){
+      var on = s.getAttribute('aria-checked') === 'true';
+      s.setAttribute('aria-checked', String(!on));
+      try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
+    });
+  })();
+
+  /* 11 리퀴드 글래스 */
+  (function(){
+    var g = q('#dGlass'); if(!g) return;
+    var lbl = '지금 예약', t;
+    g.addEventListener('click', function(){
+      g.textContent = '예약 완료 ✓';
+      clearTimeout(t);
+      t = setTimeout(function(){ g.textContent = lbl; }, 1500);
+    });
+  })();
+})();
+</script>
+</body>
+</html>
