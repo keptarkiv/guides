@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>[P009] 같은 클로드인데 왜 내 사이트만 밋밋할까 — 디자인 재료 4개</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d1d1f'/%3E%3C/svg%3E">
+<meta name="description" content="Paper Shaders·Cobe·React Bits·Magic UI. 공개 레포 네 개를 어디에 쓰는지, 라이선스와 모바일 무게까지 같이 정리했습니다. 코딩을 몰라도 클로드에 주소 하나 던지면 됩니다." />
+<style>
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+  :root{
+    --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --faint:#86868b;
+    --bg:#ffffff; --soft:#f5f5f7; --soft-2:#fafafa; --line:#e6e6eb;
+    --blue:#0071e3; --blue-soft:#eaf3ff; --cyan:#5CE1E6;
+    --r-lg:26px; --r-md:18px; --r-sm:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:66px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:16.5px; line-height:1.7; letter-spacing:-0.012em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  .wrap{width:100%; max-width:980px; margin:0 auto; padding:0 24px}
+  .body p{color:var(--ink-2)}
+  .body strong,.body b{color:var(--ink); font-weight:600}
+
+  /* top bar */
+  .bar{
+    position:sticky; top:0; z-index:50; height:52px; display:flex; align-items:center;
+    background:rgba(255,255,255,.78); backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.07);
+  }
+  .bar .wrap{display:flex; align-items:center; gap:14px}
+  .brandbar{font-size:13.5px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap}
+  .brandbar span{color:var(--faint); font-weight:400}
+
+  /* hero */
+  .hero{padding:46px 0 30px}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(12px,3vw,48px); align-items:center}
+  .eyebrow{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
+  h1{margin:10px 0 14px; font-size:clamp(23px,5.2vw,64px); line-height:1.06; letter-spacing:-0.045em; font-weight:700}
+  .hero p.lead{font-size:clamp(14px,1.5vw,19px); line-height:1.58; color:var(--ink-2); margin:0; max-width:40ch; letter-spacing:-0.02em}
+  .hero-art{position:relative; display:flex; justify-content:center}
+  .hero-art::before{
+    content:""; position:absolute; inset:-8% -4% -6% -4%; border-radius:50%;
+    background:radial-gradient(circle at 52% 42%, #eef4ff 0%, #f7f7fa 46%, rgba(255,255,255,0) 72%);
+    filter:blur(2px);
+  }
+  .hero-art img{position:relative; width:clamp(88px,24vw,330px); filter:drop-shadow(0 20px 30px rgba(40,60,90,.13))}
+
+  /* 인사 */
+  .hello{padding:0}
+  .hello-card{background:var(--soft-2); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(16px,2.4vw,30px) clamp(18px,3.2vw,38px)}
+  .hello-card p{margin:0 0 9px; color:var(--ink-2); font-size:clamp(14px,1.1vw,15.5px); line-height:1.65}
+  .hello-card p:last-of-type{margin-bottom:0}
+  .hello-card b{color:var(--ink); font-weight:600}
+  .sign{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px; color:var(--faint); line-height:1}
+  .sign img{width:24px; height:24px; object-fit:contain}
+
+  /* ⚡ */
+  .quick-wrap{padding:16px 0 0}
+  .quick{background:var(--ink); color:#fff; border-radius:var(--r-lg); padding:clamp(18px,2.6vw,26px) clamp(18px,3vw,30px); display:flex; align-items:center; justify-content:space-between; gap:18px}
+  .quick-title{font-size:clamp(19px,2.4vw,24px); font-weight:700; letter-spacing:-0.03em; margin:0 0 5px; line-height:1.25}
+  .quick p{margin:0; font-size:clamp(13.5px,1.1vw,14.5px); line-height:1.55; color:rgba(255,255,255,.72)}
+  .quick-btn{appearance:none; border:0; cursor:pointer; flex:0 0 auto; font:inherit; font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); background:#fff; border-radius:999px; padding:14px 22px; transition:transform .15s, background .15s, color .15s; white-space:nowrap}
+  .quick-btn:hover{transform:translateY(-1px)}
+  .quick-btn.done{background:#34c759; color:#fff}
+  .quick-note{margin:9px 2px 0; font-size:12px; color:var(--faint)}
+  .quick-note a{color:var(--muted); border-bottom:1px solid var(--line)}
+
+  /* 로드맵 */
+  .toc{padding:24px 0 30px}
+  .toc-cap{display:block; font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); margin:0 0 10px}
+  .road{display:grid; align-items:stretch; grid-template-columns:1fr 36px 1fr 36px 1fr}
+  .road-step{min-width:0; display:flex; flex-direction:column; gap:7px; border:1px solid var(--line); border-radius:16px; background:#fff; padding:14px 16px 15px; transition:border-color .18s, box-shadow .18s}
+  .road-step:hover{border-color:#d5d5da; box-shadow:0 8px 20px rgba(0,0,0,.045)}
+  .road-top{display:flex; align-items:baseline; gap:8px; min-width:0}
+  .road-no{font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--blue); font-variant-numeric:tabular-nums}
+  .road-name{font-size:16px; font-weight:600; letter-spacing:-0.025em; color:var(--ink); white-space:nowrap}
+  .road-links{display:flex; flex-wrap:wrap; align-items:baseline; row-gap:1px; font-size:12.5px; line-height:1.5; letter-spacing:-0.012em}
+  .road-links a{color:var(--muted); transition:color .15s; white-space:nowrap}
+  .road-links a:hover{color:var(--ink)}
+  .road-links a:not(:last-child)::after{content:"·"; color:#c7c7cc; margin:0 6px; font-weight:400}
+  .road-arrow{display:flex; align-items:center; justify-content:center; color:#b4b4bb; font-size:13px; line-height:1}
+
+  .step-tag{display:inline-flex; align-items:center; gap:7px; margin:0 0 13px; padding:6px 12px 6px 11px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:11.5px; font-weight:600; letter-spacing:-0.005em; color:var(--ink-2); line-height:1}
+  .step-tag em{font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.11em; color:var(--blue)}
+  .step-tag i{font-style:normal; color:#c7c7cc; font-weight:400}
+
+  /* sections */
+  section.sec{padding:54px 0; border-top:1px solid var(--line)}
+  section.sec.alt{background:var(--soft)}
+  .sec-head{margin-bottom:26px}
+  h2.title{font-size:clamp(24px,3.2vw,36px); line-height:1.22; letter-spacing:-0.035em; margin:0 0 12px; font-weight:700}
+  .sec-lead{font-size:16px; color:var(--ink-2); margin:0; max-width:62ch}
+  h3.sub{font-size:14.5px; font-weight:600; letter-spacing:-0.01em; margin:34px 0 10px; color:var(--ink)}
+  p{margin:0 0 16px}
+
+  .tbl{width:100%; border-collapse:collapse; margin:6px 0 8px; font-size:15.5px}
+  .tbl th{text-align:left; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); font-weight:600; padding:0 0 10px; border-bottom:1px solid var(--ink)}
+  .tbl td{padding:16px 16px 16px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2); line-height:1.64}
+  .tbl td:first-child{width:31%; color:var(--ink); font-weight:600; padding-right:24px}
+  .tbl td:first-child small{display:block; font-weight:400; font-size:12px; color:var(--faint); margin-top:5px; letter-spacing:0; line-height:1.5}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl td .cell-lbl{display:block; line-height:1.36}
+  .tbl td b{color:var(--ink); font-weight:600}
+
+  .note{background:var(--soft); border-radius:var(--r-md); padding:18px 22px 18px 24px; margin:20px 0; font-size:14.5px; line-height:1.68; color:var(--ink-2)}
+  .note.blue{background:var(--blue-soft)}
+  .note b{color:var(--ink)}
+  .note .label{display:block; font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin-bottom:6px}
+  .note p{margin:0 0 8px}
+  .note p:last-child{margin-bottom:0}
+
+  .steps{counter-reset:s; list-style:none; margin:4px 0 0; padding:0}
+  .steps li{counter-increment:s; display:grid; grid-template-columns:34px 1fr; gap:14px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{content:counter(s); width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:2px}
+  .steps h4{margin:0 0 3px; font-size:15.5px; font-weight:600; letter-spacing:-0.015em}
+  .steps p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.62}
+  .steps code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:13px; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:1px 6px; color:var(--ink)}
+  .steps > li > div{min-width:0}
+
+  .prompt{position:relative; margin:18px 0 8px; background:#1d1d1f; border-radius:var(--r-md); overflow:hidden}
+  .prompt-top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px 10px 16px; border-bottom:1px solid rgba(255,255,255,.09)}
+  .prompt-top span{font-size:11.5px; color:rgba(255,255,255,.55); letter-spacing:.04em}
+  .copy{appearance:none; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff; font:inherit; font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer; transition:background .15s, border-color .15s, color .15s; white-space:nowrap}
+  .copy:hover{background:rgba(255,255,255,.16)}
+  .copy.done{background:#fff; color:#1d1d1f; border-color:#fff}
+  .prompt pre{margin:0; padding:16px 18px 20px; overflow-x:auto; color:#f2f2f4; font-family:"SF Mono",ui-monospace,Menlo,Consolas,"NanumGothicCoding",monospace; font-size:12.8px; line-height:1.8; letter-spacing:0; white-space:pre-wrap; word-break:break-word}
+  .prompt pre b{color:#5CE1E6; font-weight:600}
+
+  .sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+  .check{list-style:none; margin:12px 0 0; padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; background:#fff}
+  .check li{display:flex; gap:12px; align-items:flex-start; padding:13px 18px; border-bottom:1px solid var(--line); cursor:pointer; background:#fff; transition:background .15s}
+  .check li:last-child{border-bottom:none}
+  .check li:hover{background:var(--soft-2)}
+  .box{width:19px; height:19px; border-radius:6px; border:1.5px solid #c7c7cc; flex:0 0 auto; margin-top:2px; position:relative; transition:.15s}
+  .check li.on .box{background:var(--ink); border-color:var(--ink)}
+  .check li.on .box::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+  .check span{font-size:14.5px; color:var(--ink-2); line-height:1.55; min-width:0}
+  .check span b{color:var(--ink); font-weight:600; display:block; margin-bottom:2px}
+  .check span i{font-style:normal; color:var(--muted); font-size:13.5px}
+
+  .faq{border-top:1px solid var(--line)}
+  details.faq-item{border-bottom:1px solid var(--line)}
+  details.faq-item summary{list-style:none; cursor:pointer; padding:18px 40px 18px 0; position:relative; font-size:16px; font-weight:600; letter-spacing:-0.02em; color:var(--ink)}
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{content:""; position:absolute; right:6px; top:50%; width:10px; height:10px; border-right:1.6px solid var(--faint); border-bottom:1.6px solid var(--faint); transform:translateY(-70%) rotate(45deg); transition:transform .2s}
+  details.faq-item[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details.faq-item .answer{padding:0 40px 20px 0; font-size:14.8px; color:var(--muted); line-height:1.7}
+  details.faq-item .answer p{margin:0 0 8px}
+  details.faq-item .answer p:last-child{margin:0}
+
+  .closing{padding:64px 0 72px; border-top:1px solid var(--line); text-align:center}
+  .closing img{width:170px; margin:0 auto 22px; filter:drop-shadow(0 16px 26px rgba(40,60,90,.12))}
+  .closing h2{font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.035em; margin:0 0 14px; font-weight:700}
+  .closing p{color:var(--muted); max-width:52ch; margin:0 auto 12px; font-size:15.5px}
+  .closing .save{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:13.5px; font-weight:600; color:var(--blue)}
+  footer{padding:26px 0 40px; border-top:1px solid var(--line); font-size:12px; color:var(--faint)}
+  footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+  /* ═══ 재료 카드 ═══ */
+  .repos{display:grid; gap:14px; margin:22px 0 6px}
+  .repo{border:1px solid var(--line); border-radius:var(--r-md); background:#fff; padding:clamp(16px,2.4vw,24px) clamp(16px,2.6vw,26px)}
+  .repo-top{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
+  .repo-no{font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--blue); font-variant-numeric:tabular-nums}
+  .repo-name{font-size:18px; font-weight:700; letter-spacing:-0.03em; color:var(--ink)}
+  .repo-maker{font-size:12px; color:var(--faint); letter-spacing:0}
+  .repo-use{margin-left:auto; font-size:11.5px; font-weight:600; color:var(--ink-2); background:var(--soft); border-radius:999px; padding:4px 11px; white-space:nowrap}
+  .repo-line{margin:8px 0 4px; font-size:14.5px; color:var(--ink-2); line-height:1.62}
+  .repo-link{display:inline-block; margin:2px 0 12px; font-size:12.5px; color:var(--blue); word-break:break-all; line-height:1.5; border-bottom:1px solid rgba(0,113,227,.28)}
+  .spec{margin:0}
+  .spec > div{display:grid; grid-template-columns:92px minmax(0,1fr); gap:12px; padding:10px 0; border-top:1px solid var(--line); align-items:start}
+  .spec dt{font-size:12px; font-weight:600; color:var(--faint); letter-spacing:0; line-height:1.6}
+  .spec dd{margin:0; font-size:14px; color:var(--ink-2); line-height:1.62; min-width:0}
+  .spec dd b{color:var(--ink); font-weight:600}
+  .spec dd em{font-style:normal; color:var(--faint); font-size:12.5px}
+  .lic{display:inline-flex; align-items:center; gap:6px; font-weight:600}
+  .lic::before{content:""; width:7px; height:7px; border-radius:50%; background:#34c759}
+  .lic.warn::before{background:#ff9f0a}
+
+  .care{list-style:none; margin:14px 0 0; padding:0}
+  .care li{display:grid; grid-template-columns:26px minmax(0,1fr); gap:12px; padding:14px 0; border-bottom:1px solid var(--line)}
+  .care li:last-child{border-bottom:none}
+  .care .em{font-size:16px; line-height:1.5}
+  .care b{display:block; font-size:15px; font-weight:600; color:var(--ink); letter-spacing:-0.015em; margin-bottom:2px}
+  .care span.t{font-size:14px; color:var(--muted); line-height:1.62}
+
+  .pair{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:22px 0 6px}
+  .pair-card{border:1px solid var(--line); border-radius:var(--r-md); background:#fff; padding:18px 20px}
+  .pair-card h4{margin:0 0 6px; font-size:15.5px; font-weight:600; letter-spacing:-0.02em}
+  .pair-card p{margin:0; font-size:14px; color:var(--muted); line-height:1.6}
+  .pair-card .cost{font-size:12.5px; font-weight:600; color:var(--blue); margin:0 0 8px}
+
+  @media (max-width:720px){
+    .wrap{padding:0 18px}
+    .hero-grid{gap:10px}
+    .road{grid-template-columns:1fr; gap:8px}
+    .road-arrow{display:none}
+    .road-step{flex-direction:row; align-items:baseline; gap:10px; flex-wrap:wrap; padding:12px 14px}
+    .road-links{flex:1 1 100%; font-size:12px}
+    .step-tag{margin-bottom:11px; padding:5px 10px 5px 9px; gap:6px; font-size:11px}
+    .step-tag em{font-size:9px; letter-spacing:.1em}
+    .hero{padding:18px 0 14px}
+    .hero-art{align-self:start; margin-top:2px}
+    h1{margin:8px 0 10px; font-size:24px; line-height:1.1}
+    .hero-art img{width:100px}
+    .eyebrow{font-size:10.5px}
+    .hero p.lead{font-size:13.5px; line-height:1.55}
+    .steps li{grid-template-columns:30px 1fr; gap:11px}
+    .hello-card{border-radius:22px}
+    .quick{border-radius:22px; flex-direction:column; align-items:stretch; gap:12px}
+    .quick-btn{width:100%; text-align:center; padding:13px 18px}
+    .spec > div{grid-template-columns:74px minmax(0,1fr); gap:10px}
+    .spec dt{font-size:11.5px}
+    .spec dd{font-size:13.5px}
+    .repo-use{margin-left:0; flex:1 1 100%; display:inline-block; width:auto; align-self:flex-start}
+    .pair{grid-template-columns:1fr}
+    .tbl{font-size:14.5px}
+    .tbl td{padding:14px 10px 14px 0}
+    .tbl td:first-child{width:34%; padding-right:14px}
+    .prompt pre{font-size:12px; padding:14px 14px 18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brandbar">@unprompted.note <span>· 생존치트키 #009</span></div>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <div class="eyebrow">Design Materials · P009</div>
+      <h1>같은 클로드인데,<br />왜 내 사이트만<br />밋밋할까?</h1>
+      <p class="lead">Paper Shaders·Cobe·React Bits·Magic UI. 공개 레포 네 개를 <b>어디에 쓰는지</b>와 라이선스·모바일 무게까지 같이 적었습니다. 코딩을 몰라도 주소 하나 던지면 됩니다.</p>
+    </div>
+    <div class="hero-art">
+      <img src="./assets/UPD_A_08_wave.png" alt="손을 들어 가리키는 물방울 캐릭터" />
+    </div>
+  </div>
+</div>
+
+<div class="hello">
+  <div class="wrap">
+    <div class="hello-card">
+      <p><b>1X년차 대기업 연구원으로 회사에서는 AX 프로젝트를 운영하고, 집에서는 Home PM으로 일하는 워킹맘입니다.</b></p>
+      <p>요즘은 사이트 하나 만드는 데 디자이너가 꼭 필요하진 않더라고요. 원하는 느낌을 말로 정리하고 좋은 공개 재료를 건네면, 클로드가 그 자리에서 화면으로 보여줍니다. 문제는 그 <b>재료를 모르면 늘 같은 회색 카드와 밋밋한 버튼</b>이 나온다는 것.</p>
+      <p>‘정크노션’, ‘AI Slop’ 정말 싫어합니다. 자료 직접 테스트하고 수정하며 정성스럽게 만들고있어요.</p>
+      <div class="sign">
+        <img src="./assets/UPD_A_21c_done-final.png" alt="" />
+        <span>1X년차 연구원 · Home PM</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="quick-wrap" id="quick">
+  <div class="wrap">
+    <div class="quick">
+      <div>
+        <h2 class="quick-title">⚡️ 바로 복붙 프롬프트</h2>
+        <p>아래 한 장이면 시작됩니다. 레포 주소와 원하는 느낌만 내 것으로 바꿔 넣으세요.</p>
+      </div>
+      <button class="quick-btn" data-copy="q1">프롬프트 복사하기</button>
+    </div>
+    <p class="quick-note">레포마다 조금씩 다른 문장은 <a href="#repos">02 세팅</a>에 하나씩 있습니다.</p>
+  </div>
+</div>
+
+<pre id="q1" class="sr-only" aria-hidden="true">너는 내 사이트의 프론트엔드 개발자야. 아래 공개 레포 하나를 재료로 쓸 거야.
+
+[레포] 둘 중 하나를 넣어줘
+- https://github.com/paper-design/shaders   (배경·질감)
+- https://github.com/shuding/cobe           (3D 지구본)
+- https://github.com/DavidHDev/react-bits   (글자·카드 효과)
+- https://github.com/magicuidesign/magicui  (버튼·카드 부품)
+
+[내 사이트] 프레임워크: (예: Next.js 15 App Router / 그냥 HTML+CSS)
+폰트: (예: Pretendard) · 색: (예: #1d1d1f, #5CE1E6)
+[원하는 느낌] (예: 첫 화면 배경이 아주 천천히 움직였으면 좋겠어)
+
+[할 일]
+1. 이 레포에서 필요한 효과 하나만 골라줘. 여러 개 붙이지 마.
+2. 우리 색·폰트로 바꿔줘. 새 색을 만들지 말고 내 사이트에 이미 있는 값을 써줘.
+3. 모바일에서도 가볍게: 화면 폭 768px 아래에서는 해상도와 프레임을 낮추고, prefers-reduced-motion이 켜져 있으면 움직이지 않는 정지 화면으로 보여줘.
+4. 라이선스 파일과 고지(NOTICE)는 지우지 말고 그대로 둬.
+5. 별도 브랜치에서 작업하고, 바뀐 파일 목록과 확인 방법을 적어줘.
+
+[금지] 라이선스 삭제, 패키지 임의 업그레이드, 효과 2개 이상, 콘솔 에러 남기기
+[확인] 빌드가 통과하는지, 콘솔 에러가 0인지 알려줘. 모르는 값은 지어내지 말고 나한테 물어봐.</pre>
+
+<div class="toc" id="toc">
+  <div class="wrap">
+    <span class="toc-cap">로드맵</span>
+    <nav class="road" aria-label="준비 · 세팅 · 사용 로드맵">
+      <div class="road-step">
+        <a class="road-top" href="#ready"><span class="road-no">01</span><span class="road-name">준비</span></a>
+        <div class="road-links"><a href="#why">왜 밋밋한가</a><a href="#diag">자가진단</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#repos"><span class="road-no">02</span><span class="road-name">세팅</span></a>
+        <div class="road-links"><a href="#repos">재료 4개</a><a href="#pick">용도별</a><a href="#check">확인 3종</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#use"><span class="road-no">03</span><span class="road-name">사용</span></a>
+        <div class="road-links"><a href="#one">주인공 하나</a><a href="#branch">브랜치</a><a href="#faq">FAQ</a></div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<section class="sec" id="ready">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 1</em><i>·</i>준비</span>
+      <h2 class="title">밋밋한 건 감각이 아니라<br />재료가 없어서입니다</h2>
+      <p class="sec-lead">예전엔 한 사람이 그림을 그리고 다른 사람이 코드로 옮겼어요. 넘기는 사이에 그 느낌이 조금씩 사라졌죠. 지금은 말로 정리하고 재료를 건네면 같은 클로드가 그 자리에서 화면으로 보여줍니다.</p>
+    </div>
+
+    <div class="body">
+      <table class="tbl" id="why">
+        <thead><tr><th>옛날</th><th>지금</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="cell-lbl">그림으로 넘긴다</span><small>· 시안 → 개발</small></td>
+            <td>“이 색, 이 움직임”을 <b>화면에서 바로</b> 확인합니다. 넘기는 단계가 없으니 의도가 흐려질 자리도 없어요.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">“좀 더 세련되게”</span><small>· 말로만</small></td>
+            <td>그 말이 안 통해서 밋밋했다면, 이제는 <b>레포 주소 한 줄 + 원하는 느낌 한 줄</b>로 바꿔 말하면 됩니다.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">며칠 걸리는 수정</span><small>· 왕복 3~4번</small></td>
+            <td>미리보기에서 바로 고칩니다. 마음에 안 들면 <b>그 자리에서 되돌리면</b> 그만이에요.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">감각이 없어서</span><small>· 재능 문제</small></td>
+            <td>대부분은 <b>재료를 안 골라서</b> 밋밋합니다. 좋은 재료를 알아보는 눈이 실력이 됐어요.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note blue">
+        <span class="label">그래서 고르는 눈이 실력입니다</span>
+        <p>재료가 넘치니까, 이제 어려운 건 만드는 게 아니라 <b>안 넣는 일</b>이에요. 첫 화면의 주인공은 하나, 라이선스는 한 번 확인, 모바일 무게는 먼저 보기. 이 셋만 지키면 결과가 달라집니다.</p>
+        <p>아래 네 개는 제가 직접 열어서 라이선스 파일까지 확인한 것들입니다. 뭘 할 수 있고 뭘 하면 안 되는지도 같이 적었어요.</p>
+      </div>
+
+      <h3 class="sub" id="diag">내 화면에 뭐가 빠졌는지 — 30초 자가진단</h3>
+      <ul class="check" id="check1">
+        <li><i class="box"></i><span><b>첫 화면이 허전하다</b><i>→ Paper Shaders. 배경 하나만 움직여도 인상이 달라집니다.</i></span></li>
+        <li><i class="box"></i><span><b>뭔가 글로벌해 보이지 않는다</b><i>→ Cobe. 작은 지구본과 도시 마커 하나면 충분합니다.</i></span></li>
+        <li><i class="box"></i><span><b>제목과 카드가 심심하다</b><i>→ React Bits. 글자·카드에 한 번만 시선을 끄는 효과.</i></span></li>
+        <li><i class="box"></i><span><b>버튼·후기·가격이 어설프다</b><i>→ Magic UI. 랜딩 부품이 완성형이라 그 자리가 바로 정리됩니다.</i></span></li>
+      </ul>
+      <p style="margin-top:14px; font-size:14px; color:var(--muted)">두 개 이상 체크됐다면 <b>제일 눈에 거슬리는 것 하나</b>부터. 네 개를 한 번에 붙이면 03에서 설명하는 ‘놀이공원’이 됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="repos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 2</em><i>·</i>세팅</span>
+      <h2 class="title">네 개를 같은 기준으로<br />놓고 봤습니다</h2>
+      <p class="sec-lead">무엇을 하는지 · 어디에 쓰는지 · 프레임워크 · 라이선스 · 주의. 라이선스는 README가 아니라 저장소의 라이선스 파일을 직접 열어 확인했고, 확인한 날짜는 2026년 12월 13일입니다.</p>
+    </div>
+
+    <div class="repos">
+
+      <article class="repo" id="shaders">
+        <div class="repo-top">
+          <span class="repo-no">01</span>
+          <span class="repo-name">Paper Shaders</span>
+          <span class="repo-maker">paper-design/shaders</span>
+          <span class="repo-use">첫 화면 배경</span>
+        </div>
+        <p class="repo-line">배경이 숨 쉬듯 천천히 움직입니다. 사진 한 장 없이도 화면이 살아 있어 보여요.</p>
+        <a class="repo-link" href="https://github.com/paper-design/shaders" target="_blank" rel="noopener">github.com/paper-design/shaders</a>
+        <dl class="spec">
+          <div><dt>무엇</dt><dd>캔버스로 그리는 셰이더 모음. 메시 그라데이션·그레인·도트 오빗 같은 효과를 <b>이미지 파일 없이 코드로</b> 그립니다. 의존성이 없습니다.</dd></div>
+          <div><dt>쓰는 자리</dt><dd>히어로 배경, 섹션 사이 구분, 카드 뒤의 은은한 질감. 글자를 위에 얹을 때는 대비부터 확인하세요.</dd></div>
+          <div><dt>프레임워크</dt><dd>React는 <b>@paper-design/shaders-react</b>(React 18·19), 그냥 HTML이면 <b>@paper-design/shaders</b>. 같은 효과를 두 패키지로 냅니다.</dd></div>
+          <div><dt>라이선스</dt><dd><span class="lic">Apache-2.0</span> — 상업 사이트에 <b>출처 표기 없이</b> 써도 됩니다. 라이브러리 코드를 다른 도구에 넣어 <b>배포</b>할 때만 LICENSE·NOTICE를 남기세요.</dd></div>
+          <div><dt>주의</dt><dd><b>0.0.x 버전</b>이라 소수점 아래에서 호환이 깨질 수 있어요. README도 버전을 고정(pin)하라고 적어둡니다. <em>2026-12-13 기준 최신 0.0.84</em></dd></div>
+        </dl>
+        <div class="prompt">
+          <div class="prompt-top"><span>Paper Shaders · 히어로 배경 하나만</span><button class="copy" data-copy="p1">복사</button></div>
+<pre id="p1">이 레포에서 필요한 효과 하나만 골라 우리 색·폰트로 바꾸고, 모바일에서도 가볍게 해줘. 라이선스 파일은 유지해줘.
+레포: https://github.com/paper-design/shaders  (Apache-2.0)
+
+[원하는 것] 첫 화면 배경에 MeshGradient 하나만. 색은 우리 브랜드 값으로 바꾸고, 움직임은 아주 느리게(speed 0.15 안팎).
+[우리 사이트] (프레임워크 / 폰트 / 색 토큰을 적어줘)
+[제약]
+- @paper-design/shaders-react는 정확한 버전으로 고정해줘(^ 붙이지 마). 0.0.x라 자동 업데이트되면 깨질 수 있어.
+- 화면 폭 768px 아래에서는 pixelRatio 상한을 낮추고, 화면 밖으로 나가면 렌더를 멈춰줘.
+- prefers-reduced-motion이면 이 효과를 끄고, 대신 같은 톤의 정지 이미지(또는 단색 그라데이션)를 보여줘.
+- 히어로 글자 대비가 4.5:1 아래로 떨어지면 스크림을 한 겹 올려줘.
+[확인] 빌드 통과, 콘솔 에러 0, 아이폰에서 스크롤이 끊기지 않는지.</pre>
+        </div>
+      </article>
+
+      <article class="repo" id="cobe">
+        <div class="repo-top">
+          <span class="repo-no">02</span>
+          <span class="repo-name">Cobe</span>
+          <span class="repo-maker">shuding/cobe</span>
+          <span class="repo-use">3D 지구본</span>
+        </div>
+        <p class="repo-line">5KB짜리 지구본 하나. 도시 마커와 연결선만으로 “우리는 여기까지 합니다”가 됩니다.</p>
+        <a class="repo-link" href="https://github.com/shuding/cobe" target="_blank" rel="noopener">github.com/shuding/cobe</a>
+        <dl class="spec">
+          <div><dt>무엇</dt><dd>캔버스에 WebGL로 지구본을 그리는 라이브러리. 회전·기울기·색·마커·연결선(arcs)을 옵션으로 정합니다. 압축하면 <b>6KB 안팎</b>.</dd></div>
+          <div><dt>쓰는 자리</dt><dd>히어로 오른쪽, 지점·채용 섹션, “어디서 쓰나요” 소개. 마커에 DOM을 붙일 수 있어서 라벨도 그대로 얹힙니다.</dd></div>
+          <div><dt>프레임워크</dt><dd><b>프레임워크 없이 동작</b>합니다. canvas 하나 잡고 <b>createGlobe</b>를 부르면 끝. React에서는 useEffect 안에서 붙이면 됩니다.</dd></div>
+          <div><dt>라이선스</dt><dd><span class="lic">MIT</span> — 상업 사용, 수정, 배포 모두 됩니다. 저작권 고지만 남기면 돼요.</dd></div>
+          <div><dt>주의</dt><dd>WebGL이 필요합니다. 저사양 폰에서는 픽셀 비율을 낮추고, 화면 밖으로 나가면 렌더를 멈추세요. <em>2026-12-13 기준 2.2.0</em></dd></div>
+        </dl>
+        <div class="prompt">
+          <div class="prompt-top"><span>Cobe · 히어로에 작은 지구본</span><button class="copy" data-copy="p2">복사</button></div>
+<pre id="p2">이 레포에서 필요한 효과 하나만 골라 우리 색·폰트로 바꾸고, 모바일에서도 가볍게 해줘. 라이선스 파일은 유지해줘.
+레포: https://github.com/shuding/cobe  (MIT)
+
+[원하는 것] 히어로 오른쪽에 지구본 하나. 마커는 서울·도쿄·뉴욕 세 곳, 연결선은 서울에서 뻗는 두 줄만. 회전은 아주 느리게.
+[우리 사이트] (프레임워크 / 폰트 / 색 토큰을 적어줘)
+[제약]
+- 캔버스 크기는 CSS로 잡고, 실제 해상도는 devicePixelRatio를 2로 상한을 둬.
+- IntersectionObserver로 화면에 보일 때만 렌더하고, 탭이 가려지면 멈춰줘.
+- prefers-reduced-motion이면 회전을 끄고 한 각도로 고정해줘.
+- 모바일에서는 지구본을 히어로 아래로 내리고 크기를 줄여줘.
+[확인] 빌드 통과, 콘솔 에러 0, 마커 위치가 실제 좌표와 맞는지.</pre>
+        </div>
+      </article>
+
+      <article class="repo" id="bits">
+        <div class="repo-top">
+          <span class="repo-no">03</span>
+          <span class="repo-name">React Bits</span>
+          <span class="repo-maker">DavidHDev/react-bits</span>
+          <span class="repo-use">한 방</span>
+        </div>
+        <p class="repo-line">제목·카드에 ‘한 번만’ 시선을 끄는 효과. 215개 중 하나만 골라 쓰는 게 요령입니다.</p>
+        <a class="repo-link" href="https://github.com/DavidHDev/react-bits" target="_blank" rel="noopener">github.com/DavidHDev/react-bits</a>
+        <dl class="spec">
+          <div><dt>무엇</dt><dd>애니메이션 React 컴포넌트 <b>215개</b> — 텍스트 33 · 인터랙션 38 · 카드·내비 48 · 버튼·토글 34 · 배경 63. JS·TS, CSS·Tailwind <b>네 가지 버전</b>으로 같은 효과를 줍니다.</dd></div>
+          <div><dt>쓰는 자리</dt><dd>히어로 제목이 한 글자씩 떠오르기, 카드 hover, 섹션 배경. 페이지 전체에 하나나 둘만.</dd></div>
+          <div><dt>프레임워크</dt><dd>React·Next.js. 복사해서 내 폴더에 넣는 방식이라 라이브러리를 통째로 설치하진 않습니다.</dd></div>
+          <div><dt>라이선스</dt><dd><span class="lic warn">MIT + Commons Clause</span> — 내 사이트·앱·제품에 <b>상업적으로 쓰는 건 됩니다.</b> 다만 컴포넌트 자체를 <b>팔거나 재배포</b>하는 건 안 됩니다(묶음·포팅 포함, 같은 걸 호스팅 서비스로 파는 것도 금지).</dd></div>
+          <div><dt>주의</dt><dd>효과를 두 개 이상 겹치면 산만해집니다. Pro는 별도 유료 상품이니 무료 컴포넌트와 섞지 마세요.</dd></div>
+        </dl>
+        <div class="prompt">
+          <div class="prompt-top"><span>React Bits · 히어로 제목 하나만</span><button class="copy" data-copy="p3">복사</button></div>
+<pre id="p3">이 레포에서 필요한 효과 하나만 골라 우리 색·폰트로 바꾸고, 모바일에서도 가볍게 해줘. 라이선스 파일은 유지해줘.
+레포: https://github.com/DavidHDev/react-bits  (MIT + Commons Clause 1.0)
+
+[원하는 것] 히어로 제목만 글자가 한 자씩 떠오르는 효과(Split Text 계열) 하나. 나머지 섹션은 건드리지 마.
+[우리 사이트] (Next.js 여부 / Tailwind 여부 / 폰트 / 색 토큰을 적어줘)
+[제약]
+- 무료 컴포넌트만 써. Pro 전용 코드는 쓰지 마.
+- 컴포넌트 파일 상단의 라이선스 고지 주석을 지우지 마.
+- prefers-reduced-motion이면 애니메이션 없이 바로 나타나게 해줘.
+- 제목이 390px 폭에서 두 줄로 깨지지 않는지 확인해줘.
+[확인] 빌드 통과, 콘솔 에러 0, 첫 화면 로딩이 1초 안에 끝나는지.</pre>
+        </div>
+      </article>
+
+      <article class="repo" id="magicui">
+        <div class="repo-top">
+          <span class="repo-no">04</span>
+          <span class="repo-name">Magic UI</span>
+          <span class="repo-maker">magicuidesign/magicui</span>
+          <span class="repo-use">랜딩 부품</span>
+        </div>
+        <p class="repo-line">버튼·후기·가격 섹션까지 완성형 부품 150+. 복사해서 붙이면 그 자리가 바로 정리됩니다.</p>
+        <a class="repo-link" href="https://github.com/magicuidesign/magicui" target="_blank" rel="noopener">github.com/magicuidesign/magicui</a>
+        <dl class="spec">
+          <div><dt>무엇</dt><dd>복붙형 React 컴포넌트 <b>150+</b> — 벤토 그리드, 후기 마퀴, 가격 카드, CTA, 후기 로고 띠. 명령어 한 줄(shadcn CLI)로 설치합니다.</dd></div>
+          <div><dt>쓰는 자리</dt><dd>랜딩 페이지 아래쪽. 후기·가격·FAQ처럼 “믿을 근거”가 필요한 자리에 특히 강합니다.</dd></div>
+          <div><dt>프레임워크</dt><dd>React·Next.js + Tailwind. shadcn/ui를 쓰고 있다면 그대로 붙습니다.</dd></div>
+          <div><dt>라이선스</dt><dd><span class="lic">MIT</span> — 저장소의 컴포넌트는 자유롭게 쓰고 고칠 수 있습니다. <b>Pro 템플릿·섹션은 별도 유료 상품</b>이고 재판매는 금지예요.</dd></div>
+          <div><dt>주의</dt><dd>무료 컴포넌트와 Pro를 구분하세요. Pro는 공식 페이지에서 1회 결제(2026-12-13 기준 $199, 단일 템플릿 $49)이고 환불이 없습니다. <b>무료만으로 충분한 경우가 많아요.</b></dd></div>
+        </dl>
+        <div class="prompt">
+          <div class="prompt-top"><span>Magic UI · 후기·가격 섹션만</span><button class="copy" data-copy="p4">복사</button></div>
+<pre id="p4">이 레포에서 필요한 효과 하나만 골라 우리 색·폰트로 바꾸고, 모바일에서도 가볍게 해줘. 라이선스 파일은 유지해줘.
+레포: https://github.com/magicuidesign/magicui  (MIT, 무료 컴포넌트만)
+
+[원하는 것] 후기 카드 3개가 천천히 흐르는 띠(마퀴) 하나와, 가격 카드 한 세트. 히어로는 건드리지 마.
+[우리 사이트] (Next.js 여부 / Tailwind 여부 / 폰트 / 색 토큰을 적어줘)
+[제약]
+- 무료 컴포넌트만 써. Pro 전용 섹션은 설치하지 마.
+- 마퀴는 호버하면 멈추게 하고, prefers-reduced-motion이면 흐르지 않게 고정해줘.
+- 모바일에서는 카드가 한 장씩 보이도록 줄여줘. 가로 스크롤이 생기면 안 돼.
+- 버튼 색은 우리 브랜드 값 하나만. 액션마다 색을 다르게 하지 마.
+[확인] 빌드 통과, 콘솔 에러 0, 390px 폭에서 가로 넘침 0.</pre>
+        </div>
+      </article>
+
+    </div>
+
+    <h3 class="sub" id="pick">용도별로 하나만 고른다면</h3>
+    <table class="tbl">
+      <thead><tr><th>이런 화면이면</th><th>먼저 볼 것</th></tr></thead>
+      <tbody>
+        <tr><td>첫 화면이 사진 한 장뿐이라 허전하다</td><td><b>Paper Shaders</b> — 배경 하나가 천천히 움직이는 것만으로 인상이 바뀝니다. 이미지 파일도 필요 없어요.</td></tr>
+        <tr><td>서비스가 여러 도시·국가에 있다</td><td><b>Cobe</b> — 지구본과 마커 세 개면 설명이 필요 없어집니다. 5~6KB라 부담도 적어요.</td></tr>
+        <tr><td>제목이 밋밋해서 첫 3초에 안 읽힌다</td><td><b>React Bits</b> — 글자 효과 하나만. 단, 페이지 전체에서 이 효과는 한 번만 쓰세요.</td></tr>
+        <tr><td>후기·가격·버튼이 어설퍼서 신뢰가 안 간다</td><td><b>Magic UI</b> — 완성형 부품이라 그 자리가 바로 정리됩니다. 무료 컴포넌트로 충분해요.</td></tr>
+        <tr><td>React를 안 쓰고 그냥 HTML로 만들었다</td><td><b>Cobe · Paper Shaders</b> — 이 둘은 프레임워크 없이 동작합니다. React Bits·Magic UI는 React가 필요해요.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub" id="check">라이선스 · 프레임워크 · 모바일, 이 셋만 확인하세요</h3>
+    <ul class="care">
+      <li><span class="em">⚖️</span><div><b>라이선스는 “팔아도 되나”만 보면 됩니다</b><span class="t">내 사이트에 쓰는 건 네 개 다 됩니다. 갈리는 건 재배포예요. Paper Shaders는 Apache-2.0(코드를 다른 도구에 넣어 배포할 때만 고지 유지), Cobe·Magic UI는 MIT, React Bits는 MIT+Commons Clause라 <b>컴포넌트 자체를 파는 것만</b> 막습니다.</span></div></li>
+      <li><span class="em">🧩</span><div><b>프레임워크가 안 맞으면 재료도 반쪽</b><span class="t">Cobe와 Paper Shaders는 바닐라로도 돌아가지만, React Bits와 Magic UI는 React 컴포넌트입니다. React가 아니면 같은 효과를 CSS로 다시 만드는 쪽이 빠를 때도 있어요.</span></div></li>
+      <li><span class="em">📱</span><div><b>모바일이 먼저, 예쁜 건 그다음</b><span class="t">픽셀 비율 상한(2), 화면 밖에서 렌더 정지, 탭이 가려지면 정지. 이 세 줄만 프롬프트에 넣어도 발열과 배터리가 달라집니다. 움직임이 많은 효과는 아이폰에서 특히 티가 나요.</span></div></li>
+      <li><span class="em">♿</span><div><b>움직임 줄이기 설정은 선택이 아닙니다</b><span class="t">아이폰·안드로이드·맥 모두 ‘동작 줄이기’ 설정이 있고, 브라우저는 그걸 <b>prefers-reduced-motion</b>으로 알려줍니다. 어지럼증이 있는 사람에게는 움직이는 배경이 불편함이 아니라 문제가 됩니다. 정지 이미지로 대체하세요.</span></div></li>
+      <li><span class="em">📌</span><div><b>0.0.x는 버전을 못 박아 두세요</b><span class="t">Paper Shaders는 0.0.x에서 호환이 깨질 수 있다고 공식 README에 적혀 있습니다. package.json에 <b>"0.0.84"</b>처럼 정확히 적고, <b>^</b>를 붙이지 마세요. 나머지 셋도 업그레이드는 한 번에 하나씩.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="use">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 3</em><i>·</i>사용</span>
+      <h2 class="title">네 개 다 넣으면<br />놀이공원 됩니다</h2>
+      <p class="sec-lead">한 화면의 주인공은 하나. 효과는 섹션마다 하나, 페이지 전체로는 두 개까지가 한계예요. 그 이상은 예뻐지는 게 아니라 시끄러워집니다.</p>
+    </div>
+
+    <div class="body">
+      <div class="pair" id="one">
+        <div class="pair-card">
+          <h4>하나만 쓸 때</h4>
+          <p class="cost">가장 안전한 기본</p>
+          <p>배경이 움직이면 글자·카드는 가만히 두세요. 글자가 움직이면 배경은 사진 한 장으로. <b>한 화면에 움직이는 건 하나</b>만.</p>
+        </div>
+        <div class="pair-card">
+          <h4>두 개까지 쓸 때</h4>
+          <p class="cost">페이지가 길 때만</p>
+          <p>첫 화면에 배경(Paper Shaders), 아래쪽 섹션에 후기 띠(Magic UI). <b>서로 다른 구역</b>이면 괜찮아요. 같은 구역에 겹치면 무너집니다.</p>
+        </div>
+        <div class="pair-card">
+          <h4>네 개 다 쓸 때</h4>
+          <p class="cost">권하지 않습니다</p>
+          <p>지구본이 돌고 배경이 흐르고 제목이 떠오르고 카드가 미끄러지면, 읽는 사람은 <b>어디를 봐야 할지</b> 모릅니다. 게다가 폰에서 버벅입니다.</p>
+        </div>
+        <div class="pair-card">
+          <h4>효과를 빼는 기준</h4>
+          <p class="cost">3초 룰</p>
+          <p>효과를 켠 뒤 첫 화면에서 <b>“이게 뭐 하는 곳인지”</b>가 3초 안에 안 읽히면, 그 효과는 빼는 게 맞습니다.</p>
+        </div>
+      </div>
+
+      <h3 class="sub" id="branch">작은 효과 하나만, 별도 브랜치에서</h3>
+      <p>처음부터 사이트를 갈아엎지 마세요. <b>브랜치 하나 만들고, 효과 하나만</b> 붙이고, 아니면 버리면 됩니다. 이 순서가 제일 안 아파요.</p>
+      <ol class="steps">
+        <li><div><h4>되돌릴 곳을 먼저 만든다</h4><p>지금 상태를 커밋하고 <code>git checkout -b feat/design-material</code>. 클로드에게 “이 브랜치에서 작업해”라고 말하면 됩니다.</p></div></li>
+        <li><div><h4>재료 하나, 프롬프트 하나</h4><p>위의 프롬프트에서 <b>레포 하나</b>만 골라 넣으세요. 나머지 효과는 이번에 건드리지 않습니다.</p></div></li>
+        <li><div><h4>폰에서 먼저 본다</h4><p>390px 폭에서 스크롤이 끊기는지, 가로로 넘치는지, 발열이 심한지. 여기서 무거우면 여기서 끝내는 게 맞아요.</p></div></li>
+        <li><div><h4>같은 화면으로 전·후를 찍는다</h4><p>스크린샷 두 장을 나란히. 눈으로 비교하면 “좋아진 것 같은데 모르겠다”가 사라집니다.</p></div></li>
+        <li><div><h4>합치거나, 버린다</h4><p>마음에 들면 main에 합치고, 아니면 브랜치를 지웁니다. <b>작은 효과 하나가 실패해도 사이트는 그대로</b>예요.</p></div></li>
+      </ol>
+
+      <div class="note" id="cost">
+        <span class="label">클로드 코드는 무료가 아닙니다</span>
+        <p>이 작업은 클로드에게 파일을 고치게 하는 일이라 <b>클로드 코드</b>가 편합니다. 클로드 코드는 무료 플랜에 없고, <b>Pro 월 $20</b>(연 결제 시 월 $17)부터, Max 월 $100, Ultra 월 $200입니다. 사용량은 채팅과 같은 한도를 나눠 씁니다.</p>
+        <p>돈을 안 쓰고 싶으면 <b>웹 클로드에 코드를 받아 직접 붙이는 방법</b>도 있습니다. 다만 파일이 여러 개로 늘어나면 손이 많이 가요. 처음 한 번은 무료로 해보고, 계속 할 것 같으면 그때 결제해도 늦지 않습니다.</p>
+      </div>
+
+      <h3 class="sub" id="faq">여기까지 했는데 궁금한 것</h3>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>코딩을 하나도 모르는데 가능한가요?</summary>
+          <div class="answer">
+            <p>레포 주소 한 줄, 원하는 느낌 한 줄이면 시작됩니다. 클로드가 어떤 파일을 어떻게 고칠지 알려주고, 명령어도 같이 적어줍니다.</p>
+            <p>다만 브랜치 만들기, 빌드 확인은 처음 한 번은 낯설 거예요. 위 프롬프트에 “내가 복붙할 명령어를 하나씩 알려줘”를 붙이면 순서대로 안내합니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>React를 안 쓰는데 쓸 수 있나요?</summary>
+          <div class="answer">
+            <p>Cobe와 Paper Shaders는 됩니다. 둘 다 프레임워크 없이 동작하고, 캔버스 하나만 있으면 붙습니다.</p>
+            <p>React Bits와 Magic UI는 React 컴포넌트라 그냥 HTML에는 안 들어가요. 대신 비슷한 효과를 CSS 애니메이션으로 다시 만들어 달라고 하면 됩니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>회사 사이트에 써도 되나요?</summary>
+          <div class="answer">
+            <p>네 개 다 회사 사이트에 쓰는 건 됩니다. Paper Shaders는 Apache-2.0, Cobe·Magic UI는 MIT, React Bits는 MIT+Commons Clause예요.</p>
+            <p>막히는 건 <b>재배포</b>입니다. React Bits 컴포넌트를 모아서 다른 사람에게 팔거나, 같은 기능을 호스팅 서비스로 파는 건 안 됩니다. 회사 내부 규정·법무 검토가 따로 있다면 그쪽이 우선이고요.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Magic UI Pro를 사야 하나요?</summary>
+          <div class="answer">
+            <p>아니요. 저장소의 무료 컴포넌트 150개로 랜딩은 거의 다 됩니다. Pro는 템플릿과 페이지 섹션이고, 1회 결제(2026-12-13 기준 $199)에 환불이 없습니다.</p>
+            <p>무료로 만들어 보고, 같은 배치를 다섯 번쯤 반복하고 있다 싶을 때 사세요.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>모바일에서 버벅이면요?</summary>
+          <div class="answer">
+            <p>세 가지부터: 픽셀 비율 상한을 2로, 화면 밖에서는 렌더 정지, 탭이 가려지면 정지. 이 셋만으로 대부분 해결됩니다.</p>
+            <p>그래도 느리면 효과를 줄이세요. 배경은 정지 이미지로, 지구본은 이미지 한 장으로 대체해도 첫인상은 크게 달라지지 않습니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>무료로만 하고 싶어요</summary>
+          <div class="answer">
+            <p>레포 네 개와 무료 컴포넌트는 모두 무료입니다. 돈이 드는 건 클로드 코드(유료 요금제) 쪽이에요.</p>
+            <p>웹 클로드 무료로 코드를 받아 직접 붙이는 방법도 충분히 됩니다. 효과 하나만 붙이는 작업이면 파일도 두세 개라 금방 끝나요.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  <div class="wrap">
+    <img src="./assets/UPD_A_21c_done-final.png" alt="두 팔을 번쩍 든 물방울 캐릭터" />
+    <h2>여기까지예요</h2>
+    <p>재료는 네 개, 답은 하나입니다. 오늘은 제일 눈에 거슬리는 그 자리 하나에만 붙여보세요.</p>
+    <p>효과를 고르는 기준은 <b>“이게 없으면 내 사이트가 남들과 똑같아 보이는가”</b> 하나면 충분해요.</p>
+    <div class="save">🫧 생존치트키와 효율화 시스템은 @unprompted.note에서 계속 올려요</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 @unprompted.note</span>
+    <span>P009 · 디자인 재료 4개</span>
+  </div>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); res();
+      }catch(e){ rej(e); }
+    });
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var src = document.getElementById(btn.getAttribute('data-copy'));
+      if(!src) return;
+      var label = btn.textContent;
+      copyText(src.textContent).then(function(){
+        btn.classList.add('done');
+        btn.textContent = btn.classList.contains('quick-btn') ? '복사됐어요 ✓' : '복사됨 ✓';
+        setTimeout(function(){
+          btn.classList.remove('done');
+          btn.textContent = label;
+        }, 1800);
+      }).catch(function(){
+        btn.textContent = '직접 선택해 복사해주세요';
+      });
+    });
+  });
+
+  document.querySelectorAll('.check li').forEach(function(li){
+    li.addEventListener('click', function(){ li.classList.toggle('on'); });
+  });
+})();
+</script>
+</body>
+</html>
