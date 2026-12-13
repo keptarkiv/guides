@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>[P010] AI 티 나는 화면, 디자이너는 이렇게 지워요 — unslop</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d1d1f'/%3E%3C/svg%3E">
+<meta name="description" content="보라 그라데이션·글로우·이모지 라벨·들쭉날쭉한 간격. 클로드 코드에 unslop 스킬 하나를 붙이면 진단 → 방향 다섯 줄 → 아홉 단계로 화면이 바뀝니다. 설치 명령 두 줄과 순서까지 정리했습니다." />
+<style>
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+  :root{
+    --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --faint:#86868b;
+    --bg:#ffffff; --soft:#f5f5f7; --soft-2:#fafafa; --line:#e6e6eb;
+    --blue:#0071e3; --blue-soft:#eaf3ff; --cyan:#5CE1E6;
+    --r-lg:26px; --r-md:18px; --r-sm:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:66px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:16.5px; line-height:1.7; letter-spacing:-0.012em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  .wrap{width:100%; max-width:980px; margin:0 auto; padding:0 24px}
+  .body p{color:var(--ink-2)}
+  .body strong,.body b{color:var(--ink); font-weight:600}
+
+  /* top bar */
+  .bar{
+    position:sticky; top:0; z-index:50; height:52px; display:flex; align-items:center;
+    background:rgba(255,255,255,.78); backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.07);
+  }
+  .bar .wrap{display:flex; align-items:center; gap:14px}
+  .brandbar{font-size:13.5px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap}
+  .brandbar span{color:var(--faint); font-weight:400}
+
+  /* hero */
+  .hero{padding:46px 0 30px}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(12px,3vw,48px); align-items:center}
+  .eyebrow{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
+  h1{margin:10px 0 14px; font-size:clamp(23px,5.2vw,64px); line-height:1.06; letter-spacing:-0.045em; font-weight:700}
+  .hero p.lead{font-size:clamp(14px,1.5vw,19px); line-height:1.58; color:var(--ink-2); margin:0; max-width:40ch; letter-spacing:-0.02em}
+  .hero-art{position:relative; display:flex; justify-content:center}
+  .hero-art::before{
+    content:""; position:absolute; inset:-8% -4% -6% -4%; border-radius:50%;
+    background:radial-gradient(circle at 52% 42%, #eef4ff 0%, #f7f7fa 46%, rgba(255,255,255,0) 72%);
+    filter:blur(2px);
+  }
+  .hero-art img{position:relative; width:clamp(88px,24vw,330px); filter:drop-shadow(0 20px 30px rgba(40,60,90,.13))}
+
+  /* 인사 */
+  .hello{padding:0}
+  .hello-card{background:var(--soft-2); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(16px,2.4vw,30px) clamp(18px,3.2vw,38px)}
+  .hello-card p{margin:0 0 9px; color:var(--ink-2); font-size:clamp(14px,1.1vw,15.5px); line-height:1.65}
+  .hello-card p:last-of-type{margin-bottom:0}
+  .hello-card b{color:var(--ink); font-weight:600}
+  .sign{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px; color:var(--faint); line-height:1}
+  .sign img{width:24px; height:24px; object-fit:contain}
+
+  /* ⚡ */
+  .quick-wrap{padding:16px 0 0}
+  .quick{background:var(--ink); color:#fff; border-radius:var(--r-lg); padding:clamp(18px,2.6vw,26px) clamp(18px,3vw,30px); display:flex; align-items:center; justify-content:space-between; gap:18px}
+  .quick-title{font-size:clamp(19px,2.4vw,24px); font-weight:700; letter-spacing:-0.03em; margin:0 0 5px; line-height:1.25}
+  .quick p{margin:0; font-size:clamp(13.5px,1.1vw,14.5px); line-height:1.55; color:rgba(255,255,255,.72)}
+  .quick-btn{appearance:none; border:0; cursor:pointer; flex:0 0 auto; font:inherit; font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); background:#fff; border-radius:999px; padding:14px 22px; transition:transform .15s, background .15s, color .15s; white-space:nowrap}
+  .quick-btn:hover{transform:translateY(-1px)}
+  .quick-btn.done{background:#34c759; color:#fff}
+  .quick-note{margin:9px 2px 0; font-size:12px; color:var(--faint)}
+  .quick-note a{color:var(--muted); border-bottom:1px solid var(--line)}
+
+  /* 로드맵 */
+  .toc{padding:24px 0 30px}
+  .toc-cap{display:block; font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); margin:0 0 10px}
+  .road{display:grid; align-items:stretch; grid-template-columns:1fr 36px 1fr 36px 1fr}
+  .road-step{min-width:0; display:flex; flex-direction:column; gap:7px; border:1px solid var(--line); border-radius:16px; background:#fff; padding:14px 16px 15px; transition:border-color .18s, box-shadow .18s}
+  .road-step:hover{border-color:#d5d5da; box-shadow:0 8px 20px rgba(0,0,0,.045)}
+  .road-top{display:flex; align-items:baseline; gap:8px; min-width:0}
+  .road-no{font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--blue); font-variant-numeric:tabular-nums}
+  .road-name{font-size:16px; font-weight:600; letter-spacing:-0.025em; color:var(--ink); white-space:nowrap}
+  .road-links{display:flex; flex-wrap:wrap; align-items:baseline; row-gap:1px; font-size:12.5px; line-height:1.5; letter-spacing:-0.012em}
+  .road-links a{color:var(--muted); transition:color .15s; white-space:nowrap}
+  .road-links a:hover{color:var(--ink)}
+  .road-links a:not(:last-child)::after{content:"·"; color:#c7c7cc; margin:0 6px; font-weight:400}
+  .road-arrow{display:flex; align-items:center; justify-content:center; color:#b4b4bb; font-size:13px; line-height:1}
+
+  .step-tag{display:inline-flex; align-items:center; gap:7px; margin:0 0 13px; padding:6px 12px 6px 11px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:11.5px; font-weight:600; letter-spacing:-0.005em; color:var(--ink-2); line-height:1}
+  .step-tag em{font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.11em; color:var(--blue)}
+  .step-tag i{font-style:normal; color:#c7c7cc; font-weight:400}
+
+  /* sections */
+  section.sec{padding:54px 0; border-top:1px solid var(--line)}
+  section.sec.alt{background:var(--soft)}
+  .sec-head{margin-bottom:26px}
+  h2.title{font-size:clamp(24px,3.2vw,36px); line-height:1.22; letter-spacing:-0.035em; margin:0 0 12px; font-weight:700}
+  .sec-lead{font-size:16px; color:var(--ink-2); margin:0; max-width:62ch}
+  h3.sub{font-size:14.5px; font-weight:600; letter-spacing:-0.01em; margin:34px 0 10px; color:var(--ink)}
+  p{margin:0 0 16px}
+
+  .tbl{width:100%; border-collapse:collapse; margin:6px 0 8px; font-size:15.5px}
+  .tbl th{text-align:left; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); font-weight:600; padding:0 0 10px; border-bottom:1px solid var(--ink)}
+  .tbl td{padding:16px 16px 16px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2); line-height:1.64}
+  .tbl td:first-child{width:32%; color:var(--ink); font-weight:600; padding-right:24px}
+  .tbl td:first-child small{display:block; font-weight:400; font-size:12px; color:var(--faint); margin-top:5px; letter-spacing:0; line-height:1.5}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl td .cell-lbl{display:block; line-height:1.36}
+  .tbl td b{color:var(--ink); font-weight:600}
+  .tbl code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:13px; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:1px 6px; color:var(--ink); word-break:break-all}
+
+  .note{background:var(--soft); border-radius:var(--r-md); padding:18px 22px 18px 24px; margin:20px 0; font-size:14.5px; line-height:1.68; color:var(--ink-2)}
+  .note.blue{background:var(--blue-soft)}
+  .note b{color:var(--ink)}
+  .note .label{display:block; font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin-bottom:6px}
+  .note p{margin:0 0 8px}
+  .note p:last-child{margin-bottom:0}
+
+  .steps{counter-reset:s; list-style:none; margin:4px 0 0; padding:0}
+  .steps li{counter-increment:s; display:grid; grid-template-columns:34px 1fr; gap:14px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{content:counter(s); width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:2px}
+  .steps h4{margin:0 0 3px; font-size:15.5px; font-weight:600; letter-spacing:-0.015em}
+  .steps p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.62}
+  .steps code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:13px; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:1px 6px; color:var(--ink)}
+  .steps > li > div{min-width:0}
+
+  .prompt{position:relative; margin:18px 0 8px; background:#1d1d1f; border-radius:var(--r-md); overflow:hidden}
+  .prompt-top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px 10px 16px; border-bottom:1px solid rgba(255,255,255,.09)}
+  .prompt-top span{font-size:11.5px; color:rgba(255,255,255,.55); letter-spacing:.04em}
+  .copy{appearance:none; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff; font:inherit; font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer; transition:background .15s, border-color .15s, color .15s; white-space:nowrap}
+  .copy:hover{background:rgba(255,255,255,.16)}
+  .copy.done{background:#fff; color:#1d1d1f; border-color:#fff}
+  .prompt pre{margin:0; padding:16px 18px 20px; overflow-x:auto; color:#f2f2f4; font-family:"SF Mono",ui-monospace,Menlo,Consolas,"NanumGothicCoding",monospace; font-size:12.8px; line-height:1.8; letter-spacing:0; white-space:pre-wrap; word-break:break-word}
+  .prompt pre b{color:#5CE1E6; font-weight:600}
+
+  .sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+  .check{list-style:none; margin:12px 0 0; padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; background:#fff}
+  .check li{display:flex; gap:12px; align-items:flex-start; padding:13px 18px; border-bottom:1px solid var(--line); cursor:pointer; background:#fff; transition:background .15s}
+  .check li:last-child{border-bottom:none}
+  .check li:hover{background:var(--soft-2)}
+  .box{width:19px; height:19px; border-radius:6px; border:1.5px solid #c7c7cc; flex:0 0 auto; margin-top:2px; position:relative; transition:.15s}
+  .check li.on .box{background:var(--ink); border-color:var(--ink)}
+  .check li.on .box::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+  .check span{font-size:14.5px; color:var(--ink-2); line-height:1.55; min-width:0}
+  .check span b{color:var(--ink); font-weight:600; display:block; margin-bottom:2px}
+  .check span i{font-style:normal; color:var(--muted); font-size:13.5px}
+
+  .faq{border-top:1px solid var(--line)}
+  details.faq-item{border-bottom:1px solid var(--line)}
+  details.faq-item summary{list-style:none; cursor:pointer; padding:18px 40px 18px 0; position:relative; font-size:16px; font-weight:600; letter-spacing:-0.02em; color:var(--ink)}
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{content:""; position:absolute; right:6px; top:50%; width:10px; height:10px; border-right:1.6px solid var(--faint); border-bottom:1.6px solid var(--faint); transform:translateY(-70%) rotate(45deg); transition:transform .2s}
+  details.faq-item[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details.faq-item .answer{padding:0 40px 20px 0; font-size:14.8px; color:var(--muted); line-height:1.7}
+  details.faq-item .answer p{margin:0 0 8px}
+  details.faq-item .answer p:last-child{margin:0}
+
+  .closing{padding:64px 0 72px; border-top:1px solid var(--line); text-align:center}
+  .closing img{width:170px; margin:0 auto 22px; filter:drop-shadow(0 16px 26px rgba(40,60,90,.12))}
+  .closing h2{font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.035em; margin:0 0 14px; font-weight:700}
+  .closing p{color:var(--muted); max-width:52ch; margin:0 auto 12px; font-size:15.5px}
+  .closing .save{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:13.5px; font-weight:600; color:var(--blue)}
+  footer{padding:26px 0 40px; border-top:1px solid var(--line); font-size:12px; color:var(--faint)}
+  footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+  /* 다섯 줄 방향 */
+  .dir{margin:14px 0 0; border:1px solid var(--line); border-radius:var(--r-md); background:#fff; overflow:hidden}
+  .dir-row{display:grid; grid-template-columns:96px minmax(0,1fr); gap:12px; padding:14px 18px; border-bottom:1px solid var(--line); align-items:start}
+  .dir-row:last-child{border-bottom:none}
+  .dir-row dt{font-size:12.5px; font-weight:700; color:var(--ink); letter-spacing:0; line-height:1.6}
+  .dir-row dd{margin:0; font-size:14px; color:var(--ink-2); line-height:1.62; min-width:0}
+  .dir-row dd b{color:var(--ink); font-weight:600}
+  .dir-row dd em{font-style:normal; color:var(--faint); font-size:12.5px}
+
+  .pair{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:22px 0 6px}
+  .pair-card{border:1px solid var(--line); border-radius:var(--r-md); background:#fff; padding:18px 20px}
+  .pair-card h4{margin:0 0 6px; font-size:15.5px; font-weight:600; letter-spacing:-0.02em}
+  .pair-card p{margin:0; font-size:14px; color:var(--muted); line-height:1.6}
+  .pair-card .cost{font-size:12.5px; font-weight:600; color:var(--blue); margin:0 0 8px}
+
+  .src{border:1px solid var(--line); border-radius:var(--r-md); background:#fff; padding:20px 22px; margin:22px 0 6px}
+  .src h4{margin:0 0 8px; font-size:15.5px; font-weight:600; letter-spacing:-0.02em}
+  .src p{margin:0 0 10px; font-size:14px; color:var(--muted); line-height:1.65}
+  .src p:last-child{margin:0}
+  .src a{color:var(--blue); border-bottom:1px solid rgba(0,113,227,.28); word-break:break-all}
+  .src .lic{display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--ink)}
+  .src .lic::before{content:""; width:7px; height:7px; border-radius:50%; background:#34c759}
+
+  @media (max-width:720px){
+    .wrap{padding:0 18px}
+    .hero-grid{gap:10px}
+    .road{grid-template-columns:1fr; gap:8px}
+    .road-arrow{display:none}
+    .road-step{flex-direction:row; align-items:baseline; gap:10px; flex-wrap:wrap; padding:12px 14px}
+    .road-links{flex:1 1 100%; font-size:12px}
+    .step-tag{margin-bottom:11px; padding:5px 10px 5px 9px; gap:6px; font-size:11px}
+    .step-tag em{font-size:9px; letter-spacing:.1em}
+    .hero{padding:18px 0 14px}
+    .hero-art{align-self:start; margin-top:2px}
+    h1{margin:8px 0 10px; font-size:24px; line-height:1.1}
+    .hero-art img{width:100px}
+    .eyebrow{font-size:10.5px}
+    .hero p.lead{font-size:13.5px; line-height:1.55}
+    .steps li{grid-template-columns:30px 1fr; gap:11px}
+    .hello-card{border-radius:22px}
+    .quick{border-radius:22px; flex-direction:column; align-items:stretch; gap:12px}
+    .quick-btn{width:100%; text-align:center; padding:13px 18px}
+    .pair{grid-template-columns:1fr}
+    .tbl{font-size:14.5px}
+    .tbl td{padding:14px 10px 14px 0}
+    .tbl td:first-child{width:36%; padding-right:14px}
+    .tbl code{font-size:12px}
+    .prompt pre{font-size:12px; padding:14px 14px 18px}
+    .dir-row{grid-template-columns:80px minmax(0,1fr); gap:10px; padding:12px 14px}
+    .dir-row dt{font-size:11.5px}
+    .dir-row dd{font-size:13.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brandbar">@unprompted.note <span>· 생존치트키 #010</span></div>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <div class="eyebrow">Unslop · P010</div>
+      <h1>AI 티 나는 화면,<br />디자이너는<br />이렇게 지워요</h1>
+      <p class="lead">보라 그라데이션, 글로우, 이모지 라벨, 들쭉날쭉한 간격. 클로드 코드에 <b>unslop</b> 하나를 붙이면 진단 → 방향 다섯 줄 → 아홉 단계로 화면이 바뀝니다. 설치 명령 두 줄부터 정리했습니다.</p>
+    </div>
+    <div class="hero-art">
+      <img src="./assets/UPD_A_08_wave.png" alt="손을 들어 가리키는 물방울 캐릭터" />
+    </div>
+  </div>
+</div>
+
+<div class="hello">
+  <div class="wrap">
+    <div class="hello-card">
+      <p><b>1X년차 대기업 연구원으로 회사에서는 AX 프로젝트를 운영하고, 집에서는 Home PM으로 일하는 워킹맘입니다.</b></p>
+      <p>요즘은 화면을 만드는 일을 클로드가 상당 부분 해줍니다. 문제는 결과물이 <b>늘 같은 보라색 그라데이션과 빛나는 버튼</b>으로 나온다는 것. 그게 왜 그렇게 보이는지 이름 붙여주는 도구가 있어서, 설치부터 쓰는 순서까지 직접 해봤습니다.</p>
+      <p>‘정크노션’, ‘AI Slop’ 정말 싫어합니다. 자료 직접 테스트하고 수정하며 정성스럽게 만들고있어요.</p>
+      <div class="sign">
+        <img src="./assets/UPD_A_21c_done-final.png" alt="" />
+        <span>1X년차 연구원 · Home PM</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="quick-wrap" id="quick">
+  <div class="wrap">
+    <div class="quick">
+      <div>
+        <h2 class="quick-title">⚡️ 바로 복붙 명령</h2>
+        <p>설치 두 줄과 첫 진단 문장을 한 번에 복사합니다.</p>
+      </div>
+      <button class="quick-btn" data-copy="q1">명령 복사하기</button>
+    </div>
+    <p class="quick-note">설치가 끝났으면 <a href="#audit">02 세팅</a>에서 진단 → 방향 → 아홉 단계 순서만 따라가면 됩니다.</p>
+  </div>
+</div>
+
+<pre id="q1" class="sr-only" aria-hidden="true">클로드 코드에 unslop 스킬을 설치하고, 지금 화면을 진단해줘. 고치기 전에 방향 다섯 줄을 먼저 보여주고 나한테 물어봐.
+
+# 터미널에서 두 줄 (Claude Code)
+claude plugin marketplace add heydamir/unslop
+claude plugin install unslop@heydamir
+# 새 세션을 열거나, 열려 있으면 /reload-plugins
+
+# 진단
+/unslop 내 대시보드
+
+# 미리 정해둘 것
+- 기능·문구·섹션 순서는 그대로 두고 크기·색·단어·이미지만 바꿔줘.
+- 진단은 "무엇이"가 아니라 "어디에 있는지"까지 한 줄씩 적어줘.
+- 방향을 먼저 보여주고, 내가 확인할 때까지 고치지 마.
+- 렌더는 최대 3번까지만.</pre>
+
+<div class="toc" id="toc">
+  <div class="wrap">
+    <span class="toc-cap">로드맵</span>
+    <nav class="road" aria-label="준비 · 세팅 · 사용 로드맵">
+      <div class="road-step">
+        <a class="road-top" href="#ready"><span class="road-no">01</span><span class="road-name">준비</span></a>
+        <div class="road-links"><a href="#why">AI 티 신호</a><a href="#diag">30초 자가진단</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#setup"><span class="road-no">02</span><span class="road-name">세팅</span></a>
+        <div class="road-links"><a href="#install">설치 2줄</a><a href="#audit">진단</a><a href="#direction">방향 5줄</a><a href="#passes">아홉 단계</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#use"><span class="road-no">03</span><span class="road-name">사용</span></a>
+        <div class="road-links"><a href="#run">시키는 법</a><a href="#craft">그다음</a><a href="#faq">FAQ</a></div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<section class="sec" id="ready">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 1</em><i>·</i>준비</span>
+      <h2 class="title">AI 티는 감각이 아니라<br />목록입니다</h2>
+      <p class="sec-lead">unslop은 “고치기 전에 찾는 일”부터 시킵니다. 보라 그라데이션, 글로우, 이모지 라벨, 들쭉날쭉한 간격 — 하나하나가 이름 붙은 신호예요. 화면을 보면서 아래 목록에 해당하는 자리를 세어보세요.</p>
+    </div>
+
+    <div class="body">
+      <table class="tbl" id="why">
+        <thead><tr><th>화면에서 이렇게 보이면</th><th>디자이너가 하는 일</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="cell-lbl">보라→파랑 그라데이션</span><small>배경·카드·버튼·활성 탭</small></td>
+            <td>그라데이션을 걷어내고 <b>무채색 면 하나</b>로. 색은 뜻이 있는 곳에만 남깁니다.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">빛나는 버튼·네온 테두리</span><small>글로우, 컬러 그림자</small></td>
+            <td>빛을 끄고 <b>표면 단계 + 6~10% 헤어라인</b>으로 깊이를 냅니다. 어두운 화면일수록 이 차이가 큽니다.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">라벨마다 붙은 이모지</span><small>🏠 📥 🚀 💰 ✨</small></td>
+            <td>한 세트의 <b>라인 아이콘</b>으로. 크기 16~18px, 굵기 1.5 하나로 통일합니다.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">그라데이션 글자·800~900 제목</span><small>굵기로 위계를 만든 화면</small></td>
+            <td>굵기를 <b>400·500</b>으로 내리고, 위계는 크기와 색으로 만듭니다. 글자는 단색으로.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl"><code>PAID THIS MONTH</code></span><small>대문자 + 넓은 자간 라벨</small></td>
+            <td>문장 케이스로. <code>Paid this month</code>. 작은 글자에 음수 자간은 쓰지 않습니다.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">카드마다 다른 여백</span><small><code>mt-[13px]</code> <code>py-[11px]</code></small></td>
+            <td><b>4px 격자</b>로 다시. 같은 것은 같은 크기, 그룹 안 여백은 그룹 사이보다 작게.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">“Welcome back! 👋”</span><small>느낌표, 인사하는 제목</small></td>
+            <td>제목은 <b>페이지 이름이나 기간</b>으로. <code>October 2026</code>처럼요. 느낌표는 화면에서 뺍니다.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">숫자 옆 스파크라인</span><small>모든 스탯 카드에 미니 차트</small></td>
+            <td>카드에는 <b>라벨·숫자·비교</b>만 남깁니다. 장식용 미니 차트는 지웁니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note blue">
+        <span class="label">진단은 “어디에 있느냐”까지 적습니다</span>
+        <p>unslop의 진단은 <b>“보라 그라데이션이 있다”</b>가 아니라 <b>“히어로 배경: 보라→파랑 그라데이션”</b>처럼 자리를 짚어 한 줄씩 씁니다. 그래야 고치는 순서를 정할 수 있어요.</p>
+        <p>신호 목록은 레포 안 <code>references/signs.md</code>에 15개 묶음으로 정리되어 있습니다. 제가 위에 옮긴 건 한국 화면에서 자주 보는 것들만 골라낸 거예요.</p>
+      </div>
+
+      <h3 class="sub" id="diag">내 화면에 몇 개 해당하나요 — 30초 자가진단</h3>
+      <ul class="check" id="check1">
+        <li><i class="box"></i><span><b>버튼·카드·배경이 다 빛난다</b><i>→ 강조가 여러 곳이면 어디도 강조가 아닙니다.</i></span></li>
+        <li><i class="box"></i><span><b>라벨마다 이모지가 붙어 있다</b><i>→ 상태 표시가 필요하면 작은 점 하나로 충분해요.</i></span></li>
+        <li><i class="box"></i><span><b>제목이 아주 두껍다</b><i>→ 800~900은 템플릿 냄새가 납니다. 크기로 위계를 만드세요.</i></span></li>
+        <li><i class="box"></i><span><b>카드마다 여백이 조금씩 다르다</b><i>→ 4px 격자에 안 올라간 값이 하나씩 섞여 있을 겁니다.</i></span></li>
+        <li><i class="box"></i><span><b>스탯 카드에 미니 차트를 넣었다</b><i>→ 숫자가 주인공인데 장식이 시선을 가져갑니다.</i></span></li>
+        <li><i class="box"></i><span><b>화면에서 제일 밝은 게 CTA 버튼이다</b><i>→ 제품이 보여줘야 할 순간보다 버튼이 밝으면 순서가 뒤집힌 거예요.</i></span></li>
+      </ul>
+      <p style="margin-top:14px; font-size:14px; color:var(--muted)">두 개 이상이면 <b>진단을 받을 만합니다.</b> 다섯 개 이상이면 화면 전체를 다시 훑는 쪽이 빠르고, 한두 개면 그 자리만 고치는 걸로 끝납니다.</p>
+
+      <h3 class="sub" id="amount">고칠 양을 먼저 정합니다</h3>
+      <div class="pair">
+        <div class="pair-card">
+          <h4>무거운 슬롭</h4>
+          <p class="cost">아홉 단계 전부</p>
+          <p>색·타입·아이콘·카피에 신호가 널려 있으면 처음부터 끝까지 갑니다. 이 경우가 이 스킬을 만든 이유예요.</p>
+        </div>
+        <div class="pair-card">
+          <h4>가벼운 슬롭</h4>
+          <p class="cost">찾은 것만</p>
+          <p>대체로 잘 만든 화면에 몇 개만 남았으면 <b>폴리시 모드</b>로. 팔레트·타입·레이아웃은 두고 진단에서 나온 것만 고칩니다.</p>
+        </div>
+        <div class="pair-card">
+          <h4>슬롭 아님</h4>
+          <p class="cost">손대지 않기</p>
+          <p>좋은 화면이면 <b>그렇다고 말하고 멈춥니다.</b> 제안은 두세 개, 정확한 값까지. 그냥 바꾸는 건 개선이 아니에요.</p>
+        </div>
+        <div class="pair-card">
+          <h4>판단이 서면</h4>
+          <p class="cost">방향부터</p>
+          <p>어느 쪽이든 다음은 같습니다. <b>방향 다섯 줄을 먼저</b> 받고, 확인한 뒤에 손을 댑니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="setup">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 2</em><i>·</i>세팅</span>
+      <h2 class="title">두 줄 설치하고,<br />진단부터 받습니다</h2>
+      <p class="sec-lead">클로드 코드 기준입니다. 설치는 터미널 두 줄, 그러고 새 세션을 열면 <code>/unslop</code>이 생깁니다. 예전 버전이면 같은 두 줄이고, Codex·Antigravity는 폴더를 복사합니다.</p>
+    </div>
+
+    <div class="body">
+      <h3 class="sub" id="install">설치 — Claude Code</h3>
+      <div class="prompt">
+        <div class="prompt-top"><span>터미널 · 두 줄</span><button class="copy" data-copy="p1">복사</button></div>
+<pre id="p1">claude plugin marketplace add heydamir/unslop
+claude plugin install unslop@heydamir
+
+# 새 세션을 열거나, 열려 있으면
+/reload-plugins</pre>
+      </div>
+      <p style="font-size:14px; color:var(--muted)">최신 클로드 코드는 한 줄로도 됩니다 — <code>claude plugin install unslop --marketplace heydamir/unslop</code>. 업데이트는 <code>claude plugin update unslop@heydamir</code>.</p>
+
+      <div class="note">
+        <span class="label">한 번만 확인할 것</span>
+        <p>예전에 <code>/unslop</code> 스킬을 <code>~/.claude/skills/</code>에 직접 복사해둔 적이 있다면 <b>그 폴더를 지우세요.</b> 안 지우면 플러그인 대신 그 복사본이 계속 돌아서, 업데이트를 해도 바뀐 게 없어 보입니다.</p>
+        <p>한 프로젝트에서만 쓰고 싶으면 그 프로젝트 폴더에서 <code>--scope local</code>, 팀 전체면 <code>--scope project</code>를 붙입니다. 팀은 각자 한 번씩 설치해야 하고요.</p>
+      </div>
+
+      <h3 class="sub">Codex · Google Antigravity</h3>
+      <div class="prompt">
+        <div class="prompt-top"><span>Codex는 한 줄, Antigravity는 폴더 복사</span><button class="copy" data-copy="p2">복사</button></div>
+<pre id="p2"># Codex — 저장소에서 바로 설치
+$skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop
+
+# 손으로 넣을 때 (Codex · Antigravity 둘 다)
+git clone https://github.com/heydamir/unslop
+mkdir -p ~/.agents/skills && cp -r unslop/skills/unslop ~/.agents/skills/
+
+# Antigravity는 폴더만 다릅니다
+mkdir -p ~/.gemini/config/skills && cp -r unslop/skills/unslop ~/.gemini/config/skills/</pre>
+      </div>
+      <p style="font-size:14px; color:var(--muted)">스토리 영상까지 만들려면 Playwright와 Chromium, 그리고 ffmpeg가 필요합니다. 진단만 할 거면 없어도 됩니다.</p>
+
+      <h3 class="sub" id="audit">진단 — 코드가 아니라 화면을 봅니다</h3>
+      <ol class="steps">
+        <li><div><h4>화면을 띄워서 보게 한다</h4><p>앱을 실행하거나 파일을 브라우저로 열어 <b>스크린샷을 찍게</b> 하세요. 코드만 읽고 판단하면 사람이 실제로 보는 것을 놓칩니다.</p></div></li>
+        <li><div><h4>링크만 있으면 저장해서 복사본에서</h4><p><code>node /scripts/snapshot.mjs unslop/original.html</code>. 스크롤을 훑어 지연 로딩 섹션까지 담고, <code>original.live.png</code>도 같이 남겨 나중에 비교합니다. 다크·라이트는 <code>--dark</code>·<code>--light</code>로 맞춥니다.</p></div></li>
+        <li><div><h4>스크린샷만 있으면 정적 HTML로 다시</h4><p>화면을 하나의 HTML 파일로 옮겨 그걸 원본으로 삼습니다. 어느 경우든 결과물은 <b>코드로 된 화면</b>이라, 실제 사이트를 가진 사람에게 그대로 넘길 수 있어요.</p></div></li>
+        <li><div><h4>진단 목록을 받는다</h4><p>신호마다 <b>어디에 있는지</b> 한 줄. 이 목록은 마지막 검수에서 다시 씁니다 — 고친 뒤에도 남아 있으면 그 자리는 다시 고칩니다.</p></div></li>
+      </ol>
+
+      <h3 class="sub" id="direction">방향 다섯 줄 — 여기서 멈춥니다</h3>
+      <p>고치기 전에 다섯 줄을 먼저 씁니다. 트렌드가 아니라 <b>제품이 무엇을 하고 누구를 위한지</b>에서 뽑아냅니다. 이 다섯 줄이 틀리면 뒤의 아홉 단계가 전부 헛수고예요.</p>
+      <dl class="dir">
+        <div class="dir-row"><dt>Product</dt><dd>무엇을, 누구에게, 한 문장으로. <em>예: 동네 가게 매출을 매일 확인하는 사장님용 대시보드.</em></dd></div>
+        <div class="dir-row"><dt>Character</dt><dd>구체적인 형용사 2~3개. <em>calm, exact, a little warm.</em> <b>clean·modern·sleek·minimal·premium은 금지</b> — 모든 템플릿에 해당하는 말이라서요.</dd></div>
+        <div class="dir-row"><dt>World</dt><dd>제품이 자연히 속한 장소·재질. 메모 앱은 종이와 잉크, 관제 도구는 계기와 야간 근무, 여행 앱은 지도와 창가 빛. 이 세계가 <b>무채색의 기운과 액센트</b>를 정합니다.</dd></div>
+        <div class="dir-row"><dt>Moments</dt><dd>화면에서 <b>색·재질·디테일이 부자</b>해질 한두 곳. 제품이 보여주는 것 중에서 고릅니다 — 미리보기 안의 렌더된 카드, 계열마다 색이 뜻을 갖는 차트, 콘텐츠 옆에 놓인 제품 세계의 물건.</dd></div>
+        <div class="dir-row"><dt>Signature</dt><dd>이 제품에만 있을 작은 디테일 <b>하나</b>. 관제 도구의 살아 있는 상태 점, 개발 도구의 키캡, 배달 앱의 경로선. 다섯 개가 아니라 하나입니다.</dd></div>
+      </dl>
+      <div class="note blue">
+        <span class="label">방향이 나오면 답을 기다립니다</span>
+        <p>unslop은 진단과 방향을 보여주고 <b>여기서 멈춥니다.</b> 방향을 나중에 바꾸면 전체를 다시 해야 하니까요. “그냥 알아서 해”라고 미리 말해둔 경우에만 묻지 않고 진행합니다.</p>
+        <p>그래서 첫 실행 때 <b>“방향을 먼저 보여주고 확인받아”</b> 한 줄을 꼭 넣으세요. 제가 위 복사 버튼에 그 문장을 넣어뒀습니다.</p>
+      </div>
+
+      <h3 class="sub" id="passes">아홉 단계 — 순서를 바꾸지 않습니다</h3>
+      <p>한 층을 화면 전체에 끝낸 뒤에 다음 층으로 갑니다. 디자이너가 레드라인(수정 표시)을 그으며 한 겹씩 넘기는 방식이에요. 순서에는 이유가 있습니다 — 간격이 먼저여야 나머지가 다르게 읽히고, 카피가 타입·레이아웃보다 먼저여야 제목 길이에 맞춰 크기가 정해집니다.</p>
+      <ol class="steps">
+        <li><div><h4>1 · 간격</h4><p>모든 값이 <b>4px 격자</b>에. 같은 것은 같은 높이·같은 간격. 그룹 안 여백은 그룹 사이보다 작게. 내비게이션 행은 32~36px 높이에 2~4px 간격. <code>mt-[13px]</code> 같은 일회용 값을 걷어냅니다.</p></div></li>
+        <li><div><h4>2 · 색</h4><p><b>중립 램프 하나</b>를 세계 쪽으로 살짝 기울여 씁니다. 글자는 주·보조·흐림 <b>세 역할</b>만. 크롬의 액센트는 한 곳, 본문 대비 4.5:1. 표면의 색 그라데이션·네온 테두리·번짐은 제거합니다.</p></div></li>
+        <li><div><h4>3 · 아이콘</h4><p>이모지는 <b>라인 아이콘 한 세트</b>로(lucide면 충분). 16~18px에 1.5 스트로크, 색은 글자 역할을 따라갑니다. 아이콘 박스 폭을 고정해서 라벨이 한 줄로 섭니다.</p></div></li>
+        <li><div><h4>4 · 카피</h4><p>제목은 <b>이 제품이 누구에게 무엇을 하는지</b>. 느낌표·인사하는 제목·허세 단어(supercharge, seamless, magic) 금지. 라벨은 짧게, 변화는 비교 대상과 함께(<code>+12% vs last month</code>). 확인 안 되는 숫자는 빼거나 조용하게.</p></div></li>
+        <li><div><h4>5 · 타입</h4><p>한 패밀리, 굵기 <b>400·500</b>(강조는 드물게 600). 크기는 스케일에서 몇 개만. 문장 케이스, 작은 글자에 음수 자간 금지, 숫자는 <code>tabular-nums</code>로 한 형식.</p></div></li>
+        <li><div><h4>6 · 레이아웃</h4><p>섹션과 순서는 그대로. 히어로는 <b>장면 하나 또는 비대칭 분할</b>로. 주 액션 하나에 보조 액션 최대 하나. 앱 화면은 진짜 앱 비율로 — 좁은 가운데 컬럼으로 줄이지 않습니다.</p></div></li>
+        <li><div><h4>7 · 디테일</h4><p>중첩 라디우스는 <b>바깥 반지름 − 사이 여백</b>(최소 4). 컨트롤 8~10, 카드 12~16, 패널 14~20. 전부 알약 모양이 되지 않게. 차트는 muted 격자에 액센트 하나, 스탯 카드는 숫자와 비교만.</p></div></li>
+        <li><div><h4>8 · 비주얼</h4><p>장식용 블롭·오브·네뷸라·홀로그램은 지웁니다. 대시보드·앱은 생성 이미지가 거의 필요 없고, <b>제품이 실제로 보여주는 것</b>(잘 그린 차트, 실제 콘텐츠, 코드로 만든 결제 카드)이 재료가 됩니다.</p></div></li>
+        <li><div><h4>9 · 모션</h4><p>이유 없이 도는 <code>animate-pulse</code>·호버 확대·<code>transition-all</code>을 걷어냅니다. 색·배경·테두리·불투명도·트랜스폼만. 이징 커브 하나에 입장은 <b>한 번만</b>, 짧은 페이드와 살짝 올라오기.</p></div></li>
+      </ol>
+
+      <div class="src">
+        <h4>출처 표기 — 쓰려면 남겨야 합니다</h4>
+        <p><span class="lic">CC BY 4.0</span> · 만든 사람 <b>Damir Sokolovsky</b>(<a href="https://x.com/heydamir" target="_blank" rel="noopener">@heydamir</a>) · <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">github.com/heydamir/unslop</a></p>
+        <p>사용·수정·공유, 상업적 사용까지 됩니다. 조건은 <b>이름과 저장소 링크를 남기는 것</b> 하나예요. 회사 제품에 붙였다면 README나 사내 문서 어딘가에 이 두 줄을 두면 됩니다. 이 가이드도 같은 조건으로 적었습니다.</p>
+        <p>Skill 본문 라이선스 표기는 <code>license: CC-BY-4.0</code>, 레포 루트의 <code>LICENSE</code> 파일도 CC BY 4.0입니다(2026-12-14 확인).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="use">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 3</em><i>·</i>사용</span>
+      <h2 class="title">방향이 맞으면,<br />한 번에 한 층씩</h2>
+      <p class="sec-lead">화면을 갈아엎는 도구가 아닙니다. 기능·문구·섹션 순서는 그대로 두고, 크기·색·단어·이미지를 의도적으로 만듭니다. 그래서 결과가 “다른 템플릿”이 아니라 “이 제품”이 됩니다.</p>
+    </div>
+
+    <div class="body">
+      <h3 class="sub" id="run">이렇게 시키면 됩니다</h3>
+      <div class="prompt">
+        <div class="prompt-top"><span>첫 실행 · 세 문장</span><button class="copy" data-copy="p3">복사</button></div>
+<pre id="p3">/unslop 이 대시보드
+/unslop https://example.com 의 히어로만
+/unslop 내 랜딩 페이지 정리하고, 스토리 영상도 만들어줘
+
+# 붙이면 좋은 세 줄
+- 기능·문구·섹션 순서는 유지해줘. 크기·색·단어·이미지만 바꿔.
+- 진단과 방향을 먼저 보여주고, 내 확인 전에는 고치지 마.
+- 렌더 확인은 최대 3번까지만.</pre>
+      </div>
+
+      <ol class="steps">
+        <li><div><h4>화면을 지정한다</h4><p>“대시보드”, “히어로”, “랜딩 전체”처럼 범위를 좁힐수록 결과가 좋습니다. 페이지 전체를 한 번에 맡기면 진단만 길어져요.</p></div></li>
+        <li><div><h4>이미 좋은 화면이면 그렇게 말하게 둔다</h4><p>슬롭이 없으면 unslop이 먼저 그렇다고 말합니다. 그때는 <b>제안 두세 개만</b> 받고 멈추세요. 바꾸자고 우기면 좋은 화면도 망가집니다.</p></div></li>
+        <li><div><h4>이미지 생성은 돈이 나가기 전에 묻는다</h4><p>히어로에 장면이 필요하면 fal·Replicate·OpenAI images·Higgsfield 같은 서비스를 연결해 씁니다. 연결된 게 없으면 붙이자고 제안하고, <b>결제 전에 프롬프트를 보여주고 물어봅니다.</b> 대시보드·앱은 대개 이미지가 필요 없어요.</p></div></li>
+        <li><div><h4>스토리 영상은 마지막에</h4><p>10초 이하 정사각 영상으로, 화면이 스스로 정리되는 과정을 담습니다. 바뀌는 게 아니라 <b>그 자리에서 값이 트윈</b>되는 방식이라, 간격이 열리고 여백이 정리되는 게 눈에 보입니다. Playwright·Chromium·ffmpeg가 필요합니다.</p></div></li>
+        <li><div><h4>진단 목록으로 검수한다</h4><p>마지막에 아까 받은 진단 목록을 다시 봅니다. 남아 있는 항목은 다시 고칩니다. “깔끔해졌네”로 끝내지 않는 이유예요.</p></div></li>
+      </ol>
+
+      <div class="pair" id="craft">
+        <div class="pair-card">
+          <h4>슬롭만 지우면</h4>
+          <p class="cost">절반</p>
+          <p>조용해지긴 하는데, <b>어느 제품에나 어울리는 화면</b>이 됩니다. 그게 다음 템플릿이에요. 깨끗함은 끝이 아니라 중간입니다.</p>
+        </div>
+        <div class="pair-card">
+          <h4>크래프트는 어디에 두나</h4>
+          <p class="cost">나머지 절반</p>
+          <p>색과 효과를 크롬(배경·버튼·테두리·라벨)에 뿌리지 않고, <b>기억에 남는 한두 순간</b>에 몰아넣습니다. 렌더된 오브젝트, 잘 그린 차트, 제품 세계의 이미지.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <span class="label">한국어 화면이면</span>
+        <p>unslop은 화면이 한국어·일본어·중국어면 <code>references/cjk.md</code>를 먼저 읽으라고 안내합니다. 한글은 라틴 문자보다 자간·줄높이에서 손이 더 가서, 같은 4px 격자라도 결과가 다르게 나옵니다.</p>
+        <p>그래서 제가 한국어 화면에 쓸 때는 프롬프트에 <b>“한국어 화면이니 CJK 기준을 먼저 읽어줘”</b>를 한 줄 붙입니다.</p>
+      </div>
+
+      <h3 class="sub" id="faq">여기까지 했는데 궁금한 것</h3>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>코딩을 하나도 모르는데 가능한가요?</summary>
+          <div class="answer">
+            <p>설치 두 줄만 터미널에 붙이면 됩니다. 그다음은 “/unslop 내 대시보드”처럼 말로 시키면 되고, 어떤 파일을 어떻게 고칠지 알려줍니다.</p>
+            <p>터미널이 낯설면 클로드 코드에게 “터미널에 뭘 붙일지 하나씩 알려줘”라고 하세요. 순서대로 안내합니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>클로드 코드가 없어도 되나요?</summary>
+          <div class="answer">
+            <p>됩니다. Codex는 <code>$skill-installer</code> 한 줄, Google Antigravity는 스킬 폴더에 복사하면 같은 방식으로 동작합니다.</p>
+            <p>스킬은 <code>skills/unslop</code> 폴더 하나라서, 다른 도구에 직접 넣어도 됩니다. 폴더 안 <code>references/</code>까지 같이 복사해야 진단 목록이 온전히 돌아가요.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>우리 회사 제품에 써도 되나요?</summary>
+          <div class="answer">
+            <p>됩니다. CC BY 4.0이라 상업적 사용·수정·공유가 모두 허용됩니다. 조건은 만든 사람 이름과 저장소 링크를 남기는 것 하나예요.</p>
+            <p>사내 규정이나 법무 검토가 따로 있으면 그쪽이 우선입니다. 스킬이 화면 코드를 직접 고치니, 브랜치를 나눠서 작업하는 게 안전해요.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>이미 예쁜 화면인데요.</summary>
+          <div class="answer">
+            <p>그러면 unslop이 <b>그렇다고 말하고 멈춥니다.</b> 대신 작은 개선 두세 개를 정확한 값과 함께 제안합니다. 적용은 내가 결정하면 됩니다.</p>
+            <p>좋은 화면을 굳이 다르게 바꾸는 건 이 스킬이 하지 말라고 정해둔 일이에요. 진단 목록이 비어 있으면 그 화면은 손댈 필요가 없습니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>얼마나 걸리나요?</summary>
+          <div class="answer">
+            <p>화면 하나에 진단 + 방향 + 아홉 단계면 한 번에 끝나는 작업입니다. 스킬 자체가 <b>렌더 확인은 최대 3번</b>으로 제한하고, 이미지 생성은 방향이 확정되는 즉시 걸어두고 그동안 앞 단계를 진행합니다.</p>
+            <p>페이지 전체를 맡기면 길어집니다. 처음엔 한 화면, 그다음에 섹션 하나씩이 훨씬 빠릅니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>결과가 다른 템플릿처럼 보이면요?</summary>
+          <div class="answer">
+            <p>방향 다섯 줄이 약했을 가능성이 큽니다. Character가 “clean, modern”이면 어느 제품에나 맞는 화면이 나와요. World와 Signature를 제품에서 다시 뽑으세요.</p>
+            <p>혹은 크래프트가 크롬에 남아 있을 수 있습니다. 색은 한두 순간에만 몰고, 나머지는 조용하게 두면 다시 이 제품처럼 보입니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  <div class="wrap">
+    <img src="./assets/UPD_A_21c_done-final.png" alt="두 팔을 번쩍 든 물방울 캐릭터" />
+    <h2>여기까지예요</h2>
+    <p>오늘은 제일 거슬리는 화면 하나만. 진단 받고, 방향 다섯 줄 확인하고, 아홉 단계.</p>
+    <p>기준은 <b>“이 화면이 다른 제품에도 그대로 어울리는가”</b> 하나면 충분해요. 그렇다면 아직 순간이 없습니다.</p>
+    <div class="save">🫧 생존치트키와 효율화 시스템은 @unprompted.note에서 계속 올려요</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 @unprompted.note</span>
+    <span>P010 · unslop · CC BY 4.0 by Damir Sokolovsky</span>
+  </div>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); res();
+      }catch(e){ rej(e); }
+    });
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var src = document.getElementById(btn.getAttribute('data-copy'));
+      if(!src) return;
+      var label = btn.textContent;
+      copyText(src.textContent).then(function(){
+        btn.classList.add('done');
+        btn.textContent = btn.classList.contains('quick-btn') ? '복사됐어요 ✓' : '복사됨 ✓';
+        setTimeout(function(){
+          btn.classList.remove('done');
+          btn.textContent = label;
+        }, 1800);
+      }).catch(function(){
+        btn.textContent = '직접 선택해 복사해주세요';
+      });
+    });
+  });
+
+  document.querySelectorAll('.check li').forEach(function(li){
+    li.addEventListener('click', function(){ li.classList.toggle('on'); });
+  });
+})();
+</script>
+</body>
+</html>
