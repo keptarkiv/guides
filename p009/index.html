@@ -708,7 +708,7 @@
             <div><dt>쓰는 자리</dt><dd>제품을 드래그해 돌려보는 3D 뷰어, 히어로에서 빛나며 떠다니는 로고·제품 모델, 스크롤에 따라 카메라가 도는 장면.</dd></div>
             <div><dt>프레임워크</dt><dd><b>React 전용</b>입니다. Cobe처럼 canvas 하나로 끝나지 않고 <b>three + @react-three/fiber</b>가 같이 필요합니다(React 19 · three 0.159 이상).</dd></div>
             <div><dt>라이선스</dt><dd><span class="lic">MIT</span> — 상업 사용, 수정, 배포 모두 됩니다. 저작권 고지만 남기면 돼요.</dd></div>
-            <div><dt>주의</dt><dd>이 자리에서 <b>가장 무거운 선택</b>입니다. 모바일은 <b>dpr 상한을 1~1.5</b>로 낮추고, 모델 파일은 1MB 아래로 줄이고, WebGL이 안 되는 기기용 정적 이미지를 준비하세요. 그래서 이 글의 미니 샘플에도 drei는 넣지 않았습니다. 라이브러리 없이 흉내 내면 거짓말이 되니까요.</dd></div>
+            <div><dt>주의</dt><dd>이 자리에서 <b>가장 무거운 선택</b>입니다. 모바일은 <b>dpr 상한을 1~1.5</b>로 낮추고, 모델 파일은 1MB 아래로 줄이고, WebGL이 안 되는 기기용 정적 이미지를 준비하세요. 그래서 이 글의 미니 샘플에서도 drei는 탭을 눌렀을 때만 불러옵니다. 라이브러리 없이 흉내 내면 거짓말이 되니까요.</dd></div>
           </dl>
           <div class="prompt">
             <div class="prompt-top"><span>drei · 제품·로고 유리 오브젝트 하나만</span><button class="copy" data-copy="p2b">복사</button></div>
@@ -963,7 +963,7 @@
           btn.classList.remove('done');
           btn.textContent = label;
         }, 1800);
-      }).catch(function(){
+      }).catch(function(err){
         btn.textContent = '직접 선택해 복사해주세요';
       });
     });
@@ -1305,9 +1305,9 @@ function drei(){
       }
       if(loading)loading.remove();
       m[1].createRoot(stage).render(h(m[2].Canvas,{camera:{position:[0,.35,5.2],fov:38},dpr:[1,2],gl:{antialias:true,alpha:true}},h(Scene)));
-    }).catch(function(){
+    }).catch(function(err){
       started=false;
-      if(loading)loading.innerHTML='drei를 불러오지 못했습니다.<br>네트워크를 확인하고 다른 탭을 눌렀다 돌아와 보세요.';
+      if(loading)loading.innerHTML='drei를 불러오지 못했습니다.<br>네트워크를 확인하고 다른 탭을 눌렀다 돌아와 보세요.'+(err&&err.message?'<br><small>'+err.message+'</small>':'');
     });
   }
   return {activate:load,resize:function(){},frame:null};
