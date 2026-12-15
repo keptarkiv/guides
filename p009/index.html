@@ -203,6 +203,86 @@
   .pair-card p{margin:0; font-size:14px; color:var(--muted); line-height:1.6}
   .pair-card .cost{font-size:12.5px; font-weight:600; color:var(--blue); margin:0 0 8px}
 
+  /* ═══ 라이브 샘플 ═══ */
+  .toc-first{display:flex; align-items:center; gap:10px; margin:0 0 10px; padding:11px 15px; border:1px solid var(--line); border-radius:14px; background:#fff; transition:border-color .18s, box-shadow .18s}
+  .toc-first:hover{border-color:#d5d5da; box-shadow:0 6px 16px rgba(0,0,0,.04)}
+  .toc-first .road-no{flex:0 0 auto; margin:0}
+  .toc-first-t{font-size:14px; font-weight:600; letter-spacing:-0.02em; color:var(--ink); white-space:nowrap}
+  .toc-first-d{font-size:12.5px; color:var(--faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-0.01em}
+  .toc-first-a{margin-left:auto; font-size:13px; color:var(--faint); line-height:1}
+
+  .labs{display:grid; grid-template-columns:236px minmax(0,1fr); gap:16px; align-items:start}
+  .lab-tabs{display:flex; flex-direction:column; gap:8px}
+  .lab-tab{appearance:none; -webkit-appearance:none; cursor:pointer; font:inherit; text-align:left; border:1px solid var(--line); background:#fff; border-radius:14px; padding:11px 14px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:2px 9px; align-items:baseline; transition:border-color .18s, box-shadow .18s}
+  .lab-tab:hover{border-color:#d5d5da}
+  .lab-tab:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+  .lab-tab b{font-size:11px; font-weight:700; letter-spacing:.06em; color:#b4b4bb; font-variant-numeric:tabular-nums; transition:color .18s}
+  .lab-tab span{font-size:14.5px; font-weight:600; letter-spacing:-0.025em; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .lab-tab i{grid-column:2; font-style:normal; font-size:11.5px; color:var(--faint); letter-spacing:-0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .lab-tab[aria-selected="true"]{border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink)}
+  .lab-tab[aria-selected="true"] b{color:var(--blue)}
+  .lab-tab[aria-selected="true"] span{color:var(--ink)}
+
+  .lab-body{min-width:0}
+  .stage{position:relative; height:clamp(220px,30vw,340px); border-radius:var(--r-lg); border:1px solid var(--line); background:#fff; overflow:hidden; isolation:isolate}
+  .lab-panel{position:absolute; inset:0; display:none}
+  .lab-panel.on{display:block}
+  .lab-canvas{display:block; width:100%; height:100%}
+
+  .sh-overlay{position:absolute; left:16px; bottom:16px; max-width:min(310px,calc(100% - 32px)); padding:11px 15px 12px; border-radius:14px; background:rgba(255,255,255,.74); -webkit-backdrop-filter:blur(12px) saturate(160%); backdrop-filter:blur(12px) saturate(160%); border:1px solid rgba(255,255,255,.75); box-shadow:0 6px 18px rgba(30,50,80,.07)}
+  .sh-overlay b{display:block; font-size:16.5px; font-weight:700; letter-spacing:-0.035em; color:var(--ink); line-height:1.3}
+  .sh-overlay span{display:block; margin-top:3px; font-size:11.5px; color:var(--muted); letter-spacing:-0.01em}
+
+  .lab-panel[data-panel="cobe"]{background:#0a0a0d}
+  .lab-panel[data-panel="cobe"] .lab-canvas{touch-action:none; cursor:grab}
+  .lab-panel[data-panel="cobe"] .lab-canvas:active{cursor:grabbing}
+  .gl-hint{position:absolute; left:50%; bottom:12px; transform:translateX(-50%); font-size:11px; font-weight:600; letter-spacing:-0.005em; color:rgba(255,255,255,.55); background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:999px; padding:5px 11px; white-space:nowrap; pointer-events:none}
+
+  .lab-panel[data-panel="bits"]{background:var(--soft-2)}
+  .rb-wrap{height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 20px; text-align:center}
+  .rb-l{font-size:clamp(21px,3.1vw,30px); line-height:1.36; letter-spacing:-0.045em; font-weight:700; color:var(--ink)}
+  .rb-l.two{color:var(--muted); font-weight:600}
+  .rb-w{display:inline-block; white-space:nowrap}
+  .rb-ch{display:inline-block; opacity:0; transform:translateY(18px) rotate(2deg); filter:blur(5px); transition:opacity .6s cubic-bezier(.2,.7,.2,1), transform .74s cubic-bezier(.2,.7,.2,1), filter .6s cubic-bezier(.2,.7,.2,1)}
+  .rb-in .rb-ch{opacity:1; transform:none; filter:blur(0)}
+
+  .lab-panel[data-panel="magic"]{background:#fff}
+  .mu-wrap{height:100%; display:flex; align-items:center; justify-content:center; gap:22px; padding:22px}
+  .mu-card{position:relative; width:min(300px,100%); border-radius:18px; padding:1.5px; overflow:hidden; background:#ebebf0; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .mu-card:focus-visible{outline:2px solid var(--blue); outline-offset:3px}
+  .mu-beam{position:absolute; inset:-45%; display:block; background:conic-gradient(from 0turn, rgba(0,0,0,0) 0deg 212deg, rgba(92,225,230,.85) 252deg, rgba(0,113,227,.9) 274deg, rgba(0,0,0,0) 316deg 360deg); animation:muSpin 7.5s linear infinite}
+  .mu-glow{position:absolute; inset:-45%; display:block; background:conic-gradient(from 0turn, rgba(0,0,0,0) 0deg 226deg, rgba(92,225,230,.55) 252deg, rgba(0,113,227,.55) 274deg, rgba(0,0,0,0) 302deg 360deg); filter:blur(7px); animation:muSpin 7.5s linear infinite}
+  @keyframes muSpin{to{transform:rotate(360deg)}}
+  .mu-card.fast .mu-beam,.mu-card.fast .mu-glow{animation-duration:1.7s}
+  .mu-inner{position:relative; display:block; background:#fff; border-radius:17px; padding:20px 18px 19px; text-align:center}
+  .mu-inner em{display:block; font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.14em; color:var(--faint); margin-bottom:7px}
+  .mu-inner b{display:block; font-size:16px; font-weight:700; letter-spacing:-0.035em; color:var(--ink); line-height:1.35}
+  .mu-inner p{margin:5px 0 0; font-size:12.5px; color:var(--muted); line-height:1.5}
+  .mu-btn{position:relative; overflow:hidden; appearance:none; border:0; cursor:pointer; font:inherit; font-size:14px; font-weight:600; letter-spacing:-0.01em; color:#fff; background:var(--ink); border-radius:999px; padding:13px 24px; isolation:isolate; -webkit-tap-highlight-color:transparent}
+  .mu-btn span{position:relative; z-index:1}
+  .mu-btn::after{content:""; position:absolute; top:-60%; bottom:-60%; left:-70%; width:45%; background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.62), rgba(255,255,255,0)); transform:skewX(-20deg); animation:muShine 3.6s ease-in-out infinite}
+  @keyframes muShine{0%,58%{left:-70%}100%{left:130%}}
+  .mu-btn.burst::after{animation:muShine .85s ease-out 1}
+  .mu-btn:active{transform:scale(.985)}
+
+  .lab-foot{display:none; align-items:flex-start; justify-content:space-between; gap:12px; margin-top:12px; flex-wrap:wrap}
+  .lab-foot.on{display:flex}
+  .lab-cap{margin:0; font-size:13.5px; color:var(--muted); line-height:1.6; max-width:54ch}
+  .lab-cap b{color:var(--ink-2); font-weight:600}
+  .lab-cap a{color:var(--blue); border-bottom:1px solid rgba(0,113,227,.3)}
+  .lab-ctl{display:flex; gap:6px; flex-wrap:wrap; flex:0 0 auto}
+  .chip{appearance:none; -webkit-appearance:none; cursor:pointer; font:inherit; font-size:12.5px; font-weight:600; letter-spacing:-0.01em; color:var(--ink-2); background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 13px; transition:background .16s, border-color .16s, color .16s}
+  .chip:hover{border-color:#cfcfd6}
+  .chip:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+  .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
+  .chip:active{transform:scale(.97)}
+  .lab-note{margin:14px 0 0; font-size:12px; color:var(--faint); line-height:1.6}
+
+  @media (prefers-reduced-motion: reduce){
+    .mu-beam,.mu-glow,.mu-btn::after{animation:none !important}
+    .rb-ch{transition:none !important; opacity:1 !important; transform:none !important; filter:none !important}
+  }
+
   @media (max-width:720px){
     .wrap{padding:0 18px}
     .hero-grid{gap:10px}
@@ -231,6 +311,27 @@
     .tbl td{padding:14px 10px 14px 0}
     .tbl td:first-child{width:34%; padding-right:14px}
     .prompt pre{font-size:12px; padding:14px 14px 18px}
+    .toc-first{padding:10px 13px; border-radius:12px; gap:9px}
+    .toc-first-t{font-size:13px}
+    .toc-first-d{display:none}
+    .labs{grid-template-columns:1fr; gap:10px}
+    .lab-tabs{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+    .lab-tab{padding:9px 11px; border-radius:12px; gap:1px 7px}
+    .lab-tab b{font-size:10.5px}
+    .lab-tab span{font-size:13px}
+    .lab-tab i{font-size:10.5px}
+    .stage{height:228px; border-radius:20px}
+    .sh-overlay{left:12px; right:12px; bottom:12px; max-width:none; padding:10px 13px}
+    .sh-overlay b{font-size:15px}
+    .rb-wrap{padding:18px 14px}
+    .rb-l{font-size:20px; line-height:1.4}
+    .mu-wrap{flex-direction:column; gap:14px; padding:16px}
+    .mu-card{width:100%; max-width:280px}
+    .mu-inner{padding:15px 14px 16px}
+    .mu-inner b{font-size:15px}
+    .mu-inner p{font-size:12px}
+    .lab-foot{margin-top:10px; gap:9px}
+    .lab-cap{font-size:12.5px; line-height:1.55}
   }
 </style>
 </head>
@@ -306,9 +407,97 @@
 [금지] 라이선스 삭제, 패키지 임의 업그레이드, 효과 2개 이상, 콘솔 에러 남기기
 [확인] 빌드가 통과하는지, 콘솔 에러가 0인지 알려줘. 모르는 값은 지어내지 말고 나한테 물어봐.</pre>
 
+<section class="sec alt" id="try">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>TRY</em><i>·</i>먼저 눌러보기</span>
+      <h2 class="title">말로 읽기 전에,<br />네 개를 한 번씩 눌러보세요</h2>
+      <p class="sec-lead">이 글에서 고른 재료 네 개를 <b>같은 움직임으로 다시 만든 미니 샘플</b>입니다. 라이브러리를 불러오지 않고 HTML·CSS·Canvas로만 만들었으니, 무게와 결부터 비교해 보세요.</p>
+    </div>
+
+    <div class="labs">
+      <div class="lab-tabs" role="tablist" aria-label="디자인 재료 4개 샘플">
+        <button class="lab-tab" type="button" role="tab" id="tab-shaders" aria-controls="panel-shaders" aria-selected="true" tabindex="0" data-tab="shaders">
+          <b>01</b><span>Paper Shaders</span><i>흐르는 메쉬 배경</i>
+        </button>
+        <button class="lab-tab" type="button" role="tab" id="tab-cobe" aria-controls="panel-cobe" aria-selected="false" tabindex="-1" data-tab="cobe">
+          <b>02</b><span>Cobe</span><i>돌아가는 지구본</i>
+        </button>
+        <button class="lab-tab" type="button" role="tab" id="tab-bits" aria-controls="panel-bits" aria-selected="false" tabindex="-1" data-tab="bits">
+          <b>03</b><span>React Bits</span><i>한 글자씩 떠오르기</i>
+        </button>
+        <button class="lab-tab" type="button" role="tab" id="tab-magic" aria-controls="panel-magic" aria-selected="false" tabindex="-1" data-tab="magic">
+          <b>04</b><span>Magic UI</span><i>빛이 흐르는 카드</i>
+        </button>
+      </div>
+
+      <div class="lab-body">
+        <div class="stage">
+          <div class="lab-panel on" data-panel="shaders" role="tabpanel" id="panel-shaders" aria-labelledby="tab-shaders">
+            <canvas class="lab-canvas" id="shCv" aria-hidden="true"></canvas>
+            <div class="sh-overlay"><b>첫 화면 제목</b><span>배경 위에 글자를 얹었을 때</span></div>
+          </div>
+          <div class="lab-panel" data-panel="cobe" role="tabpanel" id="panel-cobe" aria-labelledby="tab-cobe">
+            <canvas class="lab-canvas" id="glCv" aria-hidden="true"></canvas>
+            <span class="gl-hint">끌어서 돌려보세요</span>
+          </div>
+          <div class="lab-panel" data-panel="bits" role="tabpanel" id="panel-bits" aria-labelledby="tab-bits">
+            <div class="rb-wrap">
+              <div class="rb-l" id="rbL1"></div>
+              <div class="rb-l two" id="rbL2"></div>
+            </div>
+          </div>
+          <div class="lab-panel" data-panel="magic" role="tabpanel" id="panel-magic" aria-labelledby="tab-magic">
+            <div class="mu-wrap">
+              <div class="mu-card" id="muCard" role="button" tabindex="0" aria-pressed="false" aria-label="카드 테두리 빛을 빠르게">
+                <span class="mu-glow" aria-hidden="true"></span>
+                <span class="mu-beam" aria-hidden="true"></span>
+                <span class="mu-inner">
+                  <em>MAGIC UI</em>
+                  <b>테두리를 따라<br />빛이 흐릅니다</b>
+                  <p>카드를 눌러보세요</p>
+                </span>
+              </div>
+              <button class="mu-btn" id="muBtn" type="button"><span>지금 시작하기</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-foot on" data-foot="shaders">
+          <p class="lab-cap">원형 그라데이션 네 개가 아주 느리게 떠다닙니다. 색만 바꿔도 인상이 달라져요. <a href="#shaders">01 Paper Shaders 자세히</a></p>
+          <div class="lab-ctl">
+            <button class="chip" type="button" data-theme="0" aria-pressed="true">쿨 블루</button>
+            <button class="chip" type="button" data-theme="1" aria-pressed="false">웜 선셋</button>
+            <button class="chip" type="button" data-theme="2" aria-pressed="false">세이지</button>
+          </div>
+        </div>
+        <div class="lab-foot" data-foot="cobe">
+          <p class="lab-cap">도트 1,000여 개를 위도·경도로 배치하고 앞면만 그립니다. 청록 점 세 개가 서울·도쿄·뉴욕이고, 끌면 돌아가고 손을 떼면 다시 천천히. <a href="#cobe">02 Cobe 자세히</a></p>
+          <div class="lab-ctl"><button class="chip" type="button" data-act="glreset">처음 각도로</button></div>
+        </div>
+        <div class="lab-foot" data-foot="bits">
+          <p class="lab-cap">한 글자씩 떠오르며 또렷해집니다. 페이지 전체에서 이 효과는 한 번만 쓰는 게 요령이에요. <a href="#bits">03 React Bits 자세히</a></p>
+          <div class="lab-ctl"><button class="chip" type="button" data-act="replay">다시 재생</button></div>
+        </div>
+        <div class="lab-foot" data-foot="magic">
+          <p class="lab-cap">테두리 빛이 카드를 한 바퀴 돌고, 버튼 위로 빛이 훑고 지나갑니다. 카드를 눌러보면 빨라져요. <a href="#magicui">04 Magic UI 자세히</a></p>
+        </div>
+
+        <p class="lab-note">네 개 모두 실제 라이브러리를 불러오지 않고 같은 방식만 다시 만든 샘플입니다. 실제 라이브러리를 붙이면 코드와 무게는 여기에 조금 더 붙습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="toc" id="toc">
   <div class="wrap">
     <span class="toc-cap">로드맵</span>
+    <a class="toc-first" href="#try">
+      <span class="road-no">00</span>
+      <span class="toc-first-t">먼저 직접 눌러보기</span>
+      <span class="toc-first-d">네 가지 재료를 한 번씩 눌러보고 읽기</span>
+      <span class="toc-first-a" aria-hidden="true">↓</span>
+    </a>
     <nav class="road" aria-label="준비 · 세팅 · 사용 로드맵">
       <div class="road-step">
         <a class="road-top" href="#ready"><span class="road-no">01</span><span class="road-name">준비</span></a>
@@ -694,6 +883,353 @@
   document.querySelectorAll('.check li').forEach(function(li){
     li.addEventListener('click', function(){ li.classList.toggle('on'); });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var sec = document.getElementById('try');
+  if(!sec) return;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var tabs = Array.prototype.slice.call(sec.querySelectorAll('.lab-tab'));
+  var panels = Array.prototype.slice.call(sec.querySelectorAll('.lab-panel'));
+  var feet = Array.prototype.slice.call(sec.querySelectorAll('.lab-foot'));
+  var active = 'shaders';
+  var visible = false;
+  var docHidden = false;
+  var rafId = 0, lastTs = 0, acc = 0;
+
+  /* ── 01 Paper Shaders : 떠다니는 메쉬 그라데이션 ── */
+  var shaders = (function(){
+    var cv = document.getElementById('shCv');
+    if(!cv) return null;
+    var ctx = cv.getContext('2d');
+    var W = 0, H = 0, tt = 0, cur = 0;
+    var P = [
+      {base:'#f2f5ff', blobs:[[0,113,227,.36],[92,225,230,.38],[255,255,255,.92],[150,160,255,.40]]},
+      {base:'#fff6ef', blobs:[[255,140,110,.38],[255,206,150,.50],[246,168,204,.38],[255,255,255,.88]]},
+      {base:'#eff8f3', blobs:[[110,208,178,.40],[200,228,255,.45],[255,236,190,.40],[255,255,255,.86]]}
+    ];
+    var B = [
+      {u:.24,v:.28,r:.50,sx:.10,sy:.08,ph:0.4},
+      {u:.76,v:.34,r:.54,sx:.08,sy:.11,ph:2.1},
+      {u:.50,v:.80,r:.46,sx:.12,sy:.09,ph:3.7},
+      {u:.12,v:.84,r:.40,sx:.07,sy:.10,ph:5.3}
+    ];
+    function resize(){
+      var r = cv.getBoundingClientRect();
+      var w = Math.max(2, Math.round(r.width * 0.5));
+      var h = Math.max(2, Math.round(r.height * 0.5));
+      if(cv.width !== w) cv.width = w;
+      if(cv.height !== h) cv.height = h;
+      W = cv.width; H = cv.height;
+    }
+    function draw(t){
+      var p = P[cur];
+      ctx.setTransform(1,0,0,1,0,0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = p.base;
+      ctx.fillRect(0,0,W,H);
+      for(var i=0;i<B.length;i++){
+        var b = B[i], c = p.blobs[i % p.blobs.length];
+        var x = (b.u + b.sx * Math.sin(t*0.36 + b.ph)) * W;
+        var y = (b.v + b.sy * Math.cos(t*0.28 + b.ph*1.4)) * H;
+        var rad = b.r * Math.max(W,H) * (0.9 + 0.1*Math.sin(t*0.42 + b.ph));
+        var g = ctx.createRadialGradient(x,y,0,x,y,rad);
+        g.addColorStop(0, 'rgba('+c[0]+','+c[1]+','+c[2]+','+c[3]+')');
+        g.addColorStop(0.55, 'rgba('+c[0]+','+c[1]+','+c[2]+','+(c[3]*0.5).toFixed(3)+')');
+        g.addColorStop(1, 'rgba('+c[0]+','+c[1]+','+c[2]+',0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0,0,W,H);
+      }
+    }
+    function setTheme(i){
+      cur = i; draw(tt);
+      var bts = sec.querySelectorAll('[data-theme]');
+      for(var k=0;k<bts.length;k++) bts[k].setAttribute('aria-pressed', k===i ? 'true' : 'false');
+    }
+    return {
+      activate: function(){ resize(); draw(tt); },
+      resize: function(){ resize(); draw(tt); },
+      frame: function(dt){ tt += dt; draw(tt); },
+      setTheme: setTheme
+    };
+  })();
+
+  /* ── 02 Cobe : 도트 지구본 ── */
+  var cobe = (function(){
+    var cv = document.getElementById('glCv');
+    if(!cv) return null;
+    var ctx = cv.getContext('2d');
+    var W=0,H=0,dpr=1,R=100,cx=0,cy=0,pts=[],theta=-0.62,phi=0.26,spin=0,drag=false,lx=0,ly=0;
+    var HOME = {theta:-0.62, phi:0.26};
+    var CITIES = [{n:'서울',la:37.5665,lo:126.9780},{n:'도쿄',la:35.6812,lo:139.7671},{n:'뉴욕',la:40.7128,lo:-74.0060}];
+    var V = CITIES.map(function(c){ return vec(c.la, c.lo); });
+    function vec(la,lo){
+      var a = la*Math.PI/180, o = lo*Math.PI/180;
+      return [Math.cos(a)*Math.sin(o), Math.sin(a), Math.cos(a)*Math.cos(o)];
+    }
+    function resize(){
+      var r = cv.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(2, Math.round(r.width)); H = Math.max(2, Math.round(r.height));
+      cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      R = Math.min(W,H) * 0.38;
+      cx = W/2; cy = H/2;
+      build();
+    }
+    function build(){
+      var n = Math.round(Math.min(1600, Math.max(700, (W*H)/120)));
+      pts = [];
+      var ga = Math.PI*(3-Math.sqrt(5));
+      for(var i=0;i<n;i++){
+        var y = 1 - (i/(n-1))*2;
+        var rr = Math.sqrt(Math.max(0,1-y*y));
+        var th = ga*i;
+        pts.push([Math.cos(th)*rr, y, Math.sin(th)*rr]);
+      }
+    }
+    function draw(){
+      var st=Math.sin(theta), ct=Math.cos(theta), sp=Math.sin(phi), cp=Math.cos(phi);
+      var i, k;
+      ctx.clearRect(0,0,W,H);
+      var hg = ctx.createRadialGradient(cx,cy,R*0.15,cx,cy,R*1.6);
+      hg.addColorStop(0,'rgba(56,86,132,0.30)');
+      hg.addColorStop(1,'rgba(10,10,14,0)');
+      ctx.fillStyle = hg; ctx.fillRect(0,0,W,H);
+      var sg = ctx.createRadialGradient(cx,cy,0,cx,cy,R);
+      sg.addColorStop(0,'rgba(48,66,102,0.55)');
+      sg.addColorStop(0.78,'rgba(30,40,66,0.42)');
+      sg.addColorStop(1,'rgba(16,22,38,0.30)');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx,cy,R,0,6.2832); ctx.fill();
+      function pr(x,y,z){
+        var x1 = x*ct + z*st;
+        var z1 = -x*st + z*ct;
+        var y1 = y*cp - z1*sp;
+        var z2 = y*sp + z1*cp;
+        return [cx + x1*R, cy - y1*R, z2];
+      }
+      var pairs = [[0,1],[0,2]];
+      ctx.lineWidth = 1;
+      for(k=0;k<pairs.length;k++){
+        var a = V[pairs[k][0]], b = V[pairs[k][1]];
+        var prev = null;
+        for(i=0;i<=40;i++){
+          var u = i/40;
+          var x = a[0]+(b[0]-a[0])*u, y = a[1]+(b[1]-a[1])*u, z = a[2]+(b[2]-a[2])*u;
+          var L = Math.sqrt(x*x+y*y+z*z) || 1; x /= L; y /= L; z /= L;
+          var lift = 1 + 0.1*Math.sin(Math.PI*u);
+          var pp = pr(x*lift, y*lift, z*lift);
+          if(prev && prev[2] > 0.08 && pp[2] > 0.08){
+            var zz = Math.min(prev[2], pp[2]);
+            var edge = Math.min(1, Math.max(0, (zz-0.08)/0.22));
+            var aa = edge*(0.12 + 0.5*zz);
+            ctx.strokeStyle = 'rgba(120,222,238,'+aa.toFixed(3)+')';
+            ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(pp[0], pp[1]); ctx.stroke();
+          }
+          prev = pp;
+        }
+      }
+      var paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];      for(i=0;i<pts.length;i++){
+        var p = pr(pts[i][0], pts[i][1], pts[i][2]);
+        if(p[2] <= 0.015) continue;
+        var bkt = p[2]>0.75 ? 3 : (p[2]>0.5 ? 2 : (p[2]>0.25 ? 1 : 0));
+        var s = 0.85 + p[2]*0.75;
+        paths[bkt].rect(p[0]-s/2, p[1]-s/2, s, s);
+      }
+      var cols = ['rgba(186,198,220,0.42)','rgba(206,216,236,0.66)','rgba(226,234,248,0.88)','rgba(246,250,255,0.98)'];
+      for(k=0;k<4;k++){ ctx.fillStyle = cols[k]; ctx.fill(paths[k]); }
+      ctx.font = '600 10px Pretendard, -apple-system, sans-serif';
+      ctx.textBaseline = 'middle';
+      for(i=0;i<V.length;i++){
+        var q = pr(V[i][0], V[i][1], V[i][2]);
+        if(q[2] <= 0.05) continue;
+        var al = 0.3 + 0.7*q[2];
+        var gg = ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],12);
+        gg.addColorStop(0,'rgba(92,225,230,'+(0.5*al).toFixed(3)+')');
+        gg.addColorStop(1,'rgba(92,225,230,0)');
+        ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(q[0],q[1],12,0,6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(126,242,246,'+(0.95*al).toFixed(3)+')';
+        ctx.beginPath(); ctx.arc(q[0],q[1],2.4,0,6.2832); ctx.fill();
+      }
+    }
+    cv.addEventListener('pointerdown', function(e){
+      drag = true; lx = e.clientX; ly = e.clientY; spin = 0;
+      try{ if(cv.setPointerCapture) cv.setPointerCapture(e.pointerId); }catch(err){}
+      if(e.preventDefault) e.preventDefault();
+    });
+    cv.addEventListener('pointermove', function(e){
+      if(!drag) return;
+      var dx = e.clientX-lx, dy = e.clientY-ly;
+      lx = e.clientX; ly = e.clientY;
+      theta += dx*0.008;
+      phi = Math.max(-0.8, Math.min(0.8, phi + dy*0.006));
+      spin = Math.max(-2.2, Math.min(2.2, dx*0.09));
+      if(reduce) draw();
+    });
+    function up(){ drag = false; }
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    return {
+      activate: function(){ resize(); draw(); },
+      resize: function(){ resize(); draw(); },
+      frame: function(dt){
+        if(!drag){ spin *= Math.exp(-2.4*dt); theta += (0.15 + spin)*dt; }
+        draw();
+      },
+      reset: function(){ theta = HOME.theta; phi = HOME.phi; spin = 0; draw(); }
+    };
+  })();
+
+  /* ── 03 React Bits : 한 글자씩 떠오르기 ── */
+  var bits = (function(){
+    var l1 = document.getElementById('rbL1'), l2 = document.getElementById('rbL2');
+    if(!l1 || !l2) return null;
+    function split(el, text, start){
+      el.textContent = '';
+      var words = text.split(' '), idx = start;
+      for(var w=0;w<words.length;w++){
+        if(w>0) el.appendChild(document.createTextNode(' '));
+        var ws = document.createElement('span'); ws.className = 'rb-w';
+        var chars = words[w].split('');
+        for(var i=0;i<chars.length;i++){
+          var ch = document.createElement('span');
+          ch.className = 'rb-ch';
+          ch.textContent = chars[i];
+          ch.style.transitionDelay = (idx*32)+'ms';
+          ws.appendChild(ch); idx++;
+        }
+        el.appendChild(ws);
+      }
+      return idx;
+    }
+    function build(){
+      var idx = split(l1, '좋은 재료 하나가', 0);
+      split(l2, '화면 전체를 바꿉니다', idx+3);
+    }
+    function play(){
+      l1.classList.remove('rb-in'); l2.classList.remove('rb-in');
+      build();
+      void l1.offsetWidth;
+      l1.classList.add('rb-in'); l2.classList.add('rb-in');
+    }
+    return {
+      activate: function(){ play(); },
+      resize: function(){},
+      frame: null,
+      play: play
+    };
+  })();
+
+  /* ── 04 Magic UI : 빛이 흐르는 카드 · 쉬머 버튼 ── */
+  var magic = (function(){
+    var card = document.getElementById('muCard'), btn = document.getElementById('muBtn');
+    if(!card || !btn) return null;
+    card.addEventListener('click', function(){
+      var on = card.classList.toggle('fast');
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); card.click(); }
+    });
+    btn.addEventListener('click', function(){
+      btn.classList.remove('burst');
+      void btn.offsetWidth;
+      btn.classList.add('burst');
+      setTimeout(function(){ btn.classList.remove('burst'); }, 900);
+    });
+    return { activate: function(){}, resize: function(){}, frame: null };
+  })();
+
+  var mods = {shaders: shaders, cobe: cobe, bits: bits, magic: magic};
+
+  function start(){
+    if(rafId) return;
+    lastTs = 0; acc = 0;
+    rafId = requestAnimationFrame(loop);
+  }
+  function stop(){ if(rafId){ cancelAnimationFrame(rafId); rafId = 0; } }
+  function loop(ts){
+    rafId = requestAnimationFrame(loop);
+    if(!lastTs){ lastTs = ts; return; }
+    var dt = (ts-lastTs)/1000; lastTs = ts;
+    if(dt > 0.2) dt = 0.2;
+    acc += dt;
+    if(acc < 0.031) return;
+    var m = mods[active], step = acc;
+    acc = 0;
+    if(m && m.frame) m.frame(step);
+  }
+  function sync(){
+    var m = mods[active];
+    if(visible && !docHidden && !reduce && m && m.frame) start();
+    else stop();
+  }
+  function setTab(name, focus){
+    if(!mods[name]) return;
+    active = name;
+    var i, b, on;
+    for(i=0;i<tabs.length;i++){
+      b = tabs[i]; on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      if(on && focus) b.focus();
+    }
+    for(i=0;i<panels.length;i++) panels[i].classList.toggle('on', panels[i].getAttribute('data-panel') === name);
+    for(i=0;i<feet.length;i++) feet[i].classList.toggle('on', feet[i].getAttribute('data-foot') === name);
+    var m = mods[name];
+    if(m && m.activate) m.activate();
+    sync();
+  }
+
+  (function wire(){
+    var i;
+    for(i=0;i<tabs.length;i++){
+      (function(b){
+        b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); });
+        b.addEventListener('keydown', function(e){
+          var k = tabs.indexOf(b), n = null;
+          if(e.key === 'ArrowRight' || e.key === 'ArrowDown') n = tabs[(k+1) % tabs.length];
+          if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = tabs[(k-1+tabs.length) % tabs.length];
+          if(n){ e.preventDefault(); setTab(n.getAttribute('data-tab'), true); }
+        });
+      })(tabs[i]);
+    }
+    var chips = sec.querySelectorAll('[data-theme]');
+    for(i=0;i<chips.length;i++){
+      (function(btn, idx){
+        btn.addEventListener('click', function(){ if(shaders) shaders.setTheme(idx); });
+      })(chips[i], i);
+    }
+    var reChip = sec.querySelector('[data-act="replay"]');
+    if(reChip) reChip.addEventListener('click', function(){ if(bits) bits.play(); });
+    var rsChip = sec.querySelector('[data-act="glreset"]');
+    if(rsChip) rsChip.addEventListener('click', function(){ if(cobe) cobe.reset(); });
+  })();
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      visible = !!(es[0] && es[0].isIntersecting);
+      sync();
+    }, {threshold: 0.04}).observe(sec);
+  } else { visible = true; }
+
+  document.addEventListener('visibilitychange', function(){
+    docHidden = !!document.hidden;
+    sync();
+  });
+
+  var rT = 0;
+  window.addEventListener('resize', function(){
+    clearTimeout(rT);
+    rT = setTimeout(function(){
+      var m = mods[active];
+      if(m && m.resize) m.resize();
+    }, 180);
+  });
+
+  setTab('shaders');
 })();
 </script>
 </body>
