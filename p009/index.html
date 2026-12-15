@@ -276,7 +276,31 @@
   .mu-btn.burst::after{animation:muShine .85s ease-out 1}
   .mu-btn:active{transform:scale(.985)}
 
-  .lab-foot{display:none; align-items:flex-start; justify-content:space-between; gap:12px; margin-top:12px; flex-wrap:wrap}
+  /* drei 제품 예시 */
+.lab-panel[data-panel="drei"]{background:radial-gradient(120% 90% at 50% 0%,#2a3550 0%,#141a29 55%,#0b0f18 100%)}
+.dr-stage{position:absolute;inset:0}
+.dr-stage canvas{display:block;touch-action:none;cursor:grab}
+.dr-stage canvas:active{cursor:grabbing}
+.dr-loading{position:absolute;inset:0;display:grid;place-items:center;color:#c7d2e8;font-size:13.5px;text-align:center;padding:20px;line-height:1.6}
+.dr-overlay{position:absolute;left:18px;top:16px;color:#fff;pointer-events:none;z-index:2}
+.dr-kicker{display:block;font-size:11px;letter-spacing:.22em;color:#9fb4d8;font-weight:600}
+.dr-name{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.dr-price{display:block;font-size:13px;color:#c7d2e8;margin-top:1px}
+.dr-hint{color:#dbe6f7;background:rgba(10,15,26,.45)}
+@media(max-width:720px){.lab-tab[data-tab="magic"]{grid-column:span 2}.dr-name{font-size:19px}}
+/* drei 제품 예시 */
+.lab-panel[data-panel="drei"]{background:radial-gradient(120% 90% at 50% 0%,#2a3550 0%,#141a29 55%,#0b0f18 100%)}
+.dr-stage{position:absolute;inset:0}
+.dr-stage canvas{display:block;touch-action:none;cursor:grab}
+.dr-stage canvas:active{cursor:grabbing}
+.dr-loading{position:absolute;inset:0;display:grid;place-items:center;color:#c7d2e8;font-size:13.5px;text-align:center;padding:20px;line-height:1.6}
+.dr-overlay{position:absolute;left:18px;top:16px;color:#fff;pointer-events:none;z-index:2}
+.dr-kicker{display:block;font-size:11px;letter-spacing:.22em;color:#9fb4d8;font-weight:600}
+.dr-name{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.dr-price{display:block;font-size:13px;color:#c7d2e8;margin-top:1px}
+.dr-hint{color:#dbe6f7;background:rgba(10,15,26,.45)}
+@media(max-width:720px){.lab-tab[data-tab="magic"]{grid-column:span 2}.dr-name{font-size:19px}}
+.lab-foot{display:none; align-items:flex-start; justify-content:space-between; gap:12px; margin-top:12px; flex-wrap:wrap}
   .lab-foot.on{display:flex}
   .lab-cap{margin:0; font-size:13.5px; color:var(--muted); line-height:1.6; max-width:54ch}
   .lab-cap b{color:var(--ink-2); font-weight:600}
@@ -432,19 +456,20 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="step-tag"><em>TRY</em><i>·</i>먼저 눌러보기</span>
-      <h2 class="title">말로 읽기 전에,<br />네 개를 한 번씩 눌러보세요</h2>
-      <p class="sec-lead">이 글에서 고른 네 자리를 <b>같은 움직임으로 다시 만든 미니 샘플</b>입니다. 라이브러리를 불러오지 않고 HTML·CSS·Canvas로만 만들었으니, 무게와 결부터 비교해 보세요. drei는 라이브러리 없이 흥내 내면 거짓말이 돼서 샘플에서 뺐습니다.</p>
+      <h2 class="title">말로 읽기 전에,<br />다섯 개를 한 번씩 눌러보세요</h2>
+      <p class="sec-lead">이 글에서 고른 네 자리의 샘플 다섯 개 중 네 개는 <b>같은 움직임으로 다시 만든 미니 샘플</b>이고, drei 하나는 실제 라이브러리로 만든 제품 예시입니다. 라이브러리를 불러오지 않고 HTML·CSS·Canvas로만 만들었으니, 무게와 결부터 비교해 보세요. drei는 흉내 대신 실제 라이브러리를 그때 불러오는 제품 예시로 따로 넣었습니다. 그래서 이 탭만 처음 열 때 조금 기다립니다.</p>
     </div>
 
     <div class="labs">
-      <div class="lab-tabs" role="tablist" aria-label="디자인 재료 4개 샘플">
+      <div class="lab-tabs" role="tablist" aria-label="디자인 재료 샘플 5개">
         <button class="lab-tab" type="button" role="tab" id="tab-shaders" aria-controls="panel-shaders" aria-selected="true" tabindex="0" data-tab="shaders">
           <b>01</b><span>Paper Shaders</span><i>흐르는 메쉬 배경</i>
         </button>
         <button class="lab-tab" type="button" role="tab" id="tab-cobe" aria-controls="panel-cobe" aria-selected="false" tabindex="-1" data-tab="cobe">
-          <b>02</b><span>Cobe · drei</span><i>돌아가는 오브젝트</i>
+          <b>02</b><span>Cobe</span><i>돌려보는 지구본</i>
         </button>
-        <button class="lab-tab" type="button" role="tab" id="tab-bits" aria-controls="panel-bits" aria-selected="false" tabindex="-1" data-tab="bits">
+        <button class="lab-tab" type="button" role="tab" id="tab-drei" aria-controls="panel-drei" data-tab="drei" tabindex="-1"><b>02b</b><span>drei</span><i>제품 돌려보기</i></button>
+<button class="lab-tab" type="button" role="tab" aria-selected="false" id="tab-bits" aria-controls="panel-bits" aria-selected="false" tabindex="-1" data-tab="bits">
           <b>03</b><span>React Bits</span><i>한 글자씩 떠오르기</i>
         </button>
         <button class="lab-tab" type="button" role="tab" id="tab-magic" aria-controls="panel-magic" aria-selected="false" tabindex="-1" data-tab="magic">
@@ -462,7 +487,12 @@
             <canvas class="lab-canvas" id="glCv" aria-hidden="true"></canvas>
             <span class="gl-hint">끌어서 돌려보세요</span>
           </div>
-          <div class="lab-panel" data-panel="bits" role="tabpanel" id="panel-bits" aria-labelledby="tab-bits">
+          <div class="lab-panel" data-panel="drei" role="tabpanel" id="panel-drei" aria-labelledby="tab-drei">
+<div class="dr-stage" id="drStage"><div class="dr-loading" id="drLoading">drei를 불러오는 중입니다.<br>이 탭만 실제 라이브러리를 쓰므로 처음엔 조금 걸립니다.</div></div>
+<div class="dr-overlay"><span class="dr-kicker">AURA · No.01</span><span class="dr-name" id="drName">오션 글라스</span><span class="dr-price">₩128,000</span></div>
+<span class="gl-hint dr-hint">드래그해서 돌려보세요 · 놓으면 제자리로</span>
+</div>
+<div class="lab-panel" data-panel="bits" role="tabpanel" id="panel-bits" aria-labelledby="tab-bits">
             <div class="rb-wrap">
               <div class="rb-l" id="rbL1"></div>
               <div class="rb-l two" id="rbL2"></div>
@@ -496,7 +526,15 @@
           <p class="lab-cap">도트 1,000여 개를 위도·경도로 배치하고 앞면만 그립니다. 청록 점 세 개가 서울·도쿄·뉴욕이고, 끌면 돌아가고 손을 떼면 다시 천천히. 이 캔버스는 <b>Cobe</b>로 만든 예시고, 제품·로고를 유리처럼 돌리는 쪽은 같은 자리의 <b>drei</b>입니다. <a href="#cobe">02 Cobe · drei 자세히</a></p>
           <div class="lab-ctl"><button class="chip" type="button" data-act="glreset">처음 각도로</button></div>
         </div>
-        <div class="lab-foot" data-foot="bits">
+        <div class="lab-foot" data-foot="drei">
+<p class="lab-cap"><b>실제 drei로 만든 제품 예시입니다.</b> 유리 향수병을 <code>PresentationControls</code>로 돌려보고 놓으면 제자리로 돌아오고, <code>Float</code>로 둥둥 뜨고, <code>MeshTransmissionMaterial</code>이 유리를, <code>ContactShadows</code>가 바닥 그림자를 맡습니다. 색을 바꾸면 제품 색이 바로 바뀝니다. <a href="#drei">02 설명으로 →</a></p>
+<div class="lab-ctl" role="group" aria-label="제품 색상">
+<button class="chip" type="button" data-drei="ocean" aria-pressed="true">오션</button>
+<button class="chip" type="button" data-drei="amber" aria-pressed="false">앰버</button>
+<button class="chip" type="button" data-drei="rose" aria-pressed="false">로즈</button>
+</div>
+</div>
+<div class="lab-foot" data-foot="bits">
           <p class="lab-cap">한 글자씩 떠오르며 또렷해집니다. 페이지 전체에서 이 효과는 한 번만 쓰는 게 요령이에요. <a href="#bits">03 React Bits 자세히</a></p>
           <div class="lab-ctl"><button class="chip" type="button" data-act="replay">다시 재생</button></div>
         </div>
@@ -504,7 +542,7 @@
           <p class="lab-cap">테두리 빛이 카드를 한 바퀴 돌고, 버튼 위로 빛이 훑고 지나갑니다. 카드를 눌러보면 빨라져요. <a href="#magicui">04 Magic UI 자세히</a></p>
         </div>
 
-        <p class="lab-note">네 개 모두 실제 라이브러리를 불러오지 않고 같은 방식만 다시 만든 샘플입니다. 실제 라이브러리를 붙이면 코드와 무게는 여기에 조금 더 붙습니다.</p>
+        <p class="lab-note">drei를 뺀 네 개는 실제 라이브러리를 불러오지 않고 같은 방식만 다시 만든 샘플입니다. 실제 라이브러리를 붙이면 코드와 무게는 여기에 조금 더 붙습니다.</p>
       </div>
     </div>
   </div>
@@ -1193,7 +1231,7 @@
     return { activate: function(){}, resize: function(){}, frame: null };
   })();
 
-  var mods = {shaders: shaders, cobe: cobe, bits: bits, magic: magic};
+  var mods = {shaders: shaders, cobe: cobe, drei: drei(), bits: bits, magic: magic};
 
   function start(){
     if(rafId) return;
@@ -1217,7 +1255,64 @@
     if(visible && !docHidden && !reduce && m && m.frame) start();
     else stop();
   }
-  function setTab(name, focus){
+  /* ── 02b drei: 실제 라이브러리를 탭을 눌렀을 때만 불러오는 제품 예시 ── */
+function drei(){
+  var stage=document.getElementById('drStage');
+  var loading=document.getElementById('drLoading');
+  var nameEl=document.getElementById('drName');
+  var COLORS={ocean:{name:'오션 글라스',glass:'#7fd4e6',liquid:'#0e7ea8',cap:'#d9e6f2'},amber:{name:'앰버 글라스',glass:'#f2c078',liquid:'#c46a12',cap:'#f3e2c7'},rose:{name:'로즈 글라스',glass:'#f4a9bc',liquid:'#c2436b',cap:'#f7dde3'}};
+  var current='ocean', started=false, setColor=null;
+  var chips=document.querySelectorAll('[data-drei]');
+  chips.forEach(function(btn){btn.addEventListener('click',function(){current=btn.getAttribute('data-drei');chips.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});if(nameEl)nameEl.textContent=COLORS[current].name;if(setColor)setColor(current);});});
+  function load(){
+    if(started)return;started=true;
+    Promise.all([import('react'),import('react-dom/client'),import('@react-three/fiber'),import('@react-three/drei')]).then(function(m){
+      var R=m[0].default&&m[0].default.createElement?m[0].default:m[0];
+      var h=R.createElement, D=m[3], still=(typeof reduce!=='undefined'&&reduce);
+      function Bottle(props){
+        var c=COLORS[props.color];
+        return h(D.Float,{speed:still?0:2.2,rotationIntensity:still?0:.35,floatIntensity:still?0:.9},
+          h('group',{position:[0,-.15,0]},
+            h(D.RoundedBox,{args:[1.15,1.7,.62],radius:.16,smoothness:8,position:[0,-.25,0]},
+              h(D.MeshTransmissionMaterial,{thickness:.9,roughness:.08,transmission:1,ior:1.4,chromaticAberration:.06,anisotropy:.3,color:c.glass,attenuationColor:c.liquid,attenuationDistance:.7})),
+            h(D.RoundedBox,{args:[.98,1.28,.46],radius:.13,smoothness:8,position:[0,-.42,0]},
+              h('meshPhysicalMaterial',{color:c.liquid,roughness:.15,clearcoat:1,clearcoatRoughness:.2})),
+            h('mesh',{position:[0,.72,0]},h('cylinderGeometry',{args:[.17,.2,.34,32]}),h('meshStandardMaterial',{color:'#e8eef4',metalness:.9,roughness:.25})),
+            h(D.RoundedBox,{args:[.52,.62,.52],radius:.09,smoothness:8,position:[0,1.18,0]},
+              h('meshStandardMaterial',{color:c.cap,metalness:.85,roughness:.28})),
+            h('mesh',{position:[0,-.28,.325]},h('planeGeometry',{args:[.72,.5]}),h('meshStandardMaterial',{color:'#ffffff',roughness:.6})),
+            h(R.Suspense,{fallback:null},
+              h(D.Text,{position:[0,-.18,.335],fontSize:.13,letterSpacing:.18,color:'#1d1d1f',anchorX:'center',anchorY:'middle'},'AURA'),
+              h(D.Text,{position:[0,-.38,.335],fontSize:.07,letterSpacing:.3,color:'#6e6e73',anchorX:'center',anchorY:'middle'},'No.01'))
+          ));
+      }
+      function Scene(){
+        var s=R.useState(current);setColor=s[1];
+        return h(R.Fragment,null,
+          h('ambientLight',{intensity:.5}),
+          h('directionalLight',{position:[3,4,4],intensity:1.6}),
+          h('directionalLight',{position:[-4,2,-2],intensity:.7,color:'#7fb4ff'}),
+          h(D.PresentationControls,{global:true,snap:true,rotation:[0,-.35,0],polar:[-.35,.35],azimuth:[-1.1,1.1],config:{mass:1.2,tension:220,friction:26}},h(Bottle,{color:s[0]})),
+          h(D.Sparkles,{count:70,scale:[5,3.4,2],position:[0,.2,-.6],size:2.4,speed:still?0:.35,opacity:.55,color:'#cfe4ff'}),
+          h(D.ContactShadows,{position:[0,-1.45,0],opacity:.55,scale:7,blur:2.6,far:2.2,color:'#000000'}),
+          h(D.Environment,{resolution:256},
+            h('group',{rotation:[-Math.PI/3,0,0]},
+              h(D.Lightformer,{form:'circle',intensity:4,position:[0,5,-9],scale:2}),
+              h(D.Lightformer,{intensity:2,position:[-5,1,-1],scale:[3,.6]}),
+              h(D.Lightformer,{intensity:2,position:[5,-1,-1],scale:[3,.6]}),
+              h(D.Lightformer,{color:'#7fb4ff',intensity:1.6,position:[0,3,5],scale:[4,1]})))
+        );
+      }
+      if(loading)loading.remove();
+      m[1].createRoot(stage).render(h(m[2].Canvas,{camera:{position:[0,.35,5.2],fov:38},dpr:[1,2],gl:{antialias:true,alpha:true}},h(Scene)));
+    }).catch(function(){
+      started=false;
+      if(loading)loading.innerHTML='drei를 불러오지 못했습니다.<br>네트워크를 확인하고 다른 탭을 눌렀다 돌아와 보세요.';
+    });
+  }
+  return {activate:load,resize:function(){},frame:null};
+}
+function setTab(name, focus){
     if(!mods[name]) return;
     active = name;
     var i, b, on;
