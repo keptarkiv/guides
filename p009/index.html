@@ -1292,7 +1292,7 @@ function drei(){
           h('ambientLight',{intensity:.5}),
           h('directionalLight',{position:[3,4,4],intensity:1.6}),
           h('directionalLight',{position:[-4,2,-2],intensity:.7,color:'#7fb4ff'}),
-          h(D.PresentationControls,{global:true,snap:true,rotation:[0,-.35,0],polar:[-.35,.35],azimuth:[-1.1,1.1],config:{mass:1.2,tension:220,friction:26}},h(Bottle,{color:s[0]})),
+          h(D.PresentationControls,{global:true,snap:true,rotation:[0,-.35,0],polar:[-Math.PI,Math.PI],azimuth:[-Math.PI,Math.PI],config:{mass:1.2,tension:220,friction:26}},h(Bottle,{color:s[0]})),
           h(D.Sparkles,{count:70,scale:[5,3.4,2],position:[0,.2,-.6],size:2.4,speed:still?0:.35,opacity:.55,color:'#cfe4ff'}),
           h(D.ContactShadows,{position:[0,-1.45,0],opacity:.55,scale:7,blur:2.6,far:2.2,color:'#000000'}),
           h(D.Environment,{resolution:256},
