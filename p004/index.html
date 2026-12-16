@@ -435,6 +435,32 @@
     .quick .quick-btn{transition:none}
     .confetti-bit{display:none}
   }
+
+  /* ── 셀프 유지보수 ⚒️ · 원본 릴스 배너 (2026-12-17) ── */
+  .reel-wrap{padding:12px 0 0}
+  .reel-banner{display:flex; align-items:center; gap:9px; min-height:46px; padding:0 15px; border:1px solid rgba(0,113,227,.22); border-radius:14px; background:var(--blue-soft); color:var(--blue); font-size:13.5px; font-weight:600; letter-spacing:-0.01em; line-height:1.4; transition:border-color .15s, transform .15s}
+  .reel-banner:hover{border-color:var(--blue); transform:translateY(-1px)}
+  .reel-banner .rb-ico{font-size:15px; line-height:1}
+  .reel-banner .rb-txt{flex:1 1 auto; min-width:0}
+  .reel-banner .rb-arrow{margin-left:auto; font-weight:500}
+  .sc{display:grid; gap:10px}
+  .sc-item{background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:13px 16px 14px}
+  .sc-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .sc-when{font-size:13.5px; font-weight:600; color:var(--ink); letter-spacing:-0.01em; line-height:1.42}
+  .sc-say{margin:4px 0 0; font-size:15px; line-height:1.62; color:var(--ink-2); font-weight:500}
+  .sc-say .q{color:var(--faint)}
+  .copy.lite{color:var(--ink); background:#fff; border-color:#d8d8de; font-size:12px; padding:6px 12px}
+  .copy.lite:hover{background:var(--soft)}
+  .copy.lite.done{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .lnk{color:var(--blue); font-weight:500; text-decoration:underline; text-underline-offset:2px}
+  .lnk:hover{text-decoration:none}
+  @media (max-width:640px){
+    .sc-item{padding:12px 14px 13px}
+    .sc-say{font-size:14.5px}
+  }
+  @media (max-width:430px){
+    .copy.lite{min-height:44px; padding:0 14px}
+  }
 </style>
 </head>
 <body>
@@ -467,11 +493,17 @@
     <div class="hello-card">
       <p><b>안녕하세요, @unprompted.note입니다.</b> 릴스에서 보신 ‘밤티 없애는 이미지 프롬프트’, 길게 설명하지 않고 한 장에 담았어요.</p>
       <p>‘정크노션’, ‘AI Slop’ 정말 싫어합니다. 자료 직접 테스트하고 수정하며 정성스럽게 만들고있어요.</p>
-      <div class="sign">
-        <img src="../p003/assets/UPD_A_13_typing.png" alt="" />
-        <span>1X년차 연구원 · Home PM</span>
-      </div>
     </div>
+  </div>
+</div>
+
+<div class="reel-wrap">
+  <div class="wrap">
+    <a class="reel-banner" href="https://www.instagram.com/reel/Dg3b4rLOZU7/" target="_blank" rel="noopener" aria-label="이 가이드의 원본 릴스 다시 보기 (새 창)">
+      <span class="rb-ico" aria-hidden="true">🎬</span>
+      <span class="rb-txt">이 가이드의 원본 릴스 다시 보기</span>
+      <span class="rb-arrow" aria-hidden="true">→</span>
+    </a>
   </div>
 </div>
 
@@ -770,20 +802,39 @@
 구도와 색, 빛은 그대로 유지하고, 그 부분만 자연스럽게 바꿔줘.</pre>
     </div>
 
-    <table class="tbl" style="margin-top:18px">
-      <thead><tr><th>이럴 때</th><th>이렇게 말하기</th></tr></thead>
-      <tbody>
-        <tr><td>손가락이 이상해요</td><td class="say">“손가락 개수와 관절 구조를 자연스럽게 고쳐서 다시 만들어줘”</td></tr>
-        <tr><td>너무 밝아요</td><td class="say">“노출을 조금 낮추고 그늘을 살려서 차분하게 다시 만들어줘”</td></tr>
-        <tr><td>물이 빛나는 것 같아요</td><td class="say">“물결이 스스로 빛나지 않게 하고, 햇빛 반사만 남겨줘”</td></tr>
-        <tr><td>가로로도 필요해요</td><td class="say">“같은 장면을 4:5 비율로 다시 만들어줘”</td></tr>
-      </tbody>
-    </table>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="sec alt" id="faq">
+<!-- 셀프 유지보수 ⚒️ -->
+<section class="sec alt" id="selfcare">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title">셀프 유지보수 ⚒️</h2>
+      <p class="sec-lead"><b>이럴 때 이렇게 말하기</b> — 문장 그대로 복사해 붙여넣으세요.</p>
+    </div>
+    <div class="sc">
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">손가락이 이상해요</span><button class="copy lite" type="button" data-copy="sc1" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc1">손가락 개수와 관절 구조를 자연스럽게 고쳐서 다시 만들어줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">너무 밝아요</span><button class="copy lite" type="button" data-copy="sc2" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc2">노출을 조금 낮추고 그늘을 살려서 차분하게 다시 만들어줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">물이 빛나는 것 같아요</span><button class="copy lite" type="button" data-copy="sc3" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc3">물결이 스스로 빛나지 않게 하고, 햇빛 반사만 남겨줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">가로로도 필요해요</span><button class="copy lite" type="button" data-copy="sc4" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc4">같은 장면을 4:5 비율로 다시 만들어줘</span><span class="q">”</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="title">여기까지 했는데 안 될 때</h2>
@@ -848,6 +899,7 @@
     <details class="hist">
       <summary><span class="hist-badge">업데이트 기록</span><span class="hist-title">개정 히스토리</span><span class="hist-date">2026.12.17</span></summary>
       <ul class="hist-list">
+        <li><b>2026.12.17</b> 맨 위 서명 줄을 원본 릴스 바로가기로 바꾸고, 자주 겪는 상황별 셀프 유지보수 문장에 복사 버튼을 붙였어요.</li>
         <li><b>2026.12.17</b> 모델별 무료·유료 조건을 지금 기준으로 다시 확인했어요. 갤러리 예시와 프롬프트 복사 버튼도 직접 눌러 점검했습니다.</li>
       </ul>
     </details>
