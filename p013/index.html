@@ -1478,16 +1478,20 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
       px(c, 148 + i*3.2, 68 + i*3, 1, 3, mix(p.kerb, p.white, 0.15), 0.16);
     }
 
-    /* ── 횡단보도 ── */
+    /* ── 횡단보도 (원근) ── */
     for(i = 0; i < 5; i++){
-      var tw = 54 + i*14;
-      var ty = 82 + i*4;
-      px(c, 96 - tw/2, ty, tw, 2, mix(p.white, p.road, 0.22), 0.44);
-      px(c, 96 - tw/2, ty+2, tw, 1, mix(p.white, p.road, 0.55), 0.20);
-      px(c, 96 - tw/2, ty, tw, 1, mix(p.white, p.road, 0.08), 0.28);
+      var tw = 46 + i*16;
+      var ty = 83 + i*4;
+      var cxw = 96 + i*1;
+      px(c, cxw - tw/2, ty, tw, 2, mix(p.white, p.road, 0.18), 0.40);
+      // 닳은 느낌
+      for(var wx3 = 0; wx3 < tw; wx3 += 4){
+        if(hash(i*7 + wx3) > 0.55) px(c, cxw - tw/2 + wx3, ty + (hash(wx3) > 0.5 ? 0 : 1), 2, 1, mix(p.road, p.white, 0.25), 0.45);
+      }
+      px(c, cxw - tw/2, ty+2, tw, 1, dark(p.road, 0.8), 0.3);
     }
     // 정지선
-    px(c, 62, 80, 68, 1, mix(p.white, p.road, 0.35), 0.24);
+    px(c, 64, 81, 64, 1, mix(p.white, p.road, 0.3), 0.22);
 
     /* ── 물웅덩이 ── */
     var puds = [[14,88,28,4],[64,100,40,4],[114,84,22,3],[148,102,30,4]];
@@ -2271,6 +2275,13 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
       px(c, cxR, wy-6, 1, wh + 10 - ((i+1)%2)*2, mix(p.wall[1], p.white, 0.1), 0.6);
     }
 
+    /* ── 벽시계 ── */
+    disc(c, 82, 16, 5, mix(p.frame, p.white, 0.3));
+    disc(c, 82, 16, 4, mix(p.wall[1], p.white, 0.35));
+    px(c, 82, 13, 1, 3, p.ink, 0.8);
+    px(c, 83, 16, 2, 1, p.ink, 0.8);
+    px(c, 82, 16, 1, 1, p.book[0], 0.9);
+
     /* ── 액자 ── */
     px(c, 50, 10, 22, 16, p.frame);
     px(c, 52, 12, 18, 12, mix(p.sky[1], p.white, 0.12));
@@ -2370,14 +2381,25 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
     px(c, 0, 60, W, 1, dark(p.floor[0], 0.65));
 
     /* ── 러그 ── */
-    var rx = 34, ry = 78, rw = 96, rh = 18;
-    px(c, rx + 4, ry, rw - 8, rh, p.rug, 0.95);
-    for(i = 0; i < 4; i++) px(c, rx + 2 + i, ry + 2 + i, rw - 4 - i*2, 1, p.rug, 0.95);
-    for(i = 0; i < 4; i++) px(c, rx + 2 + i, ry + rh - 2 - i, rw - 4 - i*2, 1, p.rug, 0.95);
-    px(c, rx + 8, ry + 4, rw - 16, rh - 8, p.rug2, 0.85);
-    for(i = 0; i < 7; i++) px(c, rx + 12 + i*12, ry + 7, 5, 4, mix(p.rug, p.rug2, 0.5), 0.7);
+    var rx = 30, ry = 76, rw = 104, rh = 20;
+    for(i = 0; i < rh; i++){
+      var f = (i - rh/2) / (rh/2);
+      var ww5 = Math.round(rw * Math.sqrt(Math.max(0, 1 - f*f*0.82)));
+      px(c, 96 - ww5/2, ry + i, ww5, 1, p.rug, 0.95);
+      if(i % 3 === 0) px(c, 96 - ww5/2 + 3, ry + i, ww5 - 6, 1, mix(p.rug, p.white, 0.12), 0.35);
+    }
+    for(i = 4; i < rh - 4; i++){
+      var f2 = (i - rh/2) / (rh/2);
+      var ww6 = Math.round((rw - 12) * Math.sqrt(Math.max(0, 1 - f2*f2*0.82)));
+      px(c, 96 - ww6/2, ry + i, ww6, 1, p.rug2, 0.85);
+    }
+    // 러그 무늬
+    for(i = 0; i < 9; i++){
+      var f3 = ((i % 3) - 1) * 0.5;
+      px(c, 96 - 26 + i*6, ry + 8 + Math.round(Math.abs(f3)*2), 4, 3, mix(p.rug, p.white, 0.28), 0.35);
+    }
     // 술
-    for(i = 0; i < 12; i++) px(c, rx + 4 + i*8, ry + rh, 1, 2, mix(p.rug, p.white, 0.3), 0.6);
+    for(i = 0; i < 14; i++) px(c, 38 + i*8, ry + rh - 1, 1, 2, mix(p.rug, p.white, 0.3), 0.55);
   }
 
   function drawDropletChar(c, cx, baseY, t, p){
