@@ -242,7 +242,7 @@
     appearance:none; -webkit-appearance:none; cursor:pointer; font:inherit;
     font-size:11.5px; font-weight:600; letter-spacing:-0.01em; line-height:1;
     color:rgba(255,255,255,.72); background:rgba(255,255,255,.07);
-    border:1px solid rgba(255,255,255,.13); border-radius:999px; padding:6px 10px;
+    border:1px solid rgba(255,255,255,.13); border-radius:999px; padding:6px 9px;
     transition:background .16s, border-color .16s, color .16s, transform .12s;
     white-space:nowrap; -webkit-tap-highlight-color:transparent;
   }
@@ -254,12 +254,12 @@
   .px-foot a{color:var(--muted); border-bottom:1px solid var(--line)}
 
   @media (min-width:700px){
-    .px-item{grid-template-columns:150px minmax(0,1fr) 196px; gap:14px; padding:13px 15px}
+    .px-item{grid-template-columns:142px minmax(0,1fr) 206px; gap:14px; padding:13px 15px}
     .px-hint{font-size:10.5px}
     .px-ctl{justify-self:stretch}
   }
   @media (min-width:960px){
-    .px-item{grid-template-columns:168px minmax(0,1fr) 214px; gap:16px}
+    .px-item{grid-template-columns:158px minmax(0,1fr) 252px; gap:16px}
   }
 
   @media (max-width:720px){
@@ -408,7 +408,7 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
     <div class="sec-head">
       <span class="step-tag"><em>TRY</em><i>·</i>먼저 눌러보기</span>
       <h2 class="title">설치 전에,<br />픽셀 루프 세 개부터</h2>
-      <p class="sec-lead">Pixelcore가 만드는 건 결국 <b>빛이 계산된 픽셀 장면</b>입니다. 아래 세 개는 같은 방식(작은 캔버스 · 9색 팔레트 · 몇 픽셀씩 움직이는 루프)으로 이 페이지에서 직접 다시 그린 미니 샘플이에요. 장면·팔레트·속도를 눌러보세요.</p>
+      <p class="sec-lead">Pixelcore가 만드는 건 결국 <b>빛이 계산된 픽셀 장면</b>입니다. 아래 세 개는 같은 방식(작은 캔버스 · 팔레트 제한 · 몇 픽셀씩 움직이는 루프)으로 이 페이지에서 직접 다시 그린 미니 샘플이에요. 장면·계절·팔레트·속도를 눌러보세요.</p>
     </div>
 
     <div class="demo-wrap">
@@ -425,8 +425,8 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
               <p class="px-hint">간판 불빛이 가끔 깜빡이고, 물웅덩이에 반사가 흔들립니다.</p>
             </div>
             <div class="px-stage">
-              <canvas id="cvRain" width="160" height="90" aria-label="비 오는 골목 픽셀 루프 샘플"></canvas>
-              <span class="px-tag">160×90 · loop</span>
+              <canvas id="cvRain" width="192" height="108" aria-label="비 오는 골목 픽셀 루프 샘플"></canvas>
+              <span class="px-tag">192×108 · loop</span>
             </div>
             <div class="px-ctl">
               <div class="px-row"><span>장면</span>
@@ -434,8 +434,9 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
                 <button class="chip" type="button" data-set="scene" data-val="1" aria-pressed="false">눈</button>
               </div>
               <div class="px-row"><span>팔레트</span>
-                <button class="chip" type="button" data-set="pal" data-val="midnight" aria-pressed="true">미드나잇</button>
+                <button class="chip" type="button" data-set="pal" data-val="neon" aria-pressed="true">네온</button>
                 <button class="chip" type="button" data-set="pal" data-val="pico" aria-pressed="false">피코</button>
+                <button class="chip" type="button" data-set="pal" data-val="sunset" aria-pressed="false">선셋</button>
                 <button class="chip" type="button" data-set="pal" data-val="gb" aria-pressed="false">게임보이</button>
               </div>
               <div class="px-row"><span>속도</span>
@@ -448,23 +449,24 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
 
           <div class="px-item">
             <div class="px-meta">
-              <div class="px-head"><span class="px-no">02</span><span class="px-name">구름 위 언덕</span></div>
-              <p class="px-hint">구름이 천천히 흐르고, 풀잎과 인형이 같은 바람에 흔들립니다.</p>
+              <div class="px-head"><span class="px-no">02</span><span class="px-name">안양천 산책길</span></div>
+              <p class="px-hint">버드나무가 바람에 흔들리고, 걷는 사람·강아지·아이·자전거가 각자 속도로 지나갑니다.</p>
             </div>
             <div class="px-stage">
-              <canvas id="cvHill" width="160" height="90" aria-label="구름 위 언덕 픽셀 루프 샘플"></canvas>
-              <span class="px-tag">160×90 · loop</span>
+              <canvas id="cvRiver" width="192" height="108" aria-label="안양천 산책길 픽셀 루프 샘플"></canvas>
+              <span class="px-tag">192×108 · loop</span>
             </div>
             <div class="px-ctl">
-              <div class="px-row"><span>시간</span>
-                <button class="chip" type="button" data-set="scene" data-val="0" aria-pressed="false">낮</button>
-                <button class="chip" type="button" data-set="scene" data-val="1" aria-pressed="false">노을</button>
-                <button class="chip" type="button" data-set="scene" data-val="2" aria-pressed="true">밤</button>
+              <div class="px-row"><span>계절</span>
+                <button class="chip" type="button" data-set="scene" data-val="0" aria-pressed="true">벚꽃</button>
+                <button class="chip" type="button" data-set="scene" data-val="1" aria-pressed="false">여름</button>
+                <button class="chip" type="button" data-set="scene" data-val="2" aria-pressed="false">낙엽</button>
+                <button class="chip" type="button" data-set="scene" data-val="3" aria-pressed="false">눈</button>
               </div>
               <div class="px-row"><span>팔레트</span>
                 <button class="chip" type="button" data-set="pal" data-val="dawn" aria-pressed="true">새벽</button>
-                <button class="chip" type="button" data-set="pal" data-val="midnight" aria-pressed="false">미드나잇</button>
-                <button class="chip" type="button" data-set="pal" data-val="pico" aria-pressed="false">피코</button>
+                <button class="chip" type="button" data-set="pal" data-val="noon" aria-pressed="false">한낮</button>
+                <button class="chip" type="button" data-set="pal" data-val="dusk" aria-pressed="false">노을</button>
               </div>
               <div class="px-row"><span>속도</span>
                 <button class="chip" type="button" data-set="speed" data-val="0.5" aria-pressed="false">0.5×</button>
@@ -480,8 +482,8 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
               <p class="px-hint">우리 장면으로 만든 루프. 램프를 끄면 달빛만 남습니다.</p>
             </div>
             <div class="px-stage">
-              <canvas id="cvRoom" width="160" height="90" aria-label="물방울의 방 픽셀 루프 샘플"></canvas>
-              <span class="px-tag">160×90 · loop</span>
+              <canvas id="cvRoom" width="192" height="108" aria-label="물방울의 방 픽셀 루프 샘플"></canvas>
+              <span class="px-tag">192×108 · loop</span>
             </div>
             <div class="px-ctl">
               <div class="px-row"><span>조명</span>
@@ -490,7 +492,7 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
               </div>
               <div class="px-row"><span>팔레트</span>
                 <button class="chip" type="button" data-set="pal" data-val="midnight" aria-pressed="true">미드나잇</button>
-                <button class="chip" type="button" data-set="pal" data-val="gb" aria-pressed="false">게임보이</button>
+                <button class="chip" type="button" data-set="pal" data-val="cozy" aria-pressed="false">코지</button>
                 <button class="chip" type="button" data-set="pal" data-val="dawn" aria-pressed="false">새벽</button>
               </div>
               <div class="px-row"><span>속도</span>
@@ -659,7 +661,7 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
       <table class="tbl">
         <thead><tr><th>말해줄 것</th><th>이렇게 쓰면 됩니다</th></tr></thead>
         <tbody>
-          <tr><td><span>주제</span><small>subject</small></td><td>“비 오는 골목”, “구름 위 언덕”, “물방울의 방”. 사진·스케치·내 게임 스크린샷을 줘도 됩니다.</td></tr>
+          <tr><td><span>주제</span><small>subject</small></td><td>“비 오는 골목”, “안양천 산책길”, “물방울의 방”. 사진·스케치·내 게임 스크린샷을 줘도 됩니다.</td></tr>
           <tr><td><span>분위기</span><small>mood · light</small></td><td>“밤, 간판 불빛만”, “해 질 무렵 역광”. 조명이 픽셀 아트의 절반이라 여기를 대충 쓰면 결과도 대충 나옵니다.</td></tr>
           <tr><td><span>팔레트</span><small>palette</small></td><td>“남색 + 램프색, 9색 이내”. 색 수를 줄이라고 말하는 게 감성을 지키는 가장 빠른 길이에요.</td></tr>
           <tr><td><span>크기</span><small>size</small></td><td><code>320x180</code>처럼 직접. 작을수록 픽셀이 굵고 빨리 끝납니다. 640×360은 두 배 이상 걸려요.</td></tr>
@@ -822,309 +824,1757 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
     (function(li){ li.addEventListener('click', function(){ li.classList.toggle('on'); }); })(checks[ci]);
   }
 
-  /* ── 픽셀 루프 샘플 ──────────────────────────────── */
+  /* ══════════════════════════════════════════════════════════════
+     픽셀 루프 샘플 엔진 — Canvas 2D · 외부 라이브러리 0
+     2026-12-16 업그레이드: 색감(게임보이 외 전면 교체) · 디테일 · 모션
+     · 01 비 오는 골목 (네온 간판·횡단보도·우산 행인·물웅덩이 반사)
+     · 02 안양천 산책길 (버드나무·걷는 사람·강아지·아이·자전거 · 4계절)
+     · 03 물방울의 방 (창밖 별·유성·도시불빛, 책상 소품, 램프/달빛)
+     ══════════════════════════════════════════════════════════════ */
+  var W = 192, H = 108;
   var sec = document.getElementById('try');
   if(!sec) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var PAL = {
-    midnight: ['#07080f','#131a2e','#222f52','#3a4f7d','#8fb2e0','#5CE1E6','#ffcf8a','#eaf4ff','#4f8a63','#d9f0ff'],
-    pico:     ['#0b0b12','#1D2B53','#5F574F','#83769C','#C2C3C7','#29ADFF','#FFA300','#FFF1E8','#008751','#a7e9ff'],
-    gb:       ['#0b1a0b','#17361a','#2f5d2a','#4c7a2e','#7ba83c','#9bbc0f','#8bac0f','#d7e8a0','#3f6b30','#e4f0b0'],
-    dawn:     ['#1a1024','#3a2140','#6b3350','#a34f52','#d98a63','#ffd9a0','#ffe9c9','#fff6e6','#6d7a45','#ffe6d8']
-  };
-
-  function px(c, x, y, w, h, col){
-    c.fillStyle = col;
-    c.fillRect(x|0, y|0, Math.max(1, w|0), Math.max(1, h|0));
+  /* ── 색 도구 ─────────────────────────────────────────────── */
+  function hx(h){
+    h = h.charAt(0) === '#' ? h.slice(1) : h;
+    if(h.length === 3) h = h.charAt(0)+h.charAt(0)+h.charAt(1)+h.charAt(1)+h.charAt(2)+h.charAt(2);
+    return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
   }
-  function disc(c, cx, cy, r, col){
-    for(var y=-r; y<=r; y++){
-      var w = Math.floor(Math.sqrt(r*r - y*y));
-      if(w > 0) px(c, cx-w, cy+y, w*2, 1, col);
+  function rgb2hex(a){
+    var s = '#';
+    for(var i=0;i<3;i++){
+      var v = Math.max(0, Math.min(255, Math.round(a[i])));
+      s += (v < 16 ? '0' : '') + v.toString(16);
     }
+    return s;
   }
-  function teardrop(c, cx, baseY, w, h, body, shade, hi){
-    for(var i=0;i<h;i++){
-      var f = i/h;
-      var ww = Math.round(w * Math.sqrt(Math.max(0, 1 - Math.pow(1 - f*1.04, 2))));
-      if(ww <= 0) continue;
-      px(c, cx-ww, baseY-h+i, ww*2, 1, body);
-    }
-    if(shade) px(c, cx + Math.round(w*0.45), baseY-h+Math.round(h*0.45), Math.max(1,Math.round(w*0.45)), Math.round(h*0.45), shade);
-    if(hi) px(c, cx - Math.round(w*0.55), baseY-h+Math.round(h*0.26), 2, 3, hi);
+  function mix(a, b, t){
+    var A = hx(a), B = hx(b);
+    return rgb2hex([A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t, A[2]+(B[2]-A[2])*t]);
   }
+  function dark(a, f){ var A = hx(a); return rgb2hex([A[0]*f, A[1]*f, A[2]*f]); }
+  function lite(a, t){ return mix(a, '#ffffff', t); }
+  function lum(a){ var A = hx(a); return (A[0]*0.299 + A[1]*0.587 + A[2]*0.114) / 255; }
   function hash(i){ var x = Math.sin(i*12.9898) * 43758.5453; return x - Math.floor(x); }
 
-  /* 01 · 비 오는 골목 */
-  function sceneRain(c, p, t, mode){
-    var snow = mode === 1, i;
+  /* 게임보이처럼 팔레트를 램프에 물리기 */
+  var RAMP = null, qcache = {};
+  function q(col){
+    if(!RAMP) return col;
+    var hit = qcache[col];
+    if(hit) return hit;
+    var l = lum(col);
+    var i = Math.round(l * (RAMP.length - 1) * 1.06);
+    if(i < 0) i = 0; if(i > RAMP.length-1) i = RAMP.length-1;
+    // 밝기만으로 고르면 중간이 뭉개져서, 살짝 위/아래 중 가까운 쪽
+    var up = RAMP[Math.min(RAMP.length-1, i+1)], dn = RAMP[Math.max(0, i-1)];
+    var d1 = Math.abs(lum(up)-l), d2 = Math.abs(lum(dn)-l), d0 = Math.abs(lum(RAMP[i])-l);
+    var out = (d0 <= d1 && d0 <= d2) ? RAMP[i] : (d1 <= d2 ? up : dn);
+    qcache[col] = out;
+    return out;
+  }
 
-    px(c,0,0,160,90,p[0]);
-    px(c,0,0,160,26,p[1]);
-    px(c,0,20,160,18,p[2]);
-    disc(c,122,12,5,p[3]);
-    disc(c,121,11,4,p[4]);
+  /* ── 그리기 도구 ─────────────────────────────────────────── */
+  function px(c, x, y, w, h, col, a){
+    if(!(w > 0) && !(h > 0)) return;
+    if(w <= 0 || h <= 0) return;
+    c.globalAlpha = (a === undefined ? 1 : a);
+    c.fillStyle = q(col);
+    c.fillRect(x|0, y|0, Math.ceil(w), Math.ceil(h));
+    c.globalAlpha = 1;
+  }
+  function disc(c, cx, cy, r, col, a){
+    for(var y = -r; y <= r; y++){
+      var w = Math.floor(Math.sqrt(Math.max(0, r*r - y*y)));
+      if(w > 0) px(c, cx-w, cy+y, w*2, 1, col, a);
+    }
+  }
+  function ring(c, cx, cy, r, col){
+    for(var y = -r; y <= r; y++){
+      var w = Math.floor(Math.sqrt(Math.max(0, r*r - y*y)));
+      var w2 = Math.floor(Math.sqrt(Math.max(0, (r-1)*(r-1) - y*y)));
+      if(w > 0 && w2 <= 0) px(c, cx-w, cy+y, w*2, 1, col);
+      else if(w > w2) { px(c, cx-w, cy+y, w-w2, 1, col); px(c, cx+w2, cy+y, w-w2, 1, col); }
+    }
+  }
+  function vGrad(c, x, y, w, h, cols, bands){
+    bands = bands || Math.max(6, Math.round(h/5));
+    for(var b = 0; b < bands; b++){
+      var y0 = Math.round(b*h/bands), y1 = Math.round((b+1)*h/bands);
+      var f = bands > 1 ? b/(bands-1) : 0;
+      var seg = f*(cols.length-1);
+      var i = Math.min(cols.length-2, Math.floor(seg));
+      var col = mix(cols[i], cols[i+1], seg-i);
+      px(c, x, y+y0, w, Math.max(1, y1-y0), col);
+    }
+  }
+  function dither(c, x, y, w, h, col, step, a){
+    for(var j = 0; j < h; j++){
+      for(var i = ((j % step) ? 1 : 0); i < w; i += step) px(c, x+i, y+j, 1, 1, col, a);
+    }
+  }
+  function hLine(c, x0, x1, y, col){ px(c, Math.min(x0,x1), y, Math.abs(x1-x0)+1, 1, col); }
+  function vLine(c, x, y0, y1, col){ px(c, x, Math.min(y0,y1), 1, Math.abs(y1-y0)+1, col); }
+  function neonGlow(c, x, y, w, h, col, amt){
+    // 픽셀 느낌의 글로우: 바깥으로 갈수록 성긴 디더
+    px(c, x-2, y-1, w+4, h+2, col, amt*0.20);
+    dither(c, x-2, y-1, w+4, h+2, col, 2, amt*0.30);
+    dither(c, x-1, y, w+2, h, col, 3, amt*0.55);
+    px(c, x, y, w, h, col, amt*0.28);
+  }
 
-    var bld = [[4,26,18],[24,34,14],[40,22,20],[62,30,16],[80,38,20],[102,26,18],[122,32,16],[140,24,20]];
-    for(i=0;i<bld.length;i++){
-      var bx = bld[i][0], bh2 = bld[i][1], bw = bld[i][2];
-      px(c, bx, 62-bh2, bw, bh2, p[0]);
-      px(c, bx, 62-bh2, bw, 1, p[1]);
-      for(var wy=0; wy < Math.floor(bh2/7)-1; wy++){
-        for(var wx2=0; wx2 < Math.floor(bw/5); wx2++){
-          if(hash(i*31+wy*7+wx2) > 0.55) continue;
-          var on = hash(i*13+wy*3+wx2*5) > 0.35;
-          var wc = on ? p[6] : p[2];
-          if(on && (Math.floor(t*2) + i + wy + wx2) % 23 === 0) wc = p[5];
-          px(c, bx+2+wx2*5, 62-bh2+3+wy*7, 2, 1, wc);
+  /* ── 팔레트 ──────────────────────────────────────────────── */
+  var GB_RAMP = ['#0f380f','#2c5a2a','#5e8c3a','#8bac0f','#c3d96a','#e6f0b4'];
+
+  var PALS = {
+    /* 01 비 오는 골목 */
+    rain: {
+      neon: {
+        id:'neon', name:'네온',
+        sky:['#100a30','#241a5e','#5b2a72'],
+        far:'#1b2050', farLit:'#2a2f6d',
+        wall:'#131233', wall2:'#201c4a', wallLit:'#332c68',
+        win:'#ffd36b', win2:'#ff9c6b', winCool:'#59ecff',
+        neon:['#3ef0e0','#ff5fb0','#a678ff','#ffc247','#ff5f5f'],
+        road:'#101033', road2:'#191a48', kerb:'#2d2b66',
+        puddle:'#20306e', refl:'#63e8ff',
+        cloth:['#ff5f8f','#3ef0e0','#ffd36b','#a678ff','#ff9b52'],
+        skin:'#ffd9b0', hair:'#241a3a', white:'#f4f8ff'
+      },
+      pico: {
+        id:'pico', name:'피코',
+        sky:['#0f1036','#232a5e','#4a2f74'],
+        far:'#221a4a', farLit:'#332a63',
+        wall:'#1a1238', wall2:'#2b1b52', wallLit:'#43267a',
+        win:'#ffccaa', win2:'#ffa300', winCool:'#29adff',
+        neon:['#29adff','#ff77a8','#ffec27','#00e436','#ff004d'],
+        road:'#101033', road2:'#1b1b4a', kerb:'#3b2470',
+        puddle:'#29adff', refl:'#ff77a8',
+        cloth:['#ff004d','#29adff','#ffec27','#ff77a8','#00e436'],
+        skin:'#ffccaa', hair:'#1a1238', white:'#fff1e8'
+      },
+      sunset: {
+        id:'sunset', name:'선셋',
+        sky:['#1c0a30','#6b2159','#d1505f'],
+        far:'#421840', farLit:'#6a2657',
+        wall:'#2a1033', wall2:'#3f1745', wallLit:'#63225c',
+        win:'#ffd27a', win2:'#ff8f5c', winCool:'#6ff0e0',
+        neon:['#ff6a3d','#ffd166','#ff4d8d','#9b5cff','#2ee6c9'],
+        road:'#1c0c26', road2:'#2a1132', kerb:'#5a2050',
+        puddle:'#6a2455', refl:'#ffd166',
+        cloth:['#ff8f5c','#ffd166','#6ff0e0','#ff4d8d','#9b5cff'],
+        skin:'#ffd9b0', hair:'#2a1033', white:'#fff4e8'
+      },
+      gb: {
+        id:'gb', name:'게임보이', ramp:GB_RAMP,
+        sky:['#0f380f','#306230','#8bac0f'],
+        far:'#1c4a1c', farLit:'#3a6b28',
+        wall:'#123f12', wall2:'#245424', wallLit:'#3f7a2c',
+        win:'#c3d96a', win2:'#8bac0f', winCool:'#e6f0b4',
+        neon:['#c3d96a','#8bac0f','#e6f0b4','#5e8c3a','#9bbc0f'],
+        road:'#0d320d', road2:'#1a451a', kerb:'#2c5a2a',
+        puddle:'#2c5a2a', refl:'#c3d96a',
+        cloth:['#8bac0f','#c3d96a','#5e8c3a','#e6f0b4','#9bbc0f'],
+        skin:'#c3d96a', hair:'#0f380f', white:'#e6f0b4'
+      }
+    },
+
+    /* 02 안양천 산책길 */
+    river: {
+      dawn: {
+        id:'dawn', name:'새벽',
+        sky:['#6f9bf0','#a8c7f5','#ffdcea'],
+        sun:'#fff7d0', sunGlow:'#ffe7a8', cloud:'#ffffff', cloud2:'#e9efff',
+        skyline:'#7d88c4', skylineLit:'#a8b3e4', bridge:'#6a76b0', bridgeLit:'#98a4d6',
+        water:['#4f8fd6','#79c4ea'], waterDeep:'#3d78c4', sparkle:'#ffffff',
+        pathEdge:'#a3b1d0', pathMain:'#c2ccdd', pathBike:'#c9836f', pathLine:'#f4f7ff',
+        trunk:'#8a6552', trunk2:'#6a4a3c',
+        amb:'#ffd9e8', ambAmt:0.16, white:'#ffffff', shade:0.9
+      },
+      noon: {
+        id:'noon', name:'한낮',
+        sky:['#2b8ce4','#63bdf0','#cbeeff'],
+        sun:'#fffee0', sunGlow:'#ffe98a', cloud:'#ffffff', cloud2:'#dff2ff',
+        skyline:'#5b7fb0', skylineLit:'#86a8ce', bridge:'#4d6f9c', bridgeLit:'#7f9ec2',
+        water:['#2f7fd0','#5fc0e8'], waterDeep:'#2569b4', sparkle:'#ffffff',
+        pathEdge:'#9aabbd', pathMain:'#c4cfdb', pathBike:'#bd775d', pathLine:'#f4f7ff',
+        trunk:'#7d5a44', trunk2:'#5d4030',
+        amb:'#fff7b0', ambAmt:0.08, white:'#ffffff', shade:0.95
+      },
+      dusk: {
+        id:'dusk', name:'노을',
+        sky:['#3b2a72','#a8497e','#ffa25f'],
+        sun:'#ffe08a', sunGlow:'#ff9f5c', cloud:'#ffd0c0', cloud2:'#d98a9e',
+        skyline:'#4a2a60', skylineLit:'#7d4478', bridge:'#3c2352', bridgeLit:'#6a3a6a',
+        water:['#5b3a78','#c2648a'], waterDeep:'#402a62', sparkle:'#ffe0a8',
+        pathEdge:'#7d5f88', pathMain:'#ac8ea6', pathBike:'#95606a', pathLine:'#ffe8d0',
+        trunk:'#4a3048', trunk2:'#352239',
+        amb:'#ff9d6b', ambAmt:0.26, white:'#fff2e0', shade:0.72
+      },
+      gb: {
+        id:'gb', name:'게임보이', ramp:GB_RAMP,
+        sky:['#2c5a2a','#5e8c3a','#c3d96a'],
+        sun:'#e6f0b4', sunGlow:'#c3d96a', cloud:'#e6f0b4', cloud2:'#c3d96a',
+        skyline:'#2c5a2a', skylineLit:'#5e8c3a', bridge:'#1c4a1c', bridgeLit:'#3a6b28',
+        water:['#306230','#5e8c3a'], waterDeep:'#245424', sparkle:'#e6f0b4',
+        pathEdge:'#8bac0f', pathMain:'#c3d96a', pathBike:'#5e8c3a', pathLine:'#e6f0b4',
+        trunk:'#1c4a1c', trunk2:'#123f12',
+        amb:'#8bac0f', ambAmt:0.1, white:'#e6f0b4', shade:0.9
+      }
+    },
+
+    /* 03 물방울의 방 */
+    room: {
+      midnight: {
+        id:'midnight', name:'미드나잇',
+        wall:['#191a3d','#232352','#312e6b'],
+        floor:['#141433','#1d1c44'], rug:'#2c2a63', rug2:'#3b3878',
+        sky:['#0e1238','#1b1f52'], star:'#f4f8ff', moon:'#fff6cf', moonGlow:'#ffe9a8',
+        city:'#ffd36b', city2:'#6ff0ff', frame:'#3a3a72',
+        lamp:'#ffcf7a', lampGlow:'#ffb347', lampShade:'#e08a4a',
+        desk:'#3a2a52', deskTop:'#6a4c72', leg:'#2a1c3f',
+        screen:'#8fe9ff', screenGlow:'#5fd0f0', screenDark:'#1a2740',
+        body:'#a8d8ff', bodyShade:'#6aa8e8', bodyHi:'#eaf7ff',
+        book:['#ff6a8a','#63e8ff','#ffd166','#a678ff'],
+        plant:'#43d68a', plant2:'#2a9e66', pot:'#c56a4a',
+        white:'#f4f8ff', ink:'#0d0d22', steam:'#cfe0ff'
+      },
+      cozy: {
+        id:'cozy', name:'코지',
+        wall:['#3a2540','#4d2f4a','#63405c'],
+        floor:['#33203a','#452a45'], rug:'#8a4a64', rug2:'#a85c74',
+        sky:['#2a1a44','#4a2a58'], star:'#fff2c0', moon:'#fff0c0', moonGlow:'#ffcf8a',
+        city:'#ffcb6a', city2:'#ff9ec0', frame:'#7a4a5c',
+        lamp:'#ffd08a', lampGlow:'#ffb05a', lampShade:'#e07a4a',
+        desk:'#5a3444', deskTop:'#9a6058', leg:'#3f2432',
+        screen:'#a8f0ff', screenGlow:'#6fd0e0', screenDark:'#2a2438',
+        body:'#ffd6e8', bodyShade:'#e89ab8', bodyHi:'#fff2f8',
+        book:['#ff8a6a','#ffd166','#8fd9ff','#c78aff'],
+        plant:'#5ad68a', plant2:'#2f9e5e', pot:'#d47a52',
+        white:'#fff6ee', ink:'#22101e', steam:'#ffe8d0'
+      },
+      dawn: {
+        id:'dawn', name:'새벽',
+        wall:['#2a3358','#3b4574','#4e5a92'],
+        floor:['#232a4a','#303862'], rug:'#6a8ad6', rug2:'#8fa8ea',
+        sky:['#7fa6d8','#c9d9f0'], star:'#ffffff', moon:'#fffbe0', moonGlow:'#ffe9b0',
+        city:'#ffd9a0', city2:'#a8f0ff', frame:'#5a68a0',
+        lamp:'#ffe6b0', lampGlow:'#ffd08a', lampShade:'#e0a870',
+        desk:'#4a5a90', deskTop:'#8a9ac0', leg:'#35406a',
+        screen:'#c8f6ff', screenGlow:'#8fe0f0', screenDark:'#2a3a58',
+        body:'#d8ecff', bodyShade:'#9ac0e8', bodyHi:'#ffffff',
+        book:['#ff9ec0','#9be8ff','#ffe08a','#c0b0ff'],
+        plant:'#7ae0a0', plant2:'#48b078', pot:'#e8a080',
+        white:'#ffffff', ink:'#1a2240', steam:'#eaf4ff'
+      },
+      gb: {
+        id:'gb', name:'게임보이', ramp:GB_RAMP,
+        wall:['#245424','#306230','#5e8c3a'],
+        floor:['#1c4a1c','#2c5a2a'], rug:'#5e8c3a', rug2:'#8bac0f',
+        sky:['#0f380f','#2c5a2a'], star:'#e6f0b4', moon:'#e6f0b4', moonGlow:'#c3d96a',
+        city:'#c3d96a', city2:'#8bac0f', frame:'#3f7a2c',
+        lamp:'#e6f0b4', lampGlow:'#c3d96a', lampShade:'#8bac0f',
+        desk:'#3f7a2c', deskTop:'#5e8c3a', leg:'#245424',
+        screen:'#e6f0b4', screenGlow:'#c3d96a', screenDark:'#1c4a1c',
+        body:'#e6f0b4', bodyShade:'#9bbc0f', bodyHi:'#ffffff',
+        book:['#8bac0f','#c3d96a','#e6f0b4','#9bbc0f'],
+        plant:'#5e8c3a', plant2:'#2c5a2a', pot:'#8bac0f',
+        white:'#e6f0b4', ink:'#0f380f', steam:'#c3d96a'
+      }
+    }
+  };
+
+  /* ── 계절 (02 안양천) ───────────────────────────────────── */
+  var SEASONS = [
+    { id:'spring', name:'벚꽃',
+      leaf:'#ffb3d1', leaf2:'#ff86b9', leaf3:'#ffe0ee',
+      grass:'#7fd97e', grass2:'#4fb45e', petal:'#ffc2dc',
+      extra:'#fff0f6', blossoms:true },
+    { id:'summer', name:'여름',
+      leaf:'#3fd07a', leaf2:'#1f9e57', leaf3:'#9bf0b4',
+      grass:'#4bc46a', grass2:'#2b9450', petal:'#b6ffcf',
+      extra:'#eaffbe', dapple:true },
+    { id:'autumn', name:'낙엽',
+      leaf:'#ffa63c', leaf2:'#e0612c', leaf3:'#ffd166',
+      grass:'#b6a24a', grass2:'#8f7c36', petal:'#ffcf6a',
+      extra:'#ff7a4d', fallen:true },
+    { id:'winter', name:'눈',
+      leaf:null, leaf2:null, leaf3:null,
+      grass:'#eaf3ff', grass2:'#c6d8ee', petal:'#ffffff',
+      extra:'#ffffff', snow:true }
+  ];
+
+
+  /* ── 블룸 (빛 번짐) ─────────────────────────────────────── */
+  var bloomA = null, bloomB = null;
+  function bloom(c, amount){
+    if(!bloomA){
+      bloomA = cvs(W/4, H/4); bloomB = cvs(W/4, H/4);
+    }
+    var ga = bloomA.g, gb = bloomB.g;
+    ga.imageSmoothingEnabled = true;
+    ga.clearRect(0, 0, W/4, H/4);
+    ga.drawImage(c.canvas, 0, 0, W/4, H/4);
+    gb.imageSmoothingEnabled = true;
+    gb.clearRect(0, 0, W/4, H/4);
+    gb.drawImage(bloomA.el, 0, 0, W/4, H/4);
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    c.globalAlpha = amount || 0.22;
+    c.imageSmoothingEnabled = true;
+    c.drawImage(bloomB.el, 0, 0, W, H);
+    c.restore();
+    c.imageSmoothingEnabled = false;
+  }
+
+  /* ── 캐시 ───────────────────────────────────────────────── */
+  function cvs(w, h){
+    var el = document.createElement('canvas');
+    el.width = w || W; el.height = h || H;
+    var g = el.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    return { el:el, g:g };
+  }
+  var baseCache = {}, spriteCache = {};
+  function getBase(key, p, build, arg){
+    if(baseCache[key]) return baseCache[key];
+    var o = cvs(W, H);
+    RAMP = p.ramp || null;
+    build(o.g, p, arg);
+    RAMP = null;
+    baseCache[key] = o.el;
+    return o.el;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     01 · 비 오는 골목
+     ══════════════════════════════════════════════════════════ */
+  var rainDrops = [], rainSplash = [], snowFlakes = [], starsRain = [];
+  (function initRain(){
+    var i;
+    for(i = 0; i < 210; i++){
+      rainDrops.push({ x: Math.random()*W, y: Math.random()*H, s: 120 + Math.random()*170, l: 3 + (Math.random()*4|0), near: Math.random() < 0.38 });
+    }
+    for(i = 0; i < 44; i++) rainSplash.push({ x: 4 + Math.random()*(W-8), y: 72 + Math.random()*34, ph: Math.random() });
+    for(i = 0; i < 100; i++) snowFlakes.push({ x: Math.random()*W, y: Math.random()*H, s: 8 + Math.random()*18, r: Math.random() < 0.22 ? 2 : 1, ph: Math.random()*6.28 });
+    for(i = 0; i < 34; i++) starsRain.push({ x: 8 + Math.random()*176, y: 2 + Math.random()*22, ph: Math.random()*6.28 });
+  })();
+
+  /* ── 픽셀 스프라이트 (사람 · 우산) ───────────────────────── */
+  function sprite(c, rows, x, y, map, flip, sc){
+    sc = sc || 1;
+    for(var j = 0; j < rows.length; j++){
+      var line = rows[j];
+      for(var i = 0; i < line.length; i++){
+        var ch = line.charAt(i);
+        if(ch === '.' || ch === ' ') continue;
+        var col = map[ch];
+        if(!col) continue;
+        px(c, x + (flip ? line.length-1-i : i)*sc, y + j*sc, sc, sc, col);
+      }
+    }
+  }
+
+  /* 사람 (5×11). h 머리, f 얼굴, c 옷, l 다리, s 신발 */
+  var PERSON_BODY = [
+    '..hh..',
+    '.hhhh.',
+    'hffffh',
+    'feffef',
+    '.ffff.',
+    'cccccc',
+    'cccccc',
+    '.cccc.',
+    '.cccc.'
+  ];
+  var PERSON_LEGS = [
+    [ '..ll..', '..ll..', '..ss..' ],
+    [ '.ll.ll', '.ll.ll', 'ss..ss' ],
+    [ '..ll..', '.ll...', '.ss...' ],
+    [ '.ll...', '.ll.ll', '.ss..s' ]
+  ];
+
+  function personSprite(c, x, gy, frame, cols, flip, sc){
+    sc = sc || 1;
+    cols = cols || {};
+    cols.e = cols.e || '#2b2233';
+    var legs = PERSON_LEGS[frame % PERSON_LEGS.length];
+    var rows = PERSON_BODY.concat(legs);
+    sprite(c, rows, x - 3*sc, gy - 12*sc, cols, flip, sc);
+  }
+
+  /* 우산 (13폭) — 납작한 반원 + 살 + 스캘럽 */
+  function drawUmbrella(c, cx, topY, r, cols, s){
+    var rows = Math.max(3, Math.round(r*0.55));
+    for(var i = 0; i <= rows; i++){
+      var f = (i + 0.7)/(rows + 0.7);
+      var w = Math.round(2*r*Math.sin(f*Math.PI/2));
+      if(w <= 0) continue;
+      var left = cx - Math.round(w/2);
+      for(var xx = 0; xx < w; xx++){
+        var band = Math.floor(xx / Math.max(1, w/3.2));
+        var col = (band === 1 || band === 3) ? cols[1] : cols[0];
+        if(i === 0) col = lite(col, 0.4);
+        px(c, left + xx, topY + i, 1, 1, col);
+      }
+    }
+    var bot = topY + rows;
+    // 스캘럽 밑단
+    for(var m = 0; m < r*2; m += 1){
+      var scallop = (m % 3 === 0);
+      px(c, cx - r + m, bot + (scallop ? 1 : 0), 1, 1, dark(cols[0], 0.7));
+    }
+    // 살 (진한 선)
+    for(var k = 1; k < 4; k++){
+      var xx2 = Math.round(cx - r + (2*r)*k/4);
+      px(c, xx2, topY + Math.round(rows*0.35), 1, Math.round(rows*0.75), dark(cols[0], 0.55), 0.75);
+    }
+    // 꼭지
+    px(c, cx, topY-2, 1, 2, dark(cols[0], 0.5));
+    px(c, cx-1, topY-3, 3, 1, lite(cols[1], 0.4));
+  }
+
+  function rainPed(c, x, gy, ph, p, o){
+    var dir = o.dir || 1, flip = dir < 0, sc = o.s || 1;
+    var frame = Math.floor(ph*4) % 4;
+    var coat = o.coat, pants = dark(coat, 0.5), skin = p.skin, hairC = p.hair;
+    var um = o.umbrella || p.cloth[0];
+    // 젖은 바닥 그림자 + 반사
+    px(c, x-3*sc, gy, 7*sc, 1*sc, p.neon[0], 0.13);
+    px(c, x-2*sc, gy+sc, 4*sc, 1, coat, 0.12);
+    personSprite(c, x, gy, frame, { h:hairC, f:skin, c:coat, l:pants, s:dark(pants, 0.6) }, flip, sc);
+    // 우산 + 손잡이
+    var ur = Math.max(3, Math.round(5.2*sc));
+    var uTop = gy - 14*sc - 6;
+    drawUmbrella(c, x, uTop, ur, [um, lite(um, 0.3), dark(um, 0.7)], sc);
+    var hx2 = x + (flip ? -2*sc : 2*sc);
+    px(c, hx2, uTop + 4, Math.max(1, Math.round(sc*0.6)), gy - 9*sc - uTop, dark(um, 0.5));
+    px(c, hx2, gy - 8*sc, 2*sc, sc, skin);
+    if(o.scarf) px(c, x-2*sc, gy-6*sc, 4*sc, Math.max(1, sc-1), o.scarf);
+  }
+
+  /* 창문 하나 — 어두운 프레임 + 유리 + 창턱 + 커튼 */
+  function windowPane(c, p, x, y, w, h, kind){
+    var frame = dark(p.sky[0], 0.7);
+    px(c, x-1, y-1, w+2, h+2, frame);
+    if(kind === 0){
+      px(c, x, y, w, h, mix(p.wall, p.wallLit, 0.35));
+      px(c, x, y, w, 1, mix(p.wallLit, p.white, 0.2), 0.5);
+      return;
+    }
+    var glass = kind === 2 ? p.winCool : (kind === 3 ? mix(p.win2, p.white, 0.2) : p.win);
+    px(c, x, y, w, h, glass, 0.9);
+    px(c, x, y, w, 1, lite(glass, 0.5), 0.95);
+    px(c, x, y + h - 1, w, 1, dark(glass, 0.75), 0.9);
+    // 창 안의 실루엣: 커튼 / 사람
+    if(w >= 6){
+      px(c, x + w - 2, y, 2, h, dark(glass, 0.78), 0.5);
+      px(c, x + 1, y + h - 2, 2, 2, dark(glass, 0.7), 0.45);
+    }
+    if(w >= 8) px(c, x + Math.floor(w/2), y, 1, h, dark(glass, 0.82), 0.45);
+    px(c, x-1, y + h, w+2, 1, mix(p.wallLit, p.white, 0.3), 0.55);
+  }
+
+  function drawRainBase(c, p, snow){
+    var i, x, y;
+
+    /* ── 하늘 ── */
+    vGrad(c, 0, 0, W, 46, p.sky, 10);
+    for(i = 0; i < starsRain.length; i++){
+      var st = starsRain[i];
+      px(c, st.x, st.y, 1, 1, p.white, 0.18 + 0.5*hash(i*3.7));
+    }
+    // 달 + 후광 (건물 사이로)
+    disc(c, 106, 14, 13, mix(p.sky[2], p.white, 0.45), 0.10);
+    disc(c, 106, 14, 9, mix(p.white, p.win, 0.22), 0.22);
+    disc(c, 106, 14, 5, p.white, 0.94);
+    px(c, 104, 12, 2, 1, p.white, 1);
+    px(c, 108, 16, 1, 1, mix(p.white, p.sky[1], 0.3), 0.65);
+
+    /* ── 먼 스카이라인(골목 안쪽) ── */
+    var far = [[48,20,12],[60,14,10],[70,24,14],[84,18,12],[96,26,12],[108,16,12],[120,22,12],[132,14,12],[144,24,8]];
+    for(i = 0; i < far.length; i++){
+      var b = far[i];
+      var top = 54 - b[1];
+      px(c, b[0], top, b[2], b[1], mix(p.far, p.sky[2], 0.35));
+      px(c, b[0], top, b[2], 1, mix(p.farLit, p.white, 0.25), 0.7);
+      for(var r2 = 0; r2 < Math.floor((b[1]-4)/5); r2++){
+        for(var c2 = 0; c2 < Math.floor((b[2]-3)/4); c2++){
+          var hv = hash(i*19 + r2*7 + c2*13);
+          if(hv > 0.30) continue;
+          px(c, b[0]+2+c2*4, top+3+r2*5, 1, 1, hv > 0.16 ? p.win : p.winCool, 0.7);
         }
       }
     }
-
-    var neonOn = Math.sin(t*3.1) > -0.7;
-    px(c, 84, 28, 4, 12, neonOn ? p[5] : p[2]);
-    px(c, 84, 28, 4, 1, neonOn ? p[7] : p[2]);
-    px(c, 83, 27, 6, 1, neonOn ? p[3] : p[1]);
-
-    px(c, 34, 24, 1, 40, p[2]);
-    px(c, 31, 22, 7, 2, p[6]);
-    px(c, 32, 24, 5, 1, p[4]);
-    px(c, 29, 25, 11, 1, p[1]);
-    px(c, 27, 26, 15, 2, p[1]);
-    for(i=0;i<6;i++) px(c, 26 + i*3, 28 + i, 2, 1, p[1]);
-    for(i=0;i<4;i++) px(c, 34-18+i*2, 62+i, 36-i*4, 1, i<2 ? p[2] : p[1]);
-
-    px(c,0,62,160,28,p[0]);
-    px(c,0,62,160,1,p[2]);
-    for(i=0;i<10;i++) px(c, i*17, 66 + (i%3)*6, 10, 1, p[1]);
-
-    var pud = [[10,74,26],[52,80,22],[92,74,30],[130,80,20]];
-    for(i=0;i<pud.length;i++){
-      px(c, pud[i][0], pud[i][1], pud[i][2], 3, p[1]);
-      px(c, pud[i][0]+1, pud[i][1], pud[i][2]-2, 1, p[2]);
-      if((Math.floor(t*3)+i)%2 === 0) px(c, pud[i][0]+4, pud[i][1]+1, 5, 1, p[3]);
-      if((Math.floor(t*4)+i)%3 === 0) px(c, pud[i][0]+12, pud[i][1]+2, 3, 1, p[6]);
+    // 골목 끝 빛 (안개 같은 발광)
+    for(i = 0; i < 16; i++){
+      px(c, 78 + i, 40 - i*0.4, 36 - i*2, 1, mix(p.win, p.white, 0.3), 0.05 + i*0.012);
     }
-    for(i=0;i<7;i++){
-      if((Math.floor(t*4)+i)%2 === 0) px(c, 26+i*3, 63, 3, 1, p[2]);
+
+    /* ── 왼쪽 건물 ── */
+    var LR = 46, LT = 8, LB = 62;
+    px(c, 0, LT, LR, LB-LT, p.wall);
+    px(c, 0, LT, LR, 2, mix(p.wallLit, p.white, 0.18));
+    px(c, 0, LT, 2, LB-LT, mix(p.wallLit, p.white, 0.12), 0.8);
+    px(c, LR-3, LT, 3, LB-LT, dark(p.wall, 0.75));
+    // 위쪽에서 내려오는 빛 (달빛)
+    for(y = LT+2; y < LB; y++) px(c, 2, y, LR-5, 1, p.white, Math.max(0, 0.05 - (y-LT)*0.0012));
+    // 옥상 물탱크 / 안테나
+    px(c, 8, LT-6, 8, 6, dark(p.wall, 0.85));
+    px(c, 8, LT-6, 8, 1, mix(p.wallLit, p.white, 0.25), 0.8);
+    px(c, 10, LT-8, 1, 2, dark(p.wall, 0.7));
+    px(c, 34, LT-9, 1, 9, dark(p.wall, 0.7));
+    px(c, 33, LT-10, 3, 1, dark(p.wall, 0.7));
+    px(c, 33, LT-7, 2, 1, dark(p.wall, 0.7));
+    // 창문 3열 × 4행
+    for(var ry = 0; ry < 4; ry++){
+      for(var cx2 = 0; cx2 < 3; cx2++){
+        var hv2 = hash(ry*17 + cx2*31 + 5);
+        var kind = hv2 > 0.66 ? 0 : (hv2 > 0.52 ? 2 : (hv2 > 0.14 ? 1 : 3));
+        windowPane(c, p, 6 + cx2*13, 16 + ry*11, 9, 6, kind);
+      }
     }
+    // 에어컨 실외기 + 배관
+    px(c, 8, 56, 9, 5, dark(p.wall, 0.62));
+    px(c, 9, 57, 7, 3, mix(p.wallLit, p.wall, 0.4));
+    for(i = 0; i < 3; i++) px(c, 9, 58 + i, 7, 1, dark(p.wall, 0.72), 0.6);
+    px(c, 20, 56, 1, 6, dark(p.wall, 0.6));
+
+    /* ── 오른쪽 건물 ── */
+    var R = 148;
+    px(c, R, 0, W-R, 62, p.wall2);
+    px(c, R, 0, 2, 62, mix(p.wallLit, p.white, 0.12), 0.7);
+    px(c, W-3, 0, 3, 62, dark(p.wall2, 0.75));
+    px(c, R, 0, W-R, 2, mix(p.wallLit, p.white, 0.15));
+    px(c, 160, 0, 12, 3, dark(p.wall2, 0.9));
+    for(var ry2 = 0; ry2 < 5; ry2++){
+      for(var cx3 = 0; cx3 < 4; cx3++){
+        var hv3 = hash(ry2*23 + cx3*11 + 77);
+        var kind2 = hv3 > 0.68 ? 0 : (hv3 > 0.55 ? 2 : (hv3 > 0.12 ? 1 : 3));
+        windowPane(c, p, 154 + cx3*10, 12 + ry2*10, 7, 6, kind2);
+      }
+    }
+
+    /* ── 골목 안쪽 가게 (왼쪽) ── */
+    px(c, 46, 38, 22, 24, mix(p.wall, p.wall2, 0.5));
+    px(c, 46, 38, 22, 1, mix(p.wallLit, p.white, 0.2), 0.7);
+    px(c, 48, 44, 16, 12, mix(p.win, p.white, 0.2), 0.35);       // 셔터 불빛
+    for(i = 0; i < 6; i++) px(c, 48, 44 + i*2, 16, 1, dark(p.wall, 0.6), 0.5);
+    px(c, 48, 40, 16, 3, mix(p.neon[0], p.wall, 0.55), 0.85);    // 작은 간판
+
+    /* ── 골목 끝 상점 (가운데) ── */
+    px(c, 68, 30, 56, 32, mix(p.far, p.wall, 0.55));
+    px(c, 68, 30, 56, 1, mix(p.farLit, p.white, 0.2), 0.8);
+    px(c, 70, 36, 52, 3, dark(p.wall, 0.55));
+    // 밝은 쇼윈도 (골목 끝 초점)
+    px(c, 73, 38, 24, 22, mix(p.win, p.white, 0.25), 0.95);
+    px(c, 73, 38, 24, 22, p.win, 0.45);
+    px(c, 73, 38, 24, 1, p.white, 0.9);
+    px(c, 73, 38, 1, 22, lite(p.win, 0.4), 0.9);
+    // 진열대
+    px(c, 75, 44, 20, 1, dark(p.win, 0.62), 0.8);
+    px(c, 75, 50, 20, 1, dark(p.win, 0.62), 0.8);
+    for(i = 0; i < 5; i++){
+      px(c, 76 + i*4, 41, 2, 3, i % 2 ? p.neon[4] : p.neon[2], 0.85);
+      px(c, 76 + i*4, 47, 2, 3, i % 2 ? p.neon[0] : p.neon[1], 0.85);
+    }
+    px(c, 84, 38, 2, 22, dark(p.win, 0.55), 0.7);
+    px(c, 78, 53, 14, 7, mix(p.win, p.white, 0.4), 0.9);
+    // 출입구
+    px(c, 100, 44, 12, 15, mix(p.win2, p.white, 0.25), 0.55);
+    px(c, 100, 44, 12, 1, p.white, 0.6);
+    px(c, 105, 44, 1, 15, dark(p.wall, 0.5), 0.45);
+    // 상점 간판 (가로 네온)
+    px(c, 96, 33, 32, 5, dark(p.wall, 0.45));
+    px(c, 97, 34, 30, 3, p.neon[0], 0.85);
+    px(c, 97, 34, 30, 1, lite(p.neon[0], 0.5), 0.9);
+    neonGlow(c, 97, 34, 30, 3, p.neon[0], 0.55);
+    // 오른쪽 작은 건물
+    px(c, 124, 40, 24, 22, mix(p.wall2, p.wall, 0.4));
+    px(c, 124, 40, 24, 1, mix(p.wallLit, p.white, 0.2), 0.65);
+    windowPane(c, p, 128, 44, 7, 6, 1);
+    windowPane(c, p, 138, 44, 7, 6, 3);
+
+    /* ── 어닝 + 전구 (왼쪽 아래 상점) ── */
+    px(c, 2, 52, 44, 2, p.wallLit);
+    for(i = 0; i < 15; i++){
+      px(c, 2 + i*3, 54, 3, 4, i % 2 ? p.neon[1] : mix(p.neon[1], p.white, 0.45));
+    }
+    px(c, 2, 58, 44, 1, dark(p.wall, 0.6));
+    px(c, 4, 59, 40, 3, mix(p.win, p.wall, 0.35), 0.9);
+    px(c, 6, 60, 34, 1, p.win, 0.35);
+    // 전구
+    for(i = 0; i < 8; i++) px(c, 5 + i*6, 58, 1, 1, p.neon[3], 0.9);
+
+    /* ── 라멘집 (오른쪽 아래) ── */
+    px(c, 150, 52, 42, 2, p.wallLit);
+    px(c, 152, 54, 38, 4, mix(p.win2, p.wall, 0.45), 0.9);
+    for(i = 0; i < 5; i++) px(c, 154 + i*8, 55, 6, 2, i % 2 ? p.neon[4] : p.win, 0.75);
+    // 홍등 2개
+    px(c, 152, 48, 4, 4, p.neon[4], 0.95);
+    px(c, 153, 49, 2, 2, p.white, 0.8);
+    px(c, 186, 48, 4, 4, p.neon[4], 0.95);
+    px(c, 187, 49, 2, 2, p.white, 0.8);
+
+    /* ── 세로 네온 간판 ── */
+    var sgx = 34, sgy = 16;
+    px(c, sgx-1, sgy-1, 10, 28, dark(p.wall, 0.45));
+    px(c, sgx, sgy, 8, 26, mix(p.neon[0], p.wall, 0.78), 0.95);
+    for(i = 0; i < 5; i++){
+      var segCol = p.neon[(i + 1) % p.neon.length];
+      var sy4 = sgy + 1 + i*5;
+      px(c, sgx+1, sy4, 6, 3, segCol, 0.95);
+      px(c, sgx+1, sy4, 6, 1, lite(segCol, 0.55), 0.9);
+      neonGlow(c, sgx+1, sy4, 6, 3, segCol, 0.5);
+    }
+
+    /* ── 가로 네온 간판 (오른쪽) ── */
+    px(c, 152, 12, 36, 8, dark(p.wall2, 0.5));
+    px(c, 153, 13, 34, 6, mix(p.neon[2], p.wall2, 0.72), 0.95);
+    px(c, 154, 14, 10, 4, p.neon[2], 0.95);
+    px(c, 165, 14, 8, 4, p.neon[0], 0.95);
+    px(c, 174, 14, 12, 4, p.neon[1], 0.95);
+    px(c, 154, 14, 10, 1, p.white, 0.65);
+    px(c, 165, 14, 8, 1, p.white, 0.65);
+    px(c, 174, 14, 12, 1, p.white, 0.65);
+    neonGlow(c, 154, 14, 32, 4, p.neon[2], 0.5);
+
+    /* ── 전선 · 홍등 줄 ── */
+    for(x = 0; x < W; x++){
+      var sag = Math.round(Math.sin((x + 6)/58*Math.PI)*7);
+      px(c, x, 7 + sag, 1, 1, dark(p.sky[0], 0.55), 0.8);
+    }
+    for(x = 44; x < 150; x++){
+      var sag2 = Math.round(Math.sin((x-44)/106*Math.PI)*6);
+      px(c, x, 24 + sag2, 1, 1, dark(p.sky[0], 0.6), 0.75);
+    }
+
+    /* ── 가로등 ── */
+    px(c, 18, 30, 1, 38, dark(p.kerb, 0.5));
+    px(c, 18, 30, 9, 1, dark(p.kerb, 0.5));
+    px(c, 24, 29, 5, 2, p.neon[3], 0.95);
+    px(c, 25, 29, 3, 1, p.white, 0.9);
+    neonGlow(c, 23, 28, 7, 3, p.neon[3], 0.7);
+    // 가로등 빛 웅덩이
+    for(i = 0; i < 12; i++){
+      px(c, 24 - i*2, 40 + i, 10 + i*4, 1, p.neon[3], 0.03);
+    }
+
+    /* ── 보도 + 도로 ── */
+    px(c, 0, 62, W, 6, p.kerb);
+    for(i = 0; i < 24; i++) px(c, i*8, 62, 1, 6, dark(p.kerb, 0.8));
+    px(c, 0, 62, W, 1, mix(p.kerb, p.white, 0.3), 0.85);
+    px(c, 0, 67, W, 1, dark(p.kerb, 0.55));
+    px(c, 0, 68, W, 40, p.road);
+    // 아스팔트 결
+    for(i = 0; i < 70; i++) px(c, (i*47)%W, 70 + (i*29)%36, 2 + (i%3), 1, p.road2, 0.55);
+    // 젖은 바닥 하이라이트
+    for(i = 0; i < 16; i++) px(c, (i*61)%W, 74 + (i*37)%30, 7, 1, mix(p.road2, p.white, 0.3), 0.22);
+    // 도로 경계 (원근)
+    for(i = 0; i < 14; i++){
+      px(c, 46 - i*3.2, 68 + i*3, 1, 3, mix(p.kerb, p.white, 0.15), 0.16);
+      px(c, 148 + i*3.2, 68 + i*3, 1, 3, mix(p.kerb, p.white, 0.15), 0.16);
+    }
+
+    /* ── 횡단보도 ── */
+    for(i = 0; i < 5; i++){
+      var tw = 54 + i*14;
+      var ty = 82 + i*4;
+      px(c, 96 - tw/2, ty, tw, 2, mix(p.white, p.road, 0.22), 0.44);
+      px(c, 96 - tw/2, ty+2, tw, 1, mix(p.white, p.road, 0.55), 0.20);
+      px(c, 96 - tw/2, ty, tw, 1, mix(p.white, p.road, 0.08), 0.28);
+    }
+    // 정지선
+    px(c, 62, 80, 68, 1, mix(p.white, p.road, 0.35), 0.24);
+
+    /* ── 물웅덩이 ── */
+    var puds = [[14,88,28,4],[64,100,40,4],[114,84,22,3],[148,102,30,4]];
+    for(i = 0; i < puds.length; i++){
+      var pd = puds[i];
+      px(c, pd[0], pd[1], pd[2], pd[3], mix(p.puddle, p.road, 0.1), 0.95);
+      px(c, pd[0]+2, pd[1], pd[2]-4, 1, mix(p.neon[0], p.white, 0.5), 0.32);
+      px(c, pd[0]+4, pd[1]+1, pd[2]-10, 1, mix(p.neon[1], p.white, 0.4), 0.20);
+      px(c, pd[0]+1, pd[1]+pd[3]-1, pd[2]-2, 1, dark(p.puddle, 0.6), 0.5);
+    }
+    // 맨홀 / 배수구
+    px(c, 96, 76, 10, 2, dark(p.road, 0.55), 0.9);
+    px(c, 97, 76, 8, 1, mix(p.road2, p.white, 0.2), 0.4);
+    px(c, 2, 70, 8, 2, dark(p.road, 0.5), 0.9);
+    for(i = 0; i < 4; i++) px(c, 3 + i*2, 70, 1, 2, p.road2, 0.7);
 
     if(snow){
-      for(i=0;i<80;i++){
-        var sy = (hash(i)*62 + t*7) % 62;
-        var sx = hash(i+41)*156 + Math.round(Math.sin(t*0.7 + i*0.9)*2);
-        px(c, sx, sy, 1, 1, i % 4 ? p[7] : p[3]);
+      px(c, 0, LT-2, LR, 2, p.white, 0.8);
+      px(c, R, 0, W-R, 2, p.white, 0.8);
+      px(c, 68, 28, 56, 2, p.white, 0.75);
+      px(c, 2, 50, 44, 2, p.white, 0.8);
+      px(c, 150, 50, 42, 2, p.white, 0.8);
+      px(c, 152, 10, 36, 2, p.white, 0.7);
+      px(c, 33, 15, 10, 1, p.white, 0.65);
+      px(c, 0, 62, W, 3, p.white, 0.55);
+      px(c, 0, 67, W, 1, p.white, 0.4);
+      for(i = 0; i < puds.length; i++){
+        var pd2 = puds[i];
+        px(c, pd2[0], pd2[1], pd2[2], pd2[3], mix(p.puddle, p.white, 0.62), 0.85);
+        px(c, pd2[0]+2, pd2[1], pd2[2]-4, 1, p.white, 0.8);
+      }
+      for(i = 0; i < 9; i++) px(c, 30 + i*15, 92 + (i%3)*3, 2, 1, mix(p.road, p.white, 0.3), 0.55);
+    }
+  }
+
+  /* 젖은 바닥에 비치는 네온 (세로로 흔들리는 반사) */
+  function wetReflect(c, x, y0, y1, col, t, seed){
+    for(var y = y0; y < y1; y++){
+      var f = (y - y0)/(y1 - y0);
+      var w = Math.round(2 + f*6);
+      var wob = Math.round(Math.sin(t*1.6 + y*0.45 + seed)*1.9*(0.25 + f));
+      var a = (0.34 - f*0.24) * (0.55 + 0.45*Math.sin(t*2.4 + y*0.85 + seed));
+      if(a > 0) px(c, x + wob - w/2, y, w, 1, col, a);
+    }
+  }
+
+  function drawRainDynamic(c, p, t, snow){
+    var i, x, y;
+    var flick = 0.5 + 0.5*Math.sin(t*2.1);
+    var blink = (Math.sin(t*6.3) > 0.93) ? 0.2 : 1;
+
+    /* 바닥 반사 */
+    wetReflect(c, 38, 68, 106, p.neon[1], t, 1.4);
+    wetReflect(c, 170, 68, 102, p.neon[0], t, 3.1);
+    wetReflect(c, 112, 68, 98, p.neon[0], t, 5.2);
+    wetReflect(c, 152, 68, 96, p.neon[4], t, 7.7);
+    wetReflect(c, 25, 68, 86, mix(p.neon[3], p.road, 0.35), t*0.7, 9.3);
+    wetReflect(c, 62, 68, 100, p.neon[2], t*0.9, 4.4);
+    wetReflect(c, 106, 68, 92, p.white, t*0.5, 2.2);
+    // 바닥 전체에 옅은 네온 번짐
+    for(var rr4 = 0; rr4 < 12; rr4++){
+      px(c, 0 + rr4*2, 72 + rr4*2, W, 1, p.neon[1], 0.02);
+      px(c, 0 + rr4*2, 100 - rr4*2, W, 1, p.neon[0], 0.018);
+    }
+
+    /* 물웅덩이 파문 */
+    var puds = [[14,88,28,4],[64,100,40,4],[114,84,22,3],[148,102,30,4]];
+    for(i = 0; i < puds.length; i++){
+      var pd = puds[i];
+      for(var k = 0; k < 2; k++){
+        var col = p.neon[(i + k) % p.neon.length];
+        var wob2 = Math.round(Math.sin(t*2 + k*1.7 + i)*1.2);
+        px(c, pd[0] + 4 + k*8 + wob2, pd[1] + 1 + (k % 2), 3, 1, col, 0.25 + 0.15*Math.sin(t*2.4 + k));
+      }
+      for(var m = 0; m < 3; m++){
+        var ph = ((t*0.9 + i*0.27 + m*0.33) % 1);
+        if(ph > 0.75) continue;
+        var rx = pd[0] + 5 + m*pd[2]*0.32 + Math.round(ph*2);
+        var ry = pd[1] + 1 + (m % 2);
+        px(c, rx, ry, 1, 1, mix(p.white, p.neon[0], 0.4), 0.5*(1-ph));
+        px(c, rx-2, ry, 1, 1, mix(p.white, p.puddle, 0.4), 0.25*(1-ph));
+        px(c, rx+2, ry, 1, 1, mix(p.white, p.puddle, 0.4), 0.25*(1-ph));
+      }
+    }
+
+    /* 간판 깜빡임 */
+    if(blink < 1){
+      px(c, 35, 17, 6, 3, dark(p.wall, 0.85), 0.9);
+      px(c, 165, 14, 8, 4, dark(p.wall2, 0.85), 0.9);
+    }
+    px(c, 100, 44, 12, 15, p.win, 0.08 + 0.05*Math.sin(t*1.6));
+    // 쇼윈도 불빛 호흡
+    px(c, 74, 39, 22, 20, p.win, 0.05 + 0.04*Math.sin(t*1.2));
+    // 홍등 흔들림
+    for(i = 0; i < 2; i++){
+      var lx2 = 154 + i*34;
+      px(c, lx2, 52 + Math.round(Math.sin(t*1.4 + i)*0.5), 4, 1, p.neon[4], 0.5);
+    }
+    neonGlow(c, 23, 28, 7, 3, p.neon[3], 0.4 + 0.2*flick);
+
+    if(snow){
+      for(i = 0; i < snowFlakes.length; i++){
+        var sf = snowFlakes[i];
+        var sy2 = (sf.y + t*sf.s*0.4) % (H + 10) - 5;
+        var sx2 = (sf.x + Math.sin(t*0.7 + sf.ph)*4 + t*sf.s*0.10) % (W + 14) - 7;
+        px(c, sx2, sy2, sf.r, sf.r, p.white, sf.r > 1 ? 0.95 : 0.6);
+        if(sf.r > 1) px(c, sx2, sy2, 1, 1, p.white, 1);
       }
     }else{
-      for(i=0;i<140;i++){
-        var dy = (hash(i)*62 + t*(60 + hash(i+7)*70)) % 62;
-        var dx = (hash(i+13)*156 + dy*0.25) % 156;
-        px(c, dx, dy, 1, 1, (i % 8 === 0) ? p[4] : p[2]);
-        if(i % 11 === 0) px(c, dx-1, dy+1, 1, 1, p[3]);
+      for(i = 0; i < rainDrops.length; i++){
+        var d = rainDrops[i];
+        var yy2 = (d.y + t*d.s) % (H + 16) - 8;
+        var xx2 = (d.x + t*d.s*0.18) % (W + 40) - 20;
+        var col2 = d.near ? mix(p.white, p.neon[0], 0.35) : mix(p.neon[0], p.sky[1], 0.45);
+        var a3 = d.near ? 0.7 : 0.26;
+        for(var kk = 0; kk < d.l + (d.near ? 2 : 0); kk++){
+          px(c, xx2 - kk*0.42, yy2 + kk, 1, 1, col2, a3*(0.9 - kk*0.1));
+        }
       }
-      for(i=0;i<6;i++){
-        var ph = ((t*1.9 + i*0.33) % 1);
-        px(c, 20 + i*23, 60 - Math.round(Math.sin(ph*Math.PI)*2), 1, 1, p[3]);
+      // 굵은 빗줄기 몇 개 (입체감)
+      for(i = 0; i < 26; i++){
+        var yy5 = ((t*(200 + (i%5)*40) + hash(i*7)*H) % (H + 20)) - 10;
+        var xx5 = (hash(i*3)*W + yy5*0.42) % (W + 20) - 10;
+        for(var k2 = 0; k2 < 7; k2++) px(c, xx5 - k2*0.42, yy5 + k2, 1, 1, mix(p.white, p.neon[0], 0.25), 0.28*(1 - k2/8));
+      }
+      for(i = 0; i < rainSplash.length; i++){
+        var sp = rainSplash[i];
+        var ph2 = ((t*1.4 + sp.ph) % 1);
+        if(ph2 > 0.4) continue;
+        var a2 = 0.55*(1 - ph2/0.4);
+        px(c, sp.x, sp.y - Math.round(ph2*5), 1, 1, p.white, a2);
+        px(c, sp.x-1, sp.y, 1, 1, p.neon[0], a2*0.45);
+        px(c, sp.x+1, sp.y, 1, 1, p.neon[0], a2*0.45);
+      }
+    }
+
+    /* ── 행인 (우산) ── */
+    var xA = ((t*7) % (W + 76)) - 38;
+    rainPed(c, xA, 102, t*0.62, p, { coat: p.cloth[0], umbrella: p.cloth[1], s: 2, dir: 1, scarf: p.cloth[3] });
+    var xB = W - (((t*5.4 + 40) % (W + 76)));
+    rainPed(c, xB, 84, t*0.5 + 0.3, p, { coat: p.cloth[3], umbrella: p.cloth[2], s: 1, dir: -1 });
+
+    if(snow){
+      var puffs = [[xA, 101, 2], [xB, 83, 1]];
+      for(i = 0; i < 2; i++){
+        var pp = puffs[i];
+        for(var q = 0; q < 3; q++){
+          var ph3 = ((t*0.5 + q*0.3 + i) % 1);
+          px(c, pp[0] + 4*pp[2] + ph3*5, pp[1] - 16*pp[2] - ph3*6, 2, 1, p.white, 0.3*(1-ph3));
+        }
       }
     }
   }
 
-  /* 02 · 구름 위 언덕 */
-  function sceneHill(c, p, t, mode){
-    var day = mode === 0, dusk = mode === 1, night = mode === 2, i, x;
-    var skyTop = day ? p[4] : dusk ? p[2] : p[0];
-    var skyBot = day ? p[5] : dusk ? p[3] : p[2];
+  /* ══════════════════════════════════════════════════════════
+     02 · 안양천 산책길
+     ══════════════════════════════════════════════════════════ */
+  var SEASON = 0;
 
-    var bands = 4, bh = 46 / bands;
-    for(i=0;i<bands;i++){
-      var yb = Math.round(i*bh);
-      px(c, 0, yb, 160, Math.ceil(bh)+1, i < 2 ? skyTop : skyBot);
-    }
-    for(i=1;i<bands;i++){
-      var yl = Math.round(i*bh) - 1;
-      for(x=(i%2); x<160; x+=2) px(c, x, yl, 1, 1, i < 2 ? skyBot : skyTop);
-    }
+  function sCol(base, p){
+    return mix(base, p.amb, p.ambAmt);
+  }
 
-    if(night){
-      disc(c, 114, 18, 6, p[7]);
-      px(c, 118, 13, 5, 5, skyTop);
-      for(i=0;i<22;i++){
-        if((i*5 + Math.floor(t*2.5)) % 9 === 0) continue;
-        px(c, (i*47) % 156, 4 + (i*13) % 32, 1, 1, p[7]);
+  /* 나무 (둥근 잎) — 캐노피만 3단 스웨이 스프라이트로 캐시 */
+  function makeCanopySprite(key, r, cols, season){
+    var w = r*2 + 6, h = r*2 + 6;
+    var frames = [];
+    for(var f = 0; f < 3; f++){
+      var o = cvs(w, h);
+      var c = o.g;
+      RAMP = (PALS.river) ? null : null;
+      var dx = f - 1;
+      // 바닥 그림자
+      for(var y = -r; y <= r; y++){
+        var half = Math.sqrt(Math.max(0, r*r - y*y));
+        var x0 = Math.round(w/2 - half + dx*0.6);
+        var x1 = Math.round(w/2 + half + dx);
+        px(c, x0, h/2 + y, x1 - x0, 1, cols[0]);
       }
-    }else{
-      disc(c, 112, 24, day ? 8 : 10, day ? p[6] : p[5]);
-      disc(c, 112, 24, day ? 6 : 8, day ? p[7] : p[6]);
-    }
-
-    for(i=0;i<3;i++){
-      var cw = 24 + i*10;
-      var cx = ((i*61 + t*(2.2 + i*0.6)) % 210) - 44;
-      var cy = 8 + i*9;
-      var cc = night ? p[3] : dusk ? p[4] : p[7];
-      var cs = night ? p[2] : dusk ? p[3] : p[6];
-      px(c, cx+2, cy+6, Math.max(4, cw-4), 2, cs);
-      px(c, cx+4, cy+4, Math.max(4, cw-8), 3, cc);
-      px(c, cx+8, cy+2, Math.max(3, cw-18), 3, cc);
-      px(c, cx+15, cy+3, Math.max(2, cw-28), 2, cc);
-    }
-
-    function ridge(xx, base, amp, freq, ph){
-      return Math.round(base + amp*Math.sin(xx/freq + ph));
-    }
-
-    for(x=0;x<160;x++){
-      var y1 = ridge(x, 44, 5, 46, 1.6);
-      px(c, x, y1, 1, 66-y1, night ? p[1] : dusk ? p[3] : p[4]);
-    }
-    for(x=0;x<160;x++){
-      var y2 = ridge(x, 56, 3, 33, 0.3);
-      px(c, x, y2, 1, 66-y2, night ? p[1] : dusk ? p[2] : p[3]);
-    }
-    for(x=0;x<160;x++){
-      var y3 = ridge(x, 61, 3, 52, 2.1);
-      px(c, x, y3, 1, 90-y3, p[8]);
-      if(!night) px(c, x, y3, 1, 1, p[7]);
-    }
-
-    function pine(tx, hh, col){
-      var base = ridge(tx, 61, 3, 52, 2.1);
-      for(var k=0;k<hh;k++){
-        var w = Math.max(1, Math.round((k+1)*0.8));
-        px(c, tx-w, base-k, w*2+1, 1, col);
+      // 클러스터 (잔잎 덩어리)
+      var blobs = [[-0.45, 0.15, 0.62],[0.45, 0.2, 0.6],[-0.1, -0.4, 0.6],[0.25, -0.15, 0.62],[-0.3, -0.1, 0.5]];
+      for(var b = 0; b < blobs.length; b++){
+        var bx = w/2 + blobs[b][0]*r + dx, by = h/2 + blobs[b][1]*r, br = blobs[b][2]*r;
+        disc(c, bx, by, br, cols[1]);
       }
-      px(c, tx, base+1, 1, 2, col);
+      // 위쪽 하이라이트
+      for(var y2 = -r; y2 < 0; y2++){
+        var half2 = Math.sqrt(Math.max(0, r*r - y2*y2));
+        var lx = Math.round(w/2 - half2*0.85 + dx), lw = Math.round(half2*0.9);
+        for(var i2 = 0; i2 < lw; i2 += 2){
+          if(hash(i2*7 + y2*3) > 0.45) px(c, lx + i2, h/2 + y2 - 1, 1, 1, cols[2]);
+        }
+      }
+      // 아래쪽 어둠
+      for(var y3 = 1; y3 < r; y3++){
+        var half3 = Math.sqrt(Math.max(0, r*r - y3*y3));
+        var rx = Math.round(w/2 + half3*0.35 + dx), rw = Math.round(half3*0.6);
+        for(var i3 = 0; i3 < rw; i3 += 2){
+          if(hash(i3*5 + y3*11) > 0.4) px(c, rx + i3, h/2 + y3 + 1, 1, 1, cols[0]);
+        }
+      }
+      // 꽃 / 단풍 / 눈
+      if(season === 0){
+        for(var k = 0; k < 90; k++){
+          var ang = hash(k*3.7)*6.28318, rad = Math.sqrt(hash(k*9.1))*r*0.95;
+          px(c, w/2 + Math.cos(ang)*rad + dx, h/2 + Math.sin(ang)*rad*0.95, 1, 1, k % 3 ? cols[3] : '#ffffff', 0.85);
+        }
+      }else if(season === 2){
+        for(var k2 = 0; k2 < 70; k2++){
+          var ang2 = hash(k2*5.3)*6.28318, rad2 = Math.sqrt(hash(k2*2.9))*r*0.95;
+          px(c, w/2 + Math.cos(ang2)*rad2 + dx, h/2 + Math.sin(ang2)*rad2*0.95, 1, 1, k2 % 3 ? cols[3] : cols[2], 0.9);
+        }
+      }
+      frames.push(o.el);
     }
-    pine(20, 7, night ? p[1] : p[2]);
-    pine(138, 9, night ? p[1] : p[2]);
-    pine(146, 6, night ? p[1] : p[2]);
+    return { frames: frames, w: w, h: h };
+  }
 
-    for(i=0;i<18;i++){
-      var gx = 3 + i*9, gy = ridge(gx, 61, 3, 52, 2.1);
-      var sway = Math.round(Math.sin(t*1.7 + i*0.55));
-      px(c, gx + sway, gy-2, 1, 2, night ? p[2] : p[1]);
-      if(i % 2 === 0) px(c, gx + 1 + sway, gy-3, 1, 3, p[8]);
+  function drawTreeShade(c, x, groundY, r, p, season){
+    // 줄기
+    var th = Math.max(8, r*1.35);
+    px(c, x-1, groundY - th, 3, th, sCol(p.trunk, p));
+    px(c, x-1, groundY - th, 1, th, sCol(p.trunk2, p));
+    // 가지
+    px(c, x-2, groundY - th*0.7, 2, 1, sCol(p.trunk, p));
+    px(c, x+2, groundY - th*0.78, 2, 1, sCol(p.trunk, p));
+    if(season === 3){
+      // 겨울: 앙상한 가지 + 눈
+      var br = sCol(p.trunk2, p);
+      for(var i = 0; i < 5; i++){
+        var dirB = i % 2 ? 1 : -1;
+        var len = 4 + (i % 3)*3;
+        for(var k = 0; k < len; k++){
+          px(c, x + dirB*(1 + k*0.9), groundY - th + 2 + k*1.1 - i, 1, 1, br);
+        }
+        px(c, x + dirB*(1 + len*0.9), groundY - th + 2 + len*1.1 - i, 2, 1, p.white, 0.85);
+      }
+      px(c, x-2, groundY - th - 1, 5, 1, p.white, 0.9);
     }
+  }
 
-    var bob = Math.round(Math.sin(t*1.7) * 1.3);
-    var bx = 78, by = ridge(78, 61, 3, 52, 2.1) + bob;
-    px(c, bx-4, by+1, 9, 1, night ? p[1] : p[2]);
-    teardrop(c, bx, by, 5, 10, p[9], p[4], p[7]);
-    px(c, bx-2, by-5, 1, 1, p[0]);
-    px(c, bx+1, by-5, 1, 1, p[0]);
+  var treeCache = {};
+  function drawTree(c, x, groundY, r, p, season, sway, seed){
+    var s = SEASONS[season];
+    if(season === 3){
+      drawTreeShade(c, x, groundY, r, p, season);
+      return;
+    }
+    var cols = [mix(s.leaf2, p.amb, p.ambAmt*0.6), mix(s.leaf, p.amb, p.ambAmt*0.5), mix(s.leaf3, p.amb, p.ambAmt*0.3), s.extra || '#fff'];
+    var key = 'tree|' + p.id + '|' + season + '|' + r + '|' + seed;
+    if(!treeCache[key]) treeCache[key] = makeCanopySprite(key, r, cols, season);
+    var spr = treeCache[key];
+    drawTreeShade(c, x, groundY, r, p, season);
+    var f = sway < -0.4 ? 0 : (sway > 0.4 ? 2 : 1);
+    c.drawImage(spr.frames[f], Math.round(x - spr.w/2), Math.round(groundY - r*1.35 - spr.h/2 + r*0.2));
+  }
 
-    if(day || dusk){
-      for(i=0;i<2;i++){
-        var bxx = (10 + i*34 + ((t*5) % 180)) % 180;
-        var byy = 14 + i*6 + Math.round(Math.sin(t*2 + i)*2);
-        px(c, bxx, byy, 1, 1, p[2]);
-        px(c, bxx+1, byy-1, 1, 1, p[2]);
-        px(c, bxx+2, byy, 1, 1, p[2]);
+  /* 버드나무 — 줄기·가지는 베이스, 늘어진 가지는 매 프레임 */
+  function drawWillowTrunk(c, x, groundY, h, p, season){
+    var trunk = sCol(p.trunk, p);
+    px(c, x-2, groundY - h*0.62, 5, h*0.62, trunk);
+    px(c, x-2, groundY - h*0.62, 2, h*0.62, sCol(p.trunk2, p));
+    // 위로 뻗은 가지
+    for(var i = 0; i < 5; i++){
+      var d = i - 2;
+      var bx = x + d*4, by = groundY - h*0.62;
+      for(var k = 0; k < 5; k++){
+        px(c, bx + d*0.6*k, by - k, 1, 1, trunk);
+        px(c, bx + d*0.6*k, by - k, 1, 1, trunk);
+      }
+    }
+    if(season === 3){
+      for(var m = 0; m < 7; m++) px(c, x - 4 + m*2, groundY - h*0.62 - 3, 1, 1, p.white, 0.85);
+    }
+  }
+  function drawWillowStrands(c, x, groundY, h, p, t, season){
+    var s = SEASONS[season];
+    var top = groundY - h*0.62;
+    var leafCol = season === 3 ? null : mix(s.leaf, p.amb, p.ambAmt*0.55);
+    var leafCol2 = season === 3 ? null : mix(s.leaf2, p.amb, p.ambAmt*0.5);
+    for(var i = 0; i < 9; i++){
+      var sx = x - 16 + i*4 + (i % 2);
+      var len = 30 + Math.round(hash(i*7.3)*26);
+      var amp = 1.2 + hash(i*3.1)*1.4;
+      for(var k = 0; k < len; k++){
+        var f = k/len;
+        var wob = Math.sin(t*1.15 + i*0.7 + f*3.2) * amp * (0.3 + f);
+        var xx = sx + wob + (sx - x)*f*0.15;
+        var yy = top + 3 + k*0.85;
+        if(season === 3){
+          px(c, xx, yy, 1, 1, mix(p.trunk2, p.white, 0.25), 0.7);
+          if(k % 4 === 0) px(c, xx, yy, 1, 1, p.white, 0.65);
+        }else{
+          px(c, xx, yy, 1, 1, leafCol2, 0.9);
+          if(k % 3 === 0) px(c, xx+1, yy, 1, 1, leafCol, 0.85);
+          if(k % 5 === 0) px(c, xx-1, yy+1, 1, 1, mix(leafCol, p.white, 0.3), 0.7);
+        }
       }
     }
   }
 
-  /* 03 · 물방울의 방 */
-  function sceneRoom(c, p, t, mode){
-    var off = mode === 1, i;
+  function drawPersonSide(c, x, gy, ph, p, o){
+    var s = o.s || 1, dir = o.dir || 1;
+    var swing = Math.sin(ph*6.28318);
+    var bodyH = Math.round(5*s), legH = Math.round(5*s), headH = Math.round(3*s);
+    var hipY = gy - legH, shY = hipY - bodyH, hdY = shY - headH;
+    var coat = o.coat, pants = o.pants || dark(coat, 0.5), skin = o.skin || '#f6cda6';
+    var sw = Math.round(swing*2*s);
+    // 그림자
+    px(c, x - 4*s, gy, 8*s, 1, dark(p.waterDeep || p.skyline, 0.8), 0.28);
+    // 다리
+    px(c, x - 2*s + sw*dir, hipY, Math.max(1, Math.round(1.4*s)), legH, pants);
+    px(c, x + Math.round(1*s) - sw*dir, hipY, Math.max(1, Math.round(1.4*s)), legH, pants);
+    px(c, x - 2*s + sw*dir + (dir > 0 ? 1 : 0), gy-1, 2*s, 1, dark(pants, 0.65));
+    px(c, x + Math.round(1*s) - sw*dir + (dir > 0 ? 1 : 0), gy-1, 2*s, 1, dark(pants, 0.65));
+    // 몸통
+    px(c, x - 2*s, shY, 4*s, bodyH, coat);
+    px(c, x - 2*s, shY, 1, bodyH, lite(coat, 0.25));
+    // 팔
+    var armSw = Math.round(swing*1.6*s)*dir;
+    px(c, x + (dir > 0 ? 2*s-1 : -2*s) + armSw, shY+1, Math.max(1, Math.round(s)), bodyH-1, coat);
+    // 머리
+    px(c, x - 1*s, hdY, 3*s, 1, o.hair || '#2b2233');
+    px(c, x - 1*s, hdY+1, 3*s, 2, skin);
+    px(c, x - 1*s, hdY+1, 1, 2, o.hair || '#2b2233');
+    px(c, x + (dir > 0 ? 1*s : -1*s), hdY+1, 1, 1, '#2b2233');
+  }
 
-    px(c,0,0,160,64, off ? p[0] : p[1]);
-    px(c,0,44,160,20, off ? p[0] : p[1]);
-    px(c,0,44,160,1, off ? p[1] : p[2]);
-
-    px(c,56,14,18,12, off ? p[1] : p[2]);
-    px(c,58,16,14,8, off ? p[0] : p[1]);
-    px(c,61,19,4,3, off ? p[1] : p[3]);
-
-    px(c,92,10,44,35, off ? p[2] : p[3]);
-    px(c,95,13,38,29, p[0]);
-    disc(c,117,22,5,p[7]);
-    px(c,120,19,4,3,p[0]);
-    for(i=0;i<7;i++) px(c, 97 + (i*13)%34, 15 + (i*9)%25, 1, 1, p[7]);
-    px(c,113,13,1,29, off ? p[2] : p[3]);
-    px(c,95,27,38,1, off ? p[2] : p[3]);
-    px(c,90,45,48,2, off ? p[1] : p[2]);
-
-    px(c,0,64,160,26, p[0]);
-    px(c,0,64,160,1, off ? p[1] : p[2]);
-    for(i=0;i<8;i++) px(c, 2 + i*20, 66, 1, 24, p[1]);
-    if(!off) for(i=0;i<4;i++) px(c, 14 - i*2, 66 + i, 34 + i*4, 1, p[1]);
-
-    px(c,12,50,50,3, off ? p[1] : p[3]);
-    px(c,12,50,50,1, off ? p[1] : p[4]);
-    px(c,12,53,50,2, off ? p[0] : p[2]);
-    px(c,14,55,2,13, off ? p[0] : p[1]);
-    px(c,58,55,2,13, off ? p[0] : p[1]);
-    px(c,30,56,18,1, off ? p[0] : p[1]);
-
-    px(c,17,47,7,3, off ? p[1] : p[3]);
-    px(c,20,37,1,10, off ? p[1] : p[2]);
-    px(c,16,31,9,2, off ? p[2] : p[6]);
-    px(c,15,33,11,3, off ? p[2] : p[6]);
-    px(c,14,36,13,1, off ? p[2] : p[7]);
-    if(!off){ px(c, 13, 30, 15, 1, p[4]); px(c, 22, 50, 14, 1, p[4]); }
-
-    px(c,72,60,12,10, off ? p[1] : p[3]);
-    px(c,71,59,14,2, off ? p[1] : p[2]);
-    for(i=0;i<4;i++){
-      var sw = Math.round(Math.sin(t*1.4 + i*1.1));
-      px(c, 74 + i*2 + sw, 52 - (i%2)*4, 2, 7, p[8]);
+  function drawDog(c, x, gy, ph, p, o){
+    var s = o.s || 1, dir = o.dir || 1;
+    var run = Math.sin(ph*6.28318);
+    var bodyY = gy - Math.round(5*s);
+    var fur = o.fur || '#e8b57a', fur2 = dark(fur, 0.7);
+    // 그림자
+    px(c, x - 5*s, gy, 11*s, 1, dark(p.waterDeep || p.skyline, 0.8), 0.24);
+    // 다리 4개
+    for(var i = 0; i < 4; i++){
+      var ex = x - 4*s + i*2.6*s;
+      var off = Math.round(Math.sin(ph*6.28318 + i*1.8) * 1.6*s);
+      px(c, ex + off*dir, bodyY + 3*s, Math.max(1, s), 3*s, i % 2 ? fur : fur2);
     }
-
-    var bob = Math.round(Math.sin(t*1.6) * 1.2);
-    var cx = 38, by = 50 + bob;
-    px(c, cx-4, by+1, 9, 1, p[1]);
-    teardrop(c, cx, by, 7, 18, p[9], p[4], p[7]);
-    var blink = (t % 3.2) < 0.15;
-    if(!blink){
-      px(c, cx-2, by-9, 1, 2, p[0]);
-      px(c, cx+1, by-9, 1, 2, p[0]);
-    }else{
-      px(c, cx-2, by-8, 4, 1, p[0]);
+    // 몸통
+    px(c, x - 4*s, bodyY, 8*s, 4*s, fur);
+    px(c, x - 4*s, bodyY, 8*s, 1, lite(fur, 0.25));
+    px(c, x - 4*s, bodyY + 3*s, 8*s, 1, fur2, 0.8);
+    // 머리
+    var hx2 = x + (dir > 0 ? 4*s : -5*s);
+    px(c, hx2, bodyY - 2*s, 4*s, 4*s, fur);
+    px(c, hx2, bodyY - 2*s, 4*s, 1, lite(fur, 0.2));
+    // 귀
+    px(c, hx2 + (dir > 0 ? 0 : 3*s), bodyY - 3*s, 2*s, 2*s, fur2);
+    // 코 / 눈
+    px(c, hx2 + (dir > 0 ? 3*s : 0), bodyY, 1, 1, '#241a22');
+    px(c, hx2 + (dir > 0 ? 2*s : 1*s), bodyY - 1*s, 1, 1, '#241a22');
+    // 꼬리 (흔들)
+    var wag = Math.sin(ph*12.56) * 2;
+    var tx2 = x - 5*s*dir, ty2 = bodyY + 1;
+    for(var k = 0; k < 4; k++){
+      px(c, tx2 - k*s*dir, ty2 - Math.round((1 + wag*0.5) * k * 0.6), Math.max(1,s), Math.max(1,s), fur2);
     }
-    px(c, cx-1, by-6, 2, 1, p[0]);
+    // 목줄
+    px(c, hx2 - (dir>0?1:0) - 1, bodyY - 1, 1, 3, o.collar || '#ff5f8f');
+  }
 
-    if(!off){
-      for(i=0;i<3;i++){
-        var byy = 44 - ((t*7 + i*15) % 30);
-        var bxx = 15 + i*4 + Math.sin(t*1.3 + i)*2;
-        if(byy > 6 && byy < 44) px(c, bxx, byy, 1, 1, p[7]);
+  function drawChild(c, x, gy, ph, p, o){
+    var s = 0.75;
+    var hop = Math.abs(Math.sin(ph*6.28318)) * 2;
+    var swing = Math.sin(ph*6.28318);
+    var bodyH = Math.round(4*s), legH = Math.round(4*s), headH = Math.round(3*s);
+    var hipY = gy - legH - hop, shY = hipY - bodyH, hdY = shY - headH;
+    var coat = o.coat || '#ffd166';
+    // 그림자
+    px(c, x - 3, gy, 7, 1, dark(p.waterDeep || p.skyline, 0.8), 0.22);
+    // 다리
+    px(c, x - 2 + Math.round(swing*1.5), hipY, 1, legH, dark(coat, 0.55));
+    px(c, x + 1 - Math.round(swing*1.5), hipY, 1, legH, dark(coat, 0.55));
+    // 몸
+    px(c, x - 2, shY, 5, bodyH, coat);
+    px(c, x - 2, shY, 1, bodyH, lite(coat, 0.3));
+    // 팔 (들썩)
+    px(c, x - 3, shY + (swing > 0 ? -1 : 1), 1, 3, coat);
+    px(c, x + 3, shY + (swing > 0 ? 1 : -1), 1, 3, coat);
+    // 머리
+    px(c, x - 1, hdY, 3, 1, '#2b2233');
+    px(c, x - 1, hdY + 1, 3, 2, '#f6cda6');
+    px(c, x - 1, hdY + 1, 1, 2, '#2b2b3a');
+    px(c, x + 1, hdY + 1, 1, 1, '#2b2233');
+    // 풍선 or 모자
+    if(o.balloon){
+      px(c, x + 4, hdY - 10, 1, 9, '#e8e8f0', 0.8);
+      disc(c, x + 5, hdY - 12, 2, o.balloon);
+      px(c, x + 4, hdY - 13, 1, 1, lite(o.balloon, 0.6));
+    }
+  }
+
+  function drawBike(c, x, gy, rot, p, o){
+    var dir = o.dir || 1;
+    var wr = o.big ? 6 : 4;
+    var wy = gy - wr;
+    var gap = wr + 7;
+    var backX = x - gap*dir, frontX = x + gap*dir;
+    var col = o.col || '#ff6a8a';
+    var rim = '#2b2b3a';
+    // 그림자
+    px(c, x - gap - 2, gy, (gap*2) + 4, 1, dark(p.waterDeep || p.skyline, 0.8), 0.22);
+    // 바퀴 2개 (테 + 스포크 회전)
+    for(var w = 0; w < 2; w++){
+      var cx2 = w ? frontX : backX;
+      ring(c, cx2, wy, wr, rim);
+      ring(c, cx2, wy, wr-1, mix(rim, p.white, 0.55), 0.55);
+      for(var k = 0; k < 8; k++){
+        var ang = rot + k*Math.PI/4 + (w ? 0.3 : 0);
+        for(var rr2 = 1; rr2 < wr; rr2 += 1){
+          px(c, cx2 + Math.round(Math.cos(ang)*rr2), wy + Math.round(Math.sin(ang)*rr2), 1, 1, rim, 0.75);
+        }
+      }
+      px(c, cx2, wy, 1, 1, rim);
+    }
+    // 프레임
+    px(c, backX, wy, (frontX-backX), 1, col);
+    px(c, x - 2, wy - 5, 5, 1, col);
+    px(c, x - 2, wy - 5, 1, 5, col);
+    px(c, frontX - 1, wy - 7, 1, 7, col);
+    px(c, x - 2, wy - 5, 3, 1, col);
+    px(c, frontX - 3, wy - 7, 3, 1, col);
+    // 페달
+    px(c, x + Math.round(Math.cos(rot)*2), wy + Math.round(Math.sin(rot)*2), 2, 1, rim);
+    // 안장 / 핸들
+    px(c, backX - 1, wy - 8, 4, 1, '#2b2b3a');
+    px(c, frontX - 1, wy - 10, 4, 1, '#2b2b3a');
+    // 라이더 (앞으로 숙임)
+    var rider = o.rider || '#3b6fd0';
+    var hipY = wy - 9, shY = hipY - 6;
+    px(c, x - 1, shY, 4, 7, rider);                 // 몸통
+    px(c, x - 1, shY, 1, 7, lite(rider, 0.3));
+    px(c, x + 1, shY - 3, 3, 3, '#f6cda6');         // 머리
+    px(c, x + 1, shY - 4, 3, 1, '#2b2233');
+    px(c, x + 3, shY - 2, 1, 1, '#2b2233');
+    px(c, x + 3, shY, 4, 1, rider);                 // 팔
+    px(c, x + 1, hipY, 1, 4, dark(rider, 0.6));     // 다리
+    px(c, x + 2, hipY + 4, 3, 1, dark(rider, 0.6));
+    px(c, x + 1, shY - 5, 4, 1, o.helmet || '#ffd166');
+  }
+
+  function drawRiverBase(c, p, season){
+    var s = SEASONS[season], i, x, y;
+    // 하늘
+    vGrad(c, 0, 0, W, 44, p.sky, 9);
+    // 해 / 달
+    var sunY = season === 3 ? 16 : 14;
+    disc(c, 148, sunY, 18, mix(p.sky[2], p.sunGlow, 0.5), 0.10);
+    disc(c, 148, sunY, 13, mix(p.sunGlow, p.sun, 0.4), 0.20);
+    disc(c, 148, sunY, 9, mix(p.sunGlow, p.sun, 0.65), 0.35);
+    disc(c, 148, sunY, 6, p.sun, 0.95);
+    disc(c, 148, sunY, 4, lite(p.sun, 0.4));
+    px(c, 146, sunY-2, 3, 1, p.white, 0.85);
+    // 먼 산 / 스카이라인 (아파트)
+    var blocks = [[0,26,12],[12,20,10],[22,30,14],[36,24,12],[48,18,10],[58,28,14],[72,22,12],[84,16,10],[94,26,12],[106,20,14],[120,26,10],[130,18,12],[142,24,14],[156,20,12],[168,28,12],[180,22,12]];
+    for(i = 0; i < blocks.length; i++){
+      var b = blocks[i];
+      px(c, b[0], 44 - b[1], b[2], b[1], mix(p.skyline, p.sky[2], 0.35));
+      px(c, b[0], 44 - b[1], b[2], 1, mix(p.skylineLit, p.sky[2], 0.2));
+      // 창문 점
+      for(var r2 = 0; r2 < Math.floor((b[1]-6)/4); r2++){
+        for(var c2 = 0; c2 < Math.floor((b[2]-3)/3); c2++){
+          var lit = hash(i*17 + r2*7 + c2*3) > 0.62;
+          if(!lit) continue;
+          px(c, b[0]+2+c2*3, 44-b[1]+4+r2*4, 1, 1, mix(p.sunGlow, p.white, 0.5), 0.65);
+        }
       }
     }
+    // 다리 (아치 + 난간)
+    var brY = 34;
+    px(c, 0, brY, W, 3, p.bridge);
+    px(c, 0, brY, W, 1, mix(p.bridgeLit, p.white, 0.15));
+    px(c, 0, brY+3, W, 1, dark(p.bridge, 0.7));
+    for(x = 0; x < W; x += 14){
+      px(c, x, brY+3, 2, 12, dark(p.bridge, 0.85));
+    }
+    // 아치 (교각 사이 곡선)
+    for(var a = 0; a < 3; a++){
+      var ax0 = 8 + a*64;
+      for(x = 0; x < 46; x++){
+        var yy = brY + 4 - Math.round(Math.sin(x/46*Math.PI)*4);
+        px(c, ax0 + x, yy, 1, 1, mix(p.bridgeLit, p.sky[1], 0.3), 0.55);
+      }
+    }
+    // 난간 난간살
+    for(x = 2; x < W; x += 3) px(c, x, brY - 2, 1, 2, mix(p.bridgeLit, p.white, 0.2), 0.7);
+    px(c, 0, brY - 2, W, 1, mix(p.bridgeLit, p.white, 0.3), 0.85);
+    // 다리 위 차량 불빛 (정적)
+    for(i = 0; i < 7; i++){
+      var cxx = (i*29 + 8) % W;
+      px(c, cxx, brY + 1, 2, 1, i % 2 ? mix(p.win || p.sunGlow, p.white, 0.4) : '#ff8a6a', 0.55);
+    }
+
+    // 강물
+    var wTop = 44, wBot = 66;
+    var wcols = [p.waterDeep, p.water[0], p.water[1]];
+    if(season === 3) wcols = [dark(p.waterDeep, 0.7), mix(p.water[0], p.white, 0.22), mix(p.water[1], p.white, 0.3)];
+    vGrad(c, 0, wTop, W, wBot - wTop, wcols, 7);
+    // 수평 물결
+    for(i = 0; i < 26; i++){
+      var wy2 = wTop + 3 + (i*13) % (wBot - wTop - 4);
+      var wx2 = (i*47) % W;
+      px(c, wx2, wy2, 5 + (i % 5)*3, 1, mix(p.water[1], p.white, 0.35), 0.25);
+    }
+    // 다리 반사 (물 위 세로 흔들림은 dynamic)
+    // 먼 기슭
+    px(c, 0, wTop - 1, W, 1, mix(s.grass2, p.sky[2], 0.4), 0.7);
+
+    // 가까운 기슭 잔디
+    px(c, 0, 64, W, 8, sCol(s.grass2, p));
+    for(i = 0; i < 60; i++) px(c, (i*31)%W, 64 + (i*7)%7, 2, 1, sCol(s.grass, p), 0.55);
+    // 자전거길
+    var bikeTop = 72, walkTop = 82, walkBot = 95;
+    px(c, 0, bikeTop, W, walkTop - bikeTop, sCol(p.pathBike, p));
+    px(c, 0, bikeTop, W, 1, lite(sCol(p.pathBike, p), 0.25));
+    px(c, 0, walkTop - 1, W, 1, dark(sCol(p.pathBike, p), 0.8));
+    // 자전거길 점선
+    for(x = 4; x < W; x += 12) px(c, x, bikeTop + 5, 6, 1, sCol(p.pathLine, p), 0.7);
+    // 산책로
+    px(c, 0, walkTop, W, walkBot - walkTop, sCol(p.pathMain, p));
+    for(i = 0; i < 40; i++) px(c, (i*41)%W, walkTop + 2 + (i*9)%11, 3, 1, dark(sCol(p.pathMain, p), 0.94), 0.5);
+    // 가장자리 경계
+    px(c, 0, walkTop - 2, W, 1, sCol(p.pathEdge, p));
+    px(c, 0, walkBot - 1, W, 1, sCol(p.pathEdge, p));
+    // 앞쪽 잔디 / 난간 아래
+    px(c, 0, walkBot, W, H - walkBot, sCol(s.grass, p));
+    px(c, 0, walkBot, W, 1, sCol(s.grass2, p));
+    for(i = 0; i < 44; i++){
+      var gx2 = (i*29) % W, gy2 = walkBot + 2 + (i*11)%11;
+      px(c, gx2, gy2, 1, 2, sCol(s.grass2, p), 0.8);
+      if(i % 3 === 0) px(c, gx2+1, gy2-1, 1, 1, sCol(s.grass, p), 0.9);
+    }
+
+    // 계절 바닥 흔적
+    if(season === 0){
+      for(i = 0; i < 46; i++) px(c, (i*37)%W, walkTop + 1 + (i*13)%13, 1, 1, s.petal, 0.75);
+    }else if(season === 2){
+      for(i = 0; i < 50; i++){
+        var lc = i % 3 === 0 ? '#ffd166' : (i % 3 === 1 ? '#ff8a4d' : '#e0612c');
+        px(c, (i*33)%W, walkTop + 1 + (i*17)%13, 2, 1, lc, 0.8);
+      }
+    }else if(season === 3){
+      // 자전거길 · 산책로 눈 덮임
+      px(c, 0, bikeTop, W, walkTop - bikeTop, p.white, 0.72);
+      px(c, 0, walkTop, W, walkBot - walkTop, p.white, 0.42);
+      px(c, 0, bikeTop - 2, W, 3, p.white, 0.9);
+      px(c, 0, walkTop - 2, W, 3, p.white, 0.85);
+      px(c, 0, walkBot - 2, W, 3, p.white, 0.8);
+      px(c, 0, walkBot, W, H - walkBot, p.white, 0.35);
+      for(i = 0; i < 46; i++) px(c, (i*41)%W, walkTop + 2 + (i*7)%11, 2, 1, mix(p.white, p.pathEdge, 0.35), 0.6);
+      for(i = 0; i < 20; i++) px(c, (i*53)%W, bikeTop + 2 + (i*5)%7, 3, 1, mix(p.white, p.pathBike, 0.25), 0.7);
+    }
+
+    // 난간 (물가 쪽)
+    var railY = walkTop - 4;
+    px(c, 0, railY, W, 1, mix(p.pathEdge, p.white, 0.2), 0.7);
+    for(x = 6; x < W; x += 16) px(c, x, railY, 1, 5, mix(p.pathEdge, p.white, 0.1), 0.65);
+    if(season === 3) px(c, 0, railY-1, W, 1, p.white, 0.8);
+
+    // 가로등 2개 (산책로)
+    for(i = 0; i < 2; i++){
+      var lx2 = 52 + i*88;
+      px(c, lx2, 52, 1, 30, dark(p.pathEdge, 0.75));
+      px(c, lx2-1, 51, 4, 2, mix(p.sunGlow, p.white, 0.4));
+    }
+    // 벤치 (앞쪽)
+    var bench = function(bx, by){
+      px(c, bx, by, 22, 2, sCol(p.trunk, p));
+      px(c, bx, by+2, 22, 2, mix(sCol(p.trunk, p), p.white, 0.1));
+      px(c, bx+1, by+4, 2, 4, dark(sCol(p.trunk, p), 0.7));
+      px(c, bx+19, by+4, 2, 4, dark(sCol(p.trunk, p), 0.7));
+      if(season === 3) px(c, bx, by-1, 22, 1, p.white, 0.8);
+    };
+    bench(112, 96);
+
+    // 큰 나무들 (캐노피는 dynamic)
+    // (줄기만 베이스에 그린다)
+    drawTreeShade(c, 30, 72, 13, p, season);
+    drawTreeShade(c, 162, 71, 10, p, season);
+    drawWillowTrunk(c, 30, 72, 62, p, season);
+    // 먼 기슭 나무 줄 (작은 덩어리)
+    for(i = 0; i < 22; i++){
+      var tx3 = 2 + i*9, tr3 = 2 + (i % 3);
+      var ty3 = 44;
+      if(season === 3){
+        px(c, tx3, ty3 - tr3 - 1, 1, tr3 + 1, mix(p.trunk2, p.white, 0.3), 0.7);
+        px(c, tx3 - 1, ty3 - tr3 - 2, 3, 1, p.white, 0.75);
+      }else{
+        disc(c, tx3, ty3 - tr3, tr3, mix(s.leaf2, p.amb, p.ambAmt), 0.85);
+        px(c, tx3 - 1, ty3 - tr3 - 1, 2, 1, mix(s.leaf3, p.white, 0.25), 0.5);
+      }
+    }
+  }
+
+  function drawRiverDynamic(c, p, t, season){
+    var s = SEASONS[season], i, x, y;
+    // 물 반짝임 (윤슬)
+    for(i = 0; i < 40; i++){
+      var wy = 45 + (i*7) % 20;
+      var wx = (hash(i*3.3)*W + t*(5 + (i%5)*2)) % W;
+      var wide = 1 + (i % 4);
+      var a = 0.35 + 0.45*Math.abs(Math.sin(t*2 + i*0.7));
+      px(c, wx, wy, wide+1, 1, mix(p.sparkle, p.water[1], 0.2), a);
+    }
+    // 다리 반사
+    for(i = 0; i < 16; i++){
+      var ryy = 45 + (i*5) % 20;
+      var wob = Math.round(Math.sin(t*1.6 + i)*2);
+      px(c, wob + 4 + i*11, ryy, 4, 1, mix(p.bridge, p.water[1], 0.35), 0.35);
+    }
+    // 물결 라인
+    for(i = 0; i < 8; i++){
+      var y4 = 46 + i*2;
+      var x4 = ((t*(3 + i*0.6) + i*37) % (W + 40)) - 20;
+      px(c, x4, y4, 8 + (i%4)*4, 1, mix(p.water[1], p.white, 0.5), 0.18);
+    }
+
+    // 나무 캐노피 (스웨이)
+    var sway = Math.sin(t*0.9);
+    drawTree(c, 30, 72, 13, p, season, Math.sin(t*0.8), 1);
+    drawTree(c, 162, 71, 10, p, season, Math.sin(t*0.8 + 1.2), 2);
+    drawTree(c, 186, 69, 7, p, season, Math.sin(t*0.9 + 2.1), 3);
+    // 버드나무 늘어진 가지
+    drawWillowStrands(c, 30, 72, 62, p, t, season);
+    // 먼 나무 흔들림 (작은 점)
+    for(i = 0; i < 12; i++){
+      var tx4 = 4 + i*16;
+      if(season === 3) continue;
+      px(c, tx4 + Math.round(Math.sin(t + i)*1), 56, 1, 1, mix(s.leaf3, p.white, 0.2), 0.6);
+    }
+
+    // 사람들 (각기 다른 속도)
+    var p1 = 120 + ((t*7) % (W + 60)) - 30;                // 걷는 사람 (앞) → 오른쪽
+    px(c, p1 - 6, 92, 12, 1, dark(p.waterDeep, 0.8), 0.25);
+    personSprite(c, p1, 92, Math.floor(t*1.6) % 4, { h:'#241a2e', f:'#f6cda6', c:'#ff5f8f', l:'#2b2b3a', s:'#1a1a28' }, false, 2);
+    var p2 = W - ((t*4.6 + 150) % (W + 60));                // 아주머니 ← 왼쪽
+    px(c, p2 - 3, 87, 6, 1, dark(p.waterDeep, 0.8), 0.2);
+    personSprite(c, p2, 87, Math.floor(t*1.1 + 2) % 4, { h:'#4a3b3b', f:'#f0c49c', c:'#4a9fe0', l:'#3b3b52', s:'#22222e' }, true, 1);
+    var p3 = 40 + ((t*9.5) % (W + 50));                    // 뛰는 아이
+    px(c, p3 - 3, 94, 6, 1, dark(p.waterDeep, 0.8), 0.2);
+    personSprite(c, p3, 94 - Math.round(Math.abs(Math.sin(t*3.2))*2), Math.floor(t*2.6) % 4, { h:'#3a2a2a', f:'#ffd9b0', c:'#ffd166', l:'#5a4a7a', s:'#3a2a3a' }, false, 1);
+    // 풍선
+    px(c, p3 + 4, 94 - 26 + Math.round(Math.sin(t*2)*1), 1, 9, '#e8e8f0', 0.85);
+    disc(c, p3 + 5, 94 - 28 + Math.round(Math.sin(t*2)*1), 2, '#ff5f8f');
+    px(c, p3 + 4, 94 - 30 + Math.round(Math.sin(t*2)*1), 1, 1, '#ffffff', 0.8);
+    // 강아지 (사람보다 빠르게, 꼬리 흔들)
+    var d1 = ((t*13 + 60) % (W + 70)) - 20;
+    drawDog(c, d1, 96, t*2.4, p, { fur: '#e8b57a', s: 1.7, dir: 1, collar: '#ff5f8f' });
+    // 자전거 (빠르게 지나감)
+    var b1 = ((t*28 + 90) % (W + 100)) - 34;
+    drawBike(c, b1, 90, t*10, p, { col: '#ff5f8f', rider: '#3b6fd0', dir: 1, helmet: '#ffd166', big: 1 });
+
+    // 날리는 꽃잎 / 낙엽 / 눈
+    var N = season === 3 ? 70 : 34;
+    for(i = 0; i < N; i++){
+      var fy = (hash(i*7.7)*H + t*(season === 3 ? 12 : 16 + (i%4)*4)) % (H + 10) - 5;
+      var fx = (hash(i*3.1)*W + Math.sin(t*1.4 + i*0.9)*(season === 3 ? 4 : 9) + t*(season === 3 ? 2 : 6)) % (W + 20) - 10;
+      var col;
+      if(season === 0) col = i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? s.petal : s.leaf3);
+      else if(season === 1) col = i % 4 === 0 ? '#eaffbe' : '#b6ffcf';
+      else if(season === 2) col = i % 3 === 0 ? '#ffd166' : (i % 3 === 1 ? '#ff8a4d' : '#e0612c');
+      else col = i % 4 === 0 ? '#ffffff' : '#dceaff';
+      var sz = season === 3 ? (i % 5 === 0 ? 2 : 1) : (i % 6 === 0 ? 2 : 1);
+      px(c, fx, fy, sz, sz, col, 0.75 + 0.25*Math.sin(t*3 + i));
+      if(season !== 3 && i % 7 === 0) px(c, fx+1, fy+1, 1, 1, dark(col, 0.85), 0.5);
+    }
+
+    // 구름 (천천히)
+    for(i = 0; i < 3; i++){
+      var cx3 = ((i*70 + t*(2.5 + i*0.7)) % (W + 80)) - 40;
+      var cy3 = 6 + i*7;
+      var cw3 = 22 + i*6;
+      px(c, cx3+2, cy3+4, cw3-4, 2, p.cloud2, 0.55);
+      px(c, cx3+5, cy3+2, cw3-12, 3, p.cloud, 0.75);
+      px(c, cx3+10, cy3+1, cw3-22, 2, p.cloud, 0.75);
+      px(c, cx3+8, cy3+5, cw3-18, 1, mix(p.cloud2, p.white, 0.4), 0.6);
+    }
+    // 새 두 마리
+    for(i = 0; i < 3; i++){
+      var bx2 = ((t*9 + i*40) % (W + 40)) - 20;
+      var by2 = 12 + i*4 + Math.round(Math.sin(t*3 + i)*2);
+      var wf = Math.sin(t*8 + i) > 0 ? 1 : -1;
+      px(c, bx2, by2, 1, 1, '#2b2b3a', 0.55);
+      px(c, bx2-1, by2-wf, 1, 1, '#2b2b3a', 0.55);
+      px(c, bx2+1, by2+wf, 1, 1, '#2b2b3a', 0.55);
+    }
+
+    // 여름 햇살 반짝 / 겨울 눈보라 밝기
+    if(season === 1){
+      for(i = 0; i < 16; i++){
+        var dx2 = (i*23 + Math.round(Math.sin(t*2+i)*3)) % W;
+        var dy2 = 72 + (i*7) % 20;
+        px(c, dx2, dy2, 2, 1, '#fffbe0', 0.20 + 0.15*Math.sin(t*3+i));
+      }
+    }
+    // 가로등 불빛
+    for(i = 0; i < 2; i++){
+      var lx3 = 52 + i*88;
+      px(c, lx3-1, 51, 4, 2, mix(p.sunGlow, p.white, 0.5), 0.7);
+      neonGlow(c, lx3-1, 50, 5, 3, p.sunGlow, 0.25 + 0.12*Math.sin(t*2 + i));
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     03 · 물방울의 방
+     ══════════════════════════════════════════════════════════ */
+  var roomStars = [], roomMotes = [];
+  (function initRoom(){
+    for(var i = 0; i < 30; i++) roomStars.push({ x: 100 + Math.random()*62, y: 12 + Math.random()*30, ph: Math.random()*6.28, r: Math.random() < 0.18 ? 2 : 1 });
+    for(var k = 0; k < 30; k++) roomMotes.push({ x: 14 + Math.random()*120, y: 14 + Math.random()*48, ph: Math.random()*6.28 });
+  })();
+
+  function drawRoomBase(c, p, lampOn){
+    var i, x, y;
+    /* ── 벽 ── */
+    vGrad(c, 0, 0, W, 60, [p.wall[0], p.wall[1], p.wall[2]], 8);
+    for(x = 4; x < W; x += 9) dither(c, x, 2, 1, 56, p.wall[2], 5, 0.14);
+    // 걸레받이 / 몰딩
+    px(c, 0, 54, W, 2, mix(p.wall[2], p.white, 0.12), 0.5);
+    px(c, 0, 56, W, 4, mix(p.wall[1], p.white, 0.08), 0.85);
+    px(c, 0, 59, W, 1, dark(p.wall[0], 0.6));
+
+    /* ── 창문 ── */
+    var wx = 96, wy = 6, ww = 72, wh = 48;
+    // 창밖 하늘
+    px(c, wx, wy, ww, wh, p.sky[0]);
+    vGrad(c, wx, wy, ww, wh, [p.sky[0], p.sky[1], mix(p.sky[1], p.city, 0.18)], 8);
+    // 달
+    disc(c, wx + 36, wy + 11, 9, mix(p.moon, p.sky[1], 0.6), 0.24);
+    disc(c, wx + 36, wy + 11, 5, p.moon, 0.95);
+    disc(c, wx + 38, wy + 10, 3, mix(p.sky[1], p.moon, 0.22), 0.45);
+    // 별
+    for(i = 0; i < roomStars.length; i++){
+      var st = roomStars[i];
+      px(c, st.x, st.y, st.r, st.r, p.star, 0.5 + 0.4*hash(i*5.1));
+    }
+    // 창밖 도시 (아래쪽 실루엣 + 불빛)
+    for(i = 0; i < 15; i++){
+      var bx = wx + 2 + i*5;
+      var bh2 = 3 + (i*7) % 9;
+      px(c, bx, wy + wh - bh2, 4, bh2, dark(p.sky[1], 0.55), 0.9);
+      if(i % 2 === 0) px(c, bx + 1, wy + wh - bh2 + 1, 1, 1, p.city, 0.85);
+      else px(c, bx + 2, wy + wh - bh2 + 2, 1, 1, p.city2, 0.7);
+    }
+    // 창틀 (테두리만)
+    px(c, wx-2, wy-2, ww+4, 2, p.frame);
+    px(c, wx-2, wy+wh, ww+4, 2, p.frame);
+    px(c, wx-2, wy, 2, wh, p.frame);
+    px(c, wx+ww, wy, 2, wh, p.frame);
+    px(c, wx-3, wy-3, ww+6, 1, mix(p.frame, p.white, 0.35));
+    px(c, wx-3, wy+wh+2, ww+6, 1, mix(p.frame, p.white, 0.2));
+    for(i = 1; i < 3; i++) px(c, wx + Math.round(ww*i/3), wy, 2, wh, p.frame);
+    px(c, wx, wy + Math.round(wh/2), ww, 2, p.frame);
+    px(c, wx, wy, ww, 1, mix(p.frame, p.white, 0.3));
+    // 창턱
+    px(c, wx-6, wy+wh+3, ww+12, 3, mix(p.frame, p.white, 0.18));
+    px(c, wx-6, wy+wh+3, ww+12, 1, lite(p.frame, 0.45));
+    // 창턱 위 화분
+    px(c, wx+4, wy+wh-1, 9, 6, p.pot);
+    px(c, wx+4, wy+wh-1, 9, 1, lite(p.pot, 0.4));
+    px(c, wx+5, wy+wh, 7, 4, dark(p.pot, 0.8));
+    for(i = 0; i < 4; i++){
+      px(c, wx+5+i*2, wy+wh-6-(i%3), 2, 5, p.plant, 0.95);
+      px(c, wx+5+i*2-1, wy+wh-7-(i%3), 3, 1, p.plant2, 0.85);
+    }
+    // 창문 위 커튼 봉 + 커튼
+    px(c, wx-14, wy-6, ww+28, 1, mix(p.frame, p.white, 0.3));
+    disc(c, wx-14, wy-6, 2, mix(p.frame, p.white, 0.35));
+    disc(c, wx+ww+14, wy-6, 2, mix(p.frame, p.white, 0.35));
+    for(i = 0; i < 5; i++){
+      var cxL = wx - 12 + i*3;
+      px(c, cxL, wy-6, 2, wh + 10 - (i%2)*2, mix(p.wall[2], p.white, 0.22), 0.85);
+      px(c, cxL, wy-6, 1, wh + 10 - (i%2)*2, mix(p.wall[1], p.white, 0.1), 0.6);
+    }
+    for(i = 0; i < 5; i++){
+      var cxR = wx + ww + 2 + i*3;
+      px(c, cxR, wy-6, 2, wh + 10 - ((i+1)%2)*2, mix(p.wall[2], p.white, 0.22), 0.85);
+      px(c, cxR, wy-6, 1, wh + 10 - ((i+1)%2)*2, mix(p.wall[1], p.white, 0.1), 0.6);
+    }
+
+    /* ── 액자 ── */
+    px(c, 50, 10, 22, 16, p.frame);
+    px(c, 52, 12, 18, 12, mix(p.sky[1], p.white, 0.12));
+    disc(c, 66, 16, 2, p.moon, 0.9);
+    px(c, 52, 20, 18, 4, mix(p.plant2, p.sky[1], 0.45), 0.9);
+    px(c, 52, 22, 18, 2, mix(p.plant, p.sky[1], 0.5), 0.8);
+
+    /* ── 벽 선반 + 책 ── */
+    px(c, 8, 30, 34, 2, mix(p.frame, p.white, 0.25));
+    px(c, 8, 32, 2, 3, p.frame);
+    px(c, 40, 32, 2, 3, p.frame);
+    for(i = 0; i < 7; i++){
+      var bw = 3 + (i % 2), bh = 7 + (i % 3);
+      px(c, 11 + i*4, 30 - bh, bw, bh, p.book[i % p.book.length]);
+      px(c, 11 + i*4, 30 - bh, bw, 1, lite(p.book[i % p.book.length], 0.4));
+      px(c, 11 + i*4, 30 - bh + 2, bw, 1, dark(p.book[i % p.book.length], 0.75), 0.8);
+    }
+    // 선반 위 작은 화분
+    px(c, 38, 26, 5, 4, p.pot);
+    px(c, 39, 23, 3, 3, p.plant);
+    px(c, 38, 22, 2, 2, p.plant2);
+
+    /* ── 책상 ── */
+    var dTop = 58, dThick = 3;
+    px(c, 4, dTop, 132, dThick, p.deskTop);
+    px(c, 4, dTop, 132, 1, lite(p.deskTop, 0.35));
+    px(c, 4, dTop + dThick - 1, 132, 1, dark(p.deskTop, 0.6));
+    // 다리
+    px(c, 10, dTop + dThick, 3, 16, p.leg);
+    px(c, 126, dTop + dThick, 3, 16, p.leg);
+    // 서랍장 (왼쪽)
+    px(c, 16, dTop + dThick, 32, 16, p.desk);
+    px(c, 17, dTop + dThick + 2, 30, 5, dark(p.desk, 1.25), 0.9);
+    px(c, 17, dTop + dThick + 9, 30, 5, dark(p.desk, 1.25), 0.9);
+    px(c, 29, dTop + dThick + 4, 7, 1, lite(p.desk, 0.45));
+    px(c, 29, dTop + dThick + 11, 7, 1, lite(p.desk, 0.45));
+
+    /* ── 스탠드 램프 (왼쪽) ── */
+    var lx = 18;
+    px(c, lx, 40, 2, 18, dark(p.ink, 0.55));
+    px(c, lx - 1, 57, 7, 2, dark(p.ink, 0.45));
+    px(c, lx + 1, 40, 7, 1, dark(p.ink, 0.45));
+    // 갓 (사다리꼴)
+    for(i = 0; i < 8; i++){
+      var w2 = 6 + i;
+      px(c, lx + 6 - w2/2, 33 + i, w2, 1, lampOn ? (i < 2 ? lite(p.lamp, 0.3) : (i % 2 ? p.lamp : p.lampShade)) : dark(p.lampShade, 0.35));
+    }
+    px(c, lx + 3, 32, 6, 1, dark(p.lampShade, 0.6));
+    if(lampOn){
+      px(c, lx + 4, 40, 4, 1, lite(p.lamp, 0.6));
+      px(c, lx + 3, 41, 6, 1, p.lampGlow, 0.8);
+    }
+
+    /* ── 모니터 ── */
+    var mx = 40, my = 30, mw = 40, mh = 24;
+    px(c, mx, my, mw, mh, dark(p.ink, 0.75));
+    px(c, mx + 1, my + 1, mw - 2, mh - 2, p.screenDark);
+    // 화면: 코드 라인 + 미니 그래프
+    for(i = 0; i < 7; i++){
+      var lw = 5 + (i*9) % 20;
+      px(c, mx + 4, my + 4 + i*2.6, lw, 1, mix(p.screen, p.screenDark, i % 3 ? 0.45 : 0.2), 0.9);
+    }
+    px(c, mx + 4, my + mh - 8, 9, 5, p.screen, 0.5);
+    px(c, mx + 15, my + mh - 8, 7, 5, p.screenGlow, 0.45);
+    px(c, mx + 24, my + mh - 10, 3, 7, p.screen, 0.35);
+    px(c, mx + 29, my + mh - 8, 6, 5, mix(p.screen, p.white, 0.3), 0.3);
+    // 스탠드
+    px(c, mx + mw/2 - 2, my + mh, 6, 5, dark(p.ink, 0.7));
+    px(c, mx + mw/2 - 8, my + mh + 5, 17, 2, dark(p.ink, 0.6));
+    // 키보드
+    px(c, mx + 2, 61, 26, 2, dark(p.ink, 0.55));
+    px(c, mx + 3, 61, 24, 1, mix(p.ink, p.white, 0.18), 0.6);
+
+    /* ── 커피잔 ── */
+    px(c, 98, 52, 8, 7, p.white, 0.95);
+    px(c, 98, 52, 8, 1, lite(p.white, 0.5));
+    px(c, 99, 53, 6, 1, mix(p.book[0], '#6a3a2a', 0.55));
+    px(c, 106, 54, 2, 3, p.white, 0.9);
+    px(c, 98, 58, 8, 1, dark(p.white, 0.75));
+
+    /* ── 책 더미 + 연필꽂이 ── */
+    px(c, 110, 56, 12, 2, p.book[1]);
+    px(c, 111, 54, 10, 2, p.book[2]);
+    px(c, 110, 52, 11, 2, p.book[3]);
+    px(c, 114, 48, 6, 2, p.book[0]);
+    px(c, 114, 48, 6, 1, lite(p.book[0], 0.35));
+    px(c, 123, 50, 4, 8, p.book[2]);
+    px(c, 124, 47, 1, 3, p.book[0]);
+    px(c, 125, 46, 1, 4, p.book[3]);
+
+    /* ── 바닥 ── */
+    px(c, 0, 60, W, H - 60, p.floor[0]);
+    for(y = 63; y < H; y += 6){
+      px(c, 0, y, W, 1, p.floor[1], 0.9);
+      for(x = (y % 12) ? 4 : 14; x < W; x += 22) px(c, x, y, 1, 6, dark(p.floor[0], 0.85), 0.8);
+    }
+    px(c, 0, 60, W, 1, dark(p.floor[0], 0.65));
+
+    /* ── 러그 ── */
+    var rx = 34, ry = 78, rw = 96, rh = 18;
+    px(c, rx + 4, ry, rw - 8, rh, p.rug, 0.95);
+    for(i = 0; i < 4; i++) px(c, rx + 2 + i, ry + 2 + i, rw - 4 - i*2, 1, p.rug, 0.95);
+    for(i = 0; i < 4; i++) px(c, rx + 2 + i, ry + rh - 2 - i, rw - 4 - i*2, 1, p.rug, 0.95);
+    px(c, rx + 8, ry + 4, rw - 16, rh - 8, p.rug2, 0.85);
+    for(i = 0; i < 7; i++) px(c, rx + 12 + i*12, ry + 7, 5, 4, mix(p.rug, p.rug2, 0.5), 0.7);
+    // 술
+    for(i = 0; i < 12; i++) px(c, rx + 4 + i*8, ry + rh, 1, 2, mix(p.rug, p.white, 0.3), 0.6);
+  }
+
+  function drawDropletChar(c, cx, baseY, t, p){
+    var bob = Math.round(Math.sin(t*1.4)*1.6);
+    var sway = Math.round(Math.sin(t*0.8)*0.9);
+    var w = 8, h = 22;
+    var x = cx + sway, by = baseY + bob;
+    // 그림자
+    px(c, x - w - 1, baseY + 1, w*2 + 2, 2, p.ink, 0.25);
+    // 몸통
+    for(var i = 0; i < h; i++){
+      var f = i/h;
+      var ww = Math.round(w * Math.sqrt(Math.max(0, 1 - Math.pow(1 - f*1.02, 2))));
+      if(ww <= 0) continue;
+      px(c, x - ww, by - h + i, ww*2, 1, p.body);
+    }
+    // 명암
+    for(var j = 0; j < h; j++){
+      var f2 = j/h;
+      var ww2 = Math.round(w * Math.sqrt(Math.max(0, 1 - Math.pow(1 - f2*1.02, 2))));
+      if(ww2 <= 1) continue;
+      px(c, x - ww2, by - h + j, Math.max(1, Math.round(ww2*0.3)), 1, lite(p.body, 0.45), 0.55);
+      px(c, x + Math.round(ww2*0.5), by - h + j, Math.max(1, Math.round(ww2*0.45)), 1, p.bodyShade, 0.8);
+    }
+    // 하이라이트
+    px(c, x - 5, by - h + 6, 2, 4, p.bodyHi, 0.95);
+    px(c, x - 4, by - h + 4, 1, 2, p.white, 0.85);
+    // 눈 (깜빡)
+    var blink = (t % 3.6) < 0.16;
+    var eyeY = by - h + 12;
+    if(blink){
+      px(c, x-4, eyeY+1, 3, 1, p.ink);
+      px(c, x+2, eyeY+1, 3, 1, p.ink);
+    }else{
+      px(c, x-4, eyeY, 3, 3, p.ink);
+      px(c, x+2, eyeY, 3, 3, p.ink);
+      px(c, x-4, eyeY, 1, 1, p.white, 0.95);
+      px(c, x+2, eyeY, 1, 1, p.white, 0.95);
+    }
+    // 입
+    px(c, x-1, eyeY+5, 3, 1, p.ink, 0.85);
+    px(c, x, eyeY+6, 2, 1, p.ink, 0.5);
+    // 볼
+    px(c, x-7, eyeY+4, 2, 1, mix(p.bodyShade, p.book[0], 0.45), 0.6);
+    px(c, x+5, eyeY+4, 2, 1, mix(p.bodyShade, p.book[0], 0.45), 0.6);
+  }
+
+  function drawRoomDynamic(c, p, t, lampOn){
+    var i;
+    /* 창밖 별 반짝 */
+    for(i = 0; i < roomStars.length; i++){
+      var st = roomStars[i];
+      var a = 0.35 + 0.5*Math.abs(Math.sin(t*1.4 + st.ph));
+      px(c, st.x, st.y, st.r, st.r, p.star, a);
+      if(st.r > 1) px(c, st.x, st.y, 1, 1, p.white, Math.min(1, a*1.2));
+    }
+    /* 유성 */
+    var mt = (t % 9)/9;
+    if(mt < 0.22){
+      var k = mt/0.22;
+      var mx2 = 154 - k*34, my2 = 12 + k*14;
+      for(var j = 0; j < 9; j++){
+        px(c, mx2 + j*1.5, my2 - j*0.6, 1, 1, p.white, (1 - j/9)*(1-k)*0.9);
+      }
+      px(c, mx2, my2, 2, 1, p.white, 1 - k);
+    }
+    /* 도시 불빛 깜빡 */
+    for(i = 0; i < 7; i++){
+      var bx = 99 + (i*9) % 66;
+      px(c, bx, 50 - (i%2), 1, 1, i % 2 ? p.city : p.city2, 0.45 + 0.4*Math.sin(t*1.8 + i));
+    }
+    /* 램프 빛 */
+    if(lampOn){
+      var fl = 0.86 + 0.14*Math.sin(t*4.7)*Math.sin(t*1.9);
+      for(i = 0; i < 22; i++){
+        var w3 = 9 + i*2;
+        px(c, 21 - w3/2, 41 + i, w3, 1, p.lampGlow, 0.04 + 0.08*(1 - i/22)*fl);
+      }
+      // 책상 위 빛 웅덩이
+      for(i = 0; i < 8; i++) px(c, 8 + i*2, 57 + i*0.5, 36 - i*3, 1, p.lampGlow, 0.12*fl);
+      neonGlow(c, 12, 32, 15, 9, p.lampGlow, 0.4*fl);
+    }else{
+      // 달빛 (창가 → 방 안으로)
+      for(i = 0; i < 26; i++){
+        px(c, 92 + i*2, 54 + i, 34 - i, 1, mix(p.sky[0], p.white, 0.4), 0.05);
+      }
+      neonGlow(c, 96, 6, 72, 48, p.star, 0.08);
+    }
+    /* 모니터 화면 반짝 + 스크롤 */
+    px(c, 48, 34 + Math.round((t*7) % 16), 32, 1, p.screen, 0.10);
+    neonGlow(c, 46, 32, 36, 20, p.screen, 0.18);
+    /* 커피 연기 */
+    for(i = 0; i < 5; i++){
+      var ph = ((t*0.36 + i*0.2) % 1);
+      var sx5 = 102 + Math.round(Math.sin(ph*6.28 + i)*2.4);
+      var sy5 = 50 - Math.round(ph*14);
+      px(c, sx5, sy5, 1, 2, p.steam, 0.5*(1 - ph));
+      if(i % 2) px(c, sx5+1, sy5-1, 1, 1, p.steam, 0.3*(1-ph));
+    }
+    /* 먼지 (빛줄기) */
+    for(i = 0; i < roomMotes.length; i++){
+      var mt2 = roomMotes[i];
+      var yy = mt2.y + Math.sin(t*0.5 + mt2.ph)*3;
+      var xx = mt2.x + Math.cos(t*0.35 + mt2.ph)*2 + ((t*0.7) % 8);
+      if(lampOn && xx < 40) px(c, xx, yy, 1, 1, p.lamp, 0.3 + 0.3*Math.abs(Math.sin(t + mt2.ph)));
+      else px(c, xx, yy, 1, 1, p.white, 0.08 + 0.12*Math.abs(Math.sin(t*0.8 + mt2.ph)));
+    }
+    /* 물방울 캐릭터 */
+    drawDropletChar(c, 88, 58, t, p);
+    /* 떠오르는 기포 */
+    for(i = 0; i < 5; i++){
+      var ph2 = ((t*0.35 + i*0.2) % 1);
+      var bx4 = 88 + Math.sin(ph2*6.28 + i)*8;
+      var by4 = 54 - ph2*28;
+      var rr4 = ph2 > 0.6 ? 1 : 2;
+      disc(c, bx4, by4, rr4, mix(p.body, p.white, 0.45), 0.5*(1-ph2));
+    }
+    /* 고양이 (러그 위) */
+    var catY = 88;
+    px(c, 96, catY, 13, 4, mix(p.ink, p.rug2, 0.4));
+    px(c, 94, catY-2, 4, 4, mix(p.ink, p.rug2, 0.4));
+    px(c, 95, catY-3, 1, 1, mix(p.ink, p.rug2, 0.4));
+    px(c, 97, catY-3, 1, 1, mix(p.ink, p.rug2, 0.4));
+    for(i = 0; i < 6; i++){
+      px(c, 109 + i*0.9, catY - 1 + Math.round(Math.sin(t*1.3 + i*0.5)*2), 1, 1, mix(p.ink, p.rug2, 0.4));
+    }
+    if(Math.sin(t*1.5) > 0) px(c, 100, catY-1, 6, 1, mix(p.ink, p.rug2, 0.55), 0.7);
+    /* 창문 유리에 비친 실내 (아주 옅게) */
+    px(c, 100, 40, 60, 12, p.lampGlow, lampOn ? 0.035 : 0.015);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     샘플 정의 · 컨트롤
+     ══════════════════════════════════════════════════════════ */
+  function drawRain(c, p, t, st){
+    RAMP = p.ramp || null;
+    var snow = st.scene === 1;
+    var b = getBase('rain|' + p.id + '|' + snow, p, drawRainBase, snow);
+    c.clearRect(0, 0, W, H);
+    c.drawImage(b, 0, 0);
+    drawRainDynamic(c, p, t, snow);
+    bloom(c, 0.26);
+    RAMP = null;
+  }
+  function drawRiver(c, p, t, st){
+    RAMP = p.ramp || null;
+    SEASON = st.scene;
+    var b = getBase('river|' + p.id + '|' + SEASON, p, drawRiverBase, SEASON);
+    c.clearRect(0, 0, W, H);
+    c.drawImage(b, 0, 0);
+    drawRiverDynamic(c, p, t, SEASON);
+    bloom(c, 0.18);
+    RAMP = null;
+  }
+  function drawRoom(c, p, t, st){
+    RAMP = p.ramp || null;
+    var lampOn = st.scene === 0;
+    var b = getBase('room|' + p.id + '|' + lampOn, p, drawRoomBase, lampOn);
+    c.clearRect(0, 0, W, H);
+    c.drawImage(b, 0, 0);
+    drawRoomDynamic(c, p, t, lampOn);
+    bloom(c, 0.24);
+    RAMP = null;
   }
 
   var samples = [
-    { cv: document.getElementById('cvRain'), draw: sceneRain, st: { scene:0, pal:'midnight', speed:1 }, t:0 },
-    { cv: document.getElementById('cvHill'), draw: sceneHill, st: { scene:2, pal:'dawn', speed:1 }, t:0 },
-    { cv: document.getElementById('cvRoom'), draw: sceneRoom, st: { scene:0, pal:'midnight', speed:1 }, t:0 }
+    { cv: document.getElementById('cvRain'), draw: drawRain, pal: PALS.rain, st: { scene:0, pal:'neon', speed:1 }, t:0 },
+    { cv: document.getElementById('cvRiver'), draw: drawRiver, pal: PALS.river, st: { scene:0, pal:'dawn', speed:1 }, t:0 },
+    { cv: document.getElementById('cvRoom'), draw: drawRoom, pal: PALS.room, st: { scene:0, pal:'midnight', speed:1 }, t:0 }
   ];
 
   var live = [];
-  for(var si=0; si<samples.length; si++){
+  for(var si = 0; si < samples.length; si++){
     var s = samples[si];
     if(!s.cv) continue;
     s.ctx = s.cv.getContext('2d');
     if(s.ctx) s.ctx.imageSmoothingEnabled = false;
     live.push(s);
   }
+  function curPal(s){ return s.pal[s.st.pal] || s.pal[Object.keys(s.pal)[0]]; }
   function render(s){
     if(!s.ctx) return;
-    s.draw(s.ctx, PAL[s.st.pal] || PAL.midnight, s.t, s.st.scene);
+    s.draw(s.ctx, curPal(s), s.t, s.st);
   }
 
   var items = sec.querySelectorAll('.px-item');
-  for(var ii=0; ii<items.length; ii++){
+  for(var ii = 0; ii < items.length; ii++){
     (function(item, idx){
       var sm = samples[idx];
       if(!sm) return;
       var chips = item.querySelectorAll('.chip');
-      for(var k=0;k<chips.length;k++){
+      for(var k = 0; k < chips.length; k++){
         (function(chip){
           chip.addEventListener('click', function(){
             var set = chip.getAttribute('data-set'), val = chip.getAttribute('data-val');
             var group = item.querySelectorAll('.chip[data-set="' + set + '"]');
-            for(var g=0; g<group.length; g++) group[g].setAttribute('aria-pressed', group[g] === chip ? 'true' : 'false');
+            for(var g = 0; g < group.length; g++) group[g].setAttribute('aria-pressed', group[g] === chip ? 'true' : 'false');
             if(set === 'scene') sm.st.scene = parseInt(val, 10) || 0;
             else if(set === 'pal') sm.st.pal = val;
             else if(set === 'speed') sm.st.speed = parseFloat(val) || 1;
@@ -1135,21 +2585,29 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
     })(items[ii], ii);
   }
 
+  window.__px = { samples: samples, render: render, PAL: PALS, SEASONS: SEASONS };
+
   if(reduce){
-    for(var rj=0; rj<live.length; rj++) render(live[rj]);
+    for(var rj = 0; rj < live.length; rj++) render(live[rj]);
     return;
   }
 
-  var last = 0, running = true, started = false;
+  var last = 0, running = true, started = false, acc = 0;
   function tick(now){
     if(!running) return;
     if(!last) last = now;
     var dt = (now - last) / 1000;
     last = now;
-    if(dt > 0.08) dt = 0.08;
-    for(var i=0;i<live.length;i++){
-      live[i].t += dt * live[i].st.speed;
-      render(live[i]);
+    if(dt > 0.1) dt = 0.1;
+    acc += dt;
+    // 픽셀 루프 느낌으로 30fps 고정
+    if(acc >= 0.0333){
+      var step = Math.min(acc, 0.1);
+      acc = 0;
+      for(var i = 0; i < live.length; i++){
+        live[i].t += step * live[i].st.speed;
+        render(live[i]);
+      }
     }
     requestAnimationFrame(tick);
   }
@@ -1158,7 +2616,7 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
 
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
-      for(var i=0;i<entries.length;i++){
+      for(var i = 0; i < entries.length; i++){
         if(entries[i].isIntersecting) start(); else stop();
       }
     }, { threshold: 0.05 });
