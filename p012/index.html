@@ -68,7 +68,11 @@
 
   /* ⚡ */
   .quick-wrap{padding:16px 0 0}
-  .quick{background:var(--ink); color:#fff; border-radius:var(--r-lg); padding:clamp(18px,2.6vw,26px) clamp(18px,3vw,30px); display:flex; align-items:center; justify-content:space-between; gap:18px}
+  .quick{background:var(--ink); color:#fff; border-radius:var(--r-lg); padding:clamp(18px,2.6vw,26px) clamp(18px,3vw,30px)}
+  .quick-row{display:flex; align-items:center; justify-content:space-between; gap:18px}
+  .quick-prev{margin:15px 0 0; padding:13px 15px 14px; border-radius:14px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13)}
+  .quick-prev span{display:block; font-size:10.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:7px}
+  .quick-prev p{margin:0; font-size:clamp(13px,1.15vw,14px); line-height:1.6; color:#fff}
   .quick-title{font-size:clamp(19px,2.4vw,24px); font-weight:700; letter-spacing:-0.03em; margin:0 0 5px; line-height:1.25}
   .quick p{margin:0; font-size:clamp(13.5px,1.1vw,14.5px); line-height:1.55; color:rgba(255,255,255,.72)}
   .quick-btn{appearance:none; border:0; cursor:pointer; flex:0 0 auto; font:inherit; font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); background:#fff; border-radius:999px; padding:14px 22px; transition:transform .15s, background .15s, color .15s; white-space:nowrap}
@@ -398,7 +402,9 @@
     .eyebrow{font-size:10.5px}
     .hero p.lead{font-size:13.5px; line-height:1.58}
     .hello-card{border-radius:22px}
-    .quick{border-radius:22px; flex-direction:column; align-items:stretch; gap:12px}
+    .quick{border-radius:22px}
+    .quick-row{flex-direction:column; align-items:stretch; gap:12px}
+    .quick-prev{padding:12px 13px 13px}
     .quick-btn{width:100%; text-align:center; padding:13px 18px}
     .steps li{grid-template-columns:30px 1fr; gap:11px}
     .tbl{font-size:14.5px}
@@ -440,7 +446,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <div class="brandbar">@unprompted.note <span>· 생존치트키 #012</span></div>
+    <div class="brandbar">@unprompted.note <span>· AI × 디자인 × 생각 #012</span></div>
   </div>
 </header>
 
@@ -476,13 +482,19 @@
 <div class="quick-wrap" id="quick">
   <div class="wrap">
     <div class="quick">
-      <div>
-        <h2 class="quick-title">⚡️ 바로 복붙 프롬프트</h2>
-        <p>체크박스부터 새로 그리지 마세요. 40년 동안 검증된 모양 중에서 고르게 하는 한 문장입니다.</p>
+      <div class="quick-row">
+        <div>
+          <h2 class="quick-title">⚡️ 바로 복붙 프롬프트</h2>
+          <p>체크박스부터 새로 그리지 마세요. 40년 동안 쓰인 모양 중에서 고르게 하는 한 문장입니다.</p>
+        </div>
+        <button class="quick-btn" data-copy="q1">프롬프트 복사하기</button>
       </div>
-      <button class="quick-btn" data-copy="q1">프롬프트 복사하기</button>
+      <div class="quick-prev">
+        <span>복사되는 문장</span>
+        <p>“너는 내 사이트의 프론트엔드 개발자야. 체크박스와 스위치 모양을 새로 그리지 말고, 1984년부터 지금까지 실제로 쓰인 모양 중에서 내 화면에 맞는 걸 하나만 골라 HTML+CSS로 만들어줘.”</p>
+      </div>
     </div>
-    <p class="quick-note">상황별로 세 갈래로 나눈 버전은 <a href="#use">03 사용</a>에 있어요.</p>
+    <p class="quick-note">이 문장으로 시작하는 프롬프트가 통째로 복사돼요. 상황별로 세 갈래로 나눈 버전은 <a href="#use">03 사용</a>에 있어요.</p>
   </div>
 </div>
 
@@ -622,7 +634,7 @@
           <button class="cbx" type="button" role="switch" aria-checked="false" data-era="shadcn" aria-label="2023 shadcn/ui 체크박스 켜고 끄기">
             <span class="cbx-top"><span class="cbx-year">2023</span><span class="cbx-name">shadcn/ui</span></span>
             <span class="cbx-tile tile-shadcn"><span class="sh" aria-hidden="true"></span><span class="t-lbl l-sh" aria-hidden="true">동의</span></span>
-            <span class="cbx-hint">요즘 웹에서 제일 많이 복사됨</span>
+            <span class="cbx-hint">웹에서 자주 쓰는 기본 모양</span>
           </button>
 
           <button class="cbx" type="button" role="switch" aria-checked="false" data-era="ios26" aria-label="2025 iOS 26 Liquid Glass 설정 스위치 켜고 끄기">
@@ -732,7 +744,7 @@
       <ul class="check" id="check1">
         <li><i class="box"></i><span><b>켠 것과 안 켠 것이 색으로만 구분된다</b><i>→ 모양을 하나 더 넣으세요. 체크, 채움, X 중에 하나. 1984년이 그걸로 해결했습니다.</i></span></li>
         <li><i class="box"></i><span><b>폰에서 누르기가 어렵다</b><i>→ 터치 영역만 44px까지 키우세요. 모양은 16px이어도 됩니다.</i></span></li>
-        <li><i class="box"></i><span><b>글자를 눌러도 안 켜진다</b><i>→ label로 연결하세요. 이거 하나로 클릭 실수가 절반 줄어요.</i></span></li>
+        <li><i class="box"></i><span><b>글자를 눌러도 안 켜진다</b><i>→ label로 연결하세요. 글자와 상자를 한 덩어리로 묶으면 클릭 실수가 크게 줄어요.</i></span></li>
         <li><i class="box"></i><span><b>Tab 키로 못 들어간다</b><i>→ 포커스 링이 없으면 키보드 쓰는 사람은 아예 못 씁니다. 지우지 마세요.</i></span></li>
         <li><i class="box"></i><span><b>켤 때 화면이 덜컥 움직인다</b><i>→ 트랙과 손잡이 크기를 고정하고 transform만 움직이세요.</i></span></li>
         <li><i class="box"></i><span><b>다크 모드에서 체크가 안 보인다</b><i>→ 흰 체크를 고정하지 말고 currentColor나 배경 대비로. 제가 제일 자주 틀리는 부분이에요.</i></span></li>
@@ -796,7 +808,7 @@
           </tr>
           <tr>
             <td><span class="cell-lbl">Bootstrap 4.2.1</span><small>2018 · 커스텀 스위치</small></td>
-            <td>프레임워크가 스위치를 기본 부품으로 넣었습니다. ‘스위치 만드는 CSS 40줄’이 사라진 시점이에요. <span class="now">지금 쓰면 — <b>Bootstrap 프로젝트면 그대로 쓰세요.</b> 새로 만들 이유가 없습니다.</span></td>
+            <td>프레임워크가 스위치를 기본 부품으로 넣었습니다. 직접 짜던 커스텀 스위치 CSS 부담이 줄어든 시점이에요. <span class="now">지금 쓰면 — <b>Bootstrap 프로젝트면 그대로 쓰세요.</b> 새로 만들 이유가 없습니다.</span></td>
           </tr>
           <tr>
             <td><span class="cell-lbl">윈도우 11</span><small>2021 · 알약 전체가 색</small></td>
@@ -808,7 +820,7 @@
           </tr>
           <tr>
             <td><span class="cell-lbl">shadcn/ui Checkbox</span><small>2023 · 16px, 검정 채움</small></td>
-            <td>요즘 웹에서 제일 많이 복사되는 모양입니다. <span class="now">지금 쓰면 — <b>React 프로젝트면 직접 만들지 마세요.</b> 직접 만들면 포커스 링을 꼭 빠뜨립니다.</span></td>
+            <td>웹 프로젝트에서 자주 쓰이는 기본 모양입니다. <span class="now">지금 쓰면 — <b>React 프로젝트면 직접 만들지 마세요.</b> 직접 만들면 포커스 링을 꼭 빠뜨립니다.</span></td>
           </tr>
           <tr>
             <td><span class="cell-lbl">iOS 26 설정 스위치</span><small>2025 · Liquid Glass</small></td>
@@ -1055,8 +1067,8 @@
     <h2>여기까지예요</h2>
     <p>체크박스 하나 고르는 데 40년이 걸렸고, 고르는 기준은 세 줄이면 끝납니다. 저장 버튼이 있는지, 켜짐이 색 말고 모양으로도 보이는지, 폰에서 손가락으로 누를 수 있는지.</p>
     <p>오늘은 지금 만들고 있는 화면에서 <b>체크박스 하나만</b> 골라 바꿔보세요. 열여섯 개 중에 하나면 충분해요.</p>
-    <p>댓글에 <b>[체크박스]</b>를 남기면 이 가이드 링크를 DM으로 보내드려요.</p>
-    <div class="save">🫧 생존치트키와 효율화 시스템은 @unprompted.note에서 계속 올려요</div>
+    <p><b>팔로우한 뒤</b> 댓글에 <b>[체크박스]</b>를 남기면 이 가이드 링크를 DM으로 보내드려요.</p>
+    <div class="save">🫧 AI × 디자인 × 생각, @unprompted.note에서 계속 올려요</div>
   </div>
 </div>
 
