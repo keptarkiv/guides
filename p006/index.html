@@ -486,6 +486,32 @@
     .quick .quick-btn{transition:none}
     .confetti-bit{display:none}
   }
+
+  /* ── 셀프 유지보수 ⚒️ · 원본 릴스 배너 (2026-12-17) ── */
+  .reel-wrap{padding:12px 0 0}
+  .reel-banner{display:flex; align-items:center; gap:9px; min-height:46px; padding:0 15px; border:1px solid rgba(0,113,227,.22); border-radius:14px; background:var(--blue-soft); color:var(--blue); font-size:13.5px; font-weight:600; letter-spacing:-0.01em; line-height:1.4; transition:border-color .15s, transform .15s}
+  .reel-banner:hover{border-color:var(--blue); transform:translateY(-1px)}
+  .reel-banner .rb-ico{font-size:15px; line-height:1}
+  .reel-banner .rb-txt{flex:1 1 auto; min-width:0}
+  .reel-banner .rb-arrow{margin-left:auto; font-weight:500}
+  .sc{display:grid; gap:10px}
+  .sc-item{background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:13px 16px 14px}
+  .sc-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .sc-when{font-size:13.5px; font-weight:600; color:var(--ink); letter-spacing:-0.01em; line-height:1.42}
+  .sc-say{margin:4px 0 0; font-size:15px; line-height:1.62; color:var(--ink-2); font-weight:500}
+  .sc-say .q{color:var(--faint)}
+  .copy.lite{color:var(--ink); background:#fff; border-color:#d8d8de; font-size:12px; padding:6px 12px}
+  .copy.lite:hover{background:var(--soft)}
+  .copy.lite.done{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .lnk{color:var(--blue); font-weight:500; text-decoration:underline; text-underline-offset:2px}
+  .lnk:hover{text-decoration:none}
+  @media (max-width:640px){
+    .sc-item{padding:12px 14px 13px}
+    .sc-say{font-size:14.5px}
+  }
+  @media (max-width:430px){
+    .copy.lite{min-height:44px; padding:0 14px}
+  }
 </style>
 </head>
 <body>
@@ -518,11 +544,17 @@
     <div class="hello-card">
       <p><b>안녕하세요, @unprompted.note입니다.</b> 릴스에서 보신 애플 디자인 스킬 3가지, 설치 명령부터 리뷰 프롬프트까지 한 장에 담았어요.</p>
       <p>‘정크노션’, ‘AI Slop’ 정말 싫어합니다. 자료 직접 테스트하고 수정하며 정성스럽게 만들고있어요.</p>
-      <div class="sign">
-        <img src="../p003/assets/UPD_A_13_typing.png" alt="" />
-        <span>1X년차 연구원 · Home PM</span>
-      </div>
     </div>
+  </div>
+</div>
+
+<div class="reel-wrap">
+  <div class="wrap">
+    <a class="reel-banner" href="https://www.instagram.com/reel/Dg4wjMnzBl3/" target="_blank" rel="noopener" aria-label="이 가이드의 원본 릴스 다시 보기 (새 창)">
+      <span class="rb-ico" aria-hidden="true">🎬</span>
+      <span class="rb-txt">이 가이드의 원본 릴스 다시 보기</span>
+      <span class="rb-arrow" aria-hidden="true">→</span>
+    </a>
   </div>
 </div>
 
@@ -754,17 +786,6 @@ npx skills@latest add emilkowalski/skills --skill apple-design
       <div class="sample-row"><span class="k">Fix</span><span class="v">버튼 패딩을 14px 22px로 늘려 <b>44px</b>을 확보합니다.</span></div>
     </div>
 
-    <h3 class="sub" id="say">이럴 때 이렇게 말하기</h3>
-    <table class="tbl">
-      <thead><tr><th>증상</th><th>이렇게 말하면 됩니다</th></tr></thead>
-      <tbody>
-        <tr><td>버튼이 눌리는 느낌이 없어요</td><td class="say">“눌리는 순간 반응하게, 클릭이 아니라 pointer-down에서 바뀌게 해줘”</td></tr>
-        <tr><td>시트가 뚝 끊겨요</td><td class="say">“닫는 중에 다시 잡아도 손가락을 따라오게, 스프링으로 바꿔줘”</td></tr>
-        <tr><td>글자가 작고 답답해요</td><td class="say">“본문 17px 기준으로 잡고, 줄 간격까지 같이 봐줘”</td></tr>
-        <tr><td>유리가 촌스러워요</td><td class="say">“블러는 줄이고 가장자리 굴절만 남겨서 차분하게”</td></tr>
-      </tbody>
-    </table>
-
     <h3 class="sub">마지막 점검</h3>
     <ul class="check rich" id="check2">
       <li><i class="box"></i><span><b>스킬이 켜졌다</b><i>/apple-design이 목록에 뜨거나, 리뷰가 What·Why·Fix 형식으로 온다</i></span></li>
@@ -776,7 +797,35 @@ npx skills@latest add emilkowalski/skills --skill apple-design
 </section>
 
 <!-- FAQ -->
-<section class="sec alt" id="faq">
+<!-- 셀프 유지보수 ⚒️ -->
+<section class="sec alt" id="selfcare">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title">셀프 유지보수 ⚒️</h2>
+      <p class="sec-lead"><b>이럴 때 이렇게 말하기</b> — 문장 그대로 복사해 붙여넣으세요.</p>
+    </div>
+    <div class="sc">
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">버튼이 눌리는 느낌이 없어요</span><button class="copy lite" type="button" data-copy="sc1" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc1">눌리는 순간 반응하게, 클릭이 아니라 pointer-down에서 바뀌게 해줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">시트가 뚝 끊겨요</span><button class="copy lite" type="button" data-copy="sc2" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc2">닫는 중에 다시 잡아도 손가락을 따라오게, 스프링으로 바꿔줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">글자가 작고 답답해요</span><button class="copy lite" type="button" data-copy="sc3" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc3">본문 17px 기준으로 잡고, 줄 간격까지 같이 봐줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">유리가 촌스러워요</span><button class="copy lite" type="button" data-copy="sc4" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc4">블러는 줄이고 가장자리 굴절만 남겨서 차분하게</span><span class="q">”</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="title">여기까지 했는데 안 될 때</h2>
@@ -844,6 +893,7 @@ npx skills@latest add emilkowalski/skills --skill apple-design
     <details class="hist">
       <summary><span class="hist-badge">업데이트 기록</span><span class="hist-title">개정 히스토리</span><span class="hist-date">2026.12.17</span></summary>
       <ul class="hist-list">
+        <li><b>2026.12.17</b> 맨 위 서명 줄을 원본 릴스 바로가기로 바꾸고, 자주 겪는 상황별 셀프 유지보수 문장에 복사 버튼을 붙였어요.</li>
         <li><b>2026.12.17</b> 실제 코드 리뷰가 어떤 모습인지 What·Why·Fix 예시로 넣었어요. 세 가지 스킬 설치 명령어도 최신 상태인지 확인했습니다.</li>
       </ul>
     </details>
