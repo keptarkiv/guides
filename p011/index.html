@@ -194,6 +194,11 @@
   footer{padding:26px 0 40px; border-top:1px solid var(--line); font-size:12px; color:var(--faint)}
   footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
 
+  /* ⚡ 카드 — 복사할 스크립트 한 줄을 카드 안에 그대로 보이기 */
+  .quick{flex-direction:column; align-items:stretch; gap:14px}
+  .quick-head{display:flex; align-items:center; justify-content:space-between; gap:18px}
+  .quick-code{display:block; margin:0; padding:12px 14px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.14); border-radius:12px; color:#f2f2f4; font-family:"SF Mono",ui-monospace,Menlo,Consolas,"NanumGothicCoding",monospace; font-size:12.3px; line-height:1.65; letter-spacing:0; white-space:pre-wrap; word-break:break-all; overflow-wrap:anywhere}
+
   /* 먼저 눌러보는 섹션 — ⚡ 카드 바로 아래 */
   section#try{border-top:0; padding:38px 0 46px}
 
@@ -258,21 +263,48 @@
   #lg-demo .lg-links{display:flex; gap:14px; color:rgba(255,255,255,.82); font-size:12px; white-space:nowrap}
   #lg-demo .lg-sp{flex:1 1 auto}
   #lg-demo .lg-cta{display:inline-flex; align-items:center; height:32px; padding:0 14px; border-radius:999px; font-size:11.5px; font-weight:600; color:#fff; white-space:nowrap; background:transparent; text-shadow:0 1px 2px rgba(0,0,0,.25)}
-  #lg-demo .lg-card{position:absolute; left:22px; top:50%; transform:translateY(-50%); width:min(300px,64%); padding:18px 18px 16px; border-radius:22px; color:#fff; background:transparent; display:flex; flex-direction:column; gap:6px; text-shadow:0 1px 2px rgba(0,0,0,.25); --glass-frost:.16}
+
+  /* ═══ P011 : Glass Sidebar UI — 같은 <liquid-glass> 장면 안의 [glass] 사이드바 ═══ */
+  #lg-demo .lg-side{position:absolute; left:22px; top:80px; bottom:20px; width:214px; border-radius:22px; padding:13px 10px 10px; display:flex; flex-direction:column; color:#fff; background:transparent; font-size:11.5px; letter-spacing:-0.01em; text-shadow:0 1px 2px rgba(0,0,0,.28); --glass-tint:rgba(12,14,20,.44); --glass-frost:.24; --glass-depth:1.05; --glass-dome:1.0; z-index:2}
+  #lg-demo .ls-head{display:flex; align-items:center; gap:8px; padding:0 4px 8px}
+  #lg-demo .ls-logo{width:26px; height:26px; border-radius:50%; background:#c6ff3d; color:#0c0c0e; display:grid; place-items:center; font-size:13px; font-weight:800; flex:0 0 auto; box-shadow:0 0 16px rgba(198,255,61,.4); text-shadow:none}
+  #lg-demo .ls-head b{display:block; font-size:12.5px; font-weight:700; letter-spacing:-0.02em; line-height:1.2}
+  #lg-demo .ls-head small{display:block; font-size:9.5px; color:rgba(255,255,255,.6); margin-top:1px; line-height:1.3}
+  #lg-demo .ls-search{display:flex; align-items:center; gap:6px; height:26px; border-radius:9px; padding:0 8px; background:rgba(8,10,16,.3); border:1px solid rgba(255,255,255,.16); color:rgba(255,255,255,.62); font-size:10px; margin-bottom:6px; flex:0 0 auto; text-shadow:none}
+  #lg-demo .ls-search i{font-style:normal; opacity:.7}
+  #lg-demo .ls-search kbd{margin-left:auto; font:inherit; font-size:8.5px; color:rgba(255,255,255,.55); background:rgba(255,255,255,.1); border-radius:5px; padding:1px 4px}
+  #lg-demo .ls-lbl{font-size:8px; font-weight:700; letter-spacing:.13em; color:rgba(255,255,255,.48); padding:6px 6px 3px; line-height:1.2; text-shadow:none}
+  #lg-demo .ls-item{appearance:none; display:flex; align-items:center; gap:7px; width:100%; height:30px; padding:0 8px; border:1px solid transparent; border-radius:10px; background:transparent; color:rgba(255,255,255,.84); font:inherit; font-size:11.5px; font-weight:500; text-align:left; letter-spacing:-0.01em; cursor:pointer; transition:background .15s, border-color .15s, color .15s; line-height:1.2; -webkit-tap-highlight-color:transparent; text-shadow:0 1px 2px rgba(0,0,0,.28)}
+  #lg-demo .ls-item:hover{background:rgba(255,255,255,.07)}
+  #lg-demo .ls-item.is-on{color:#fff; font-weight:600; border-color:rgba(255,255,255,.3); background:rgba(255,255,255,.09); --glass-tint:rgba(255,255,255,.16); --glass-frost:.1; --glass-depth:1.0; --glass-dome:1.0}
+  #lg-demo .ls-ic{width:14px; text-align:center; font-size:11px; opacity:.9; flex:0 0 auto}
+  #lg-demo .ls-badge{margin-left:auto; font-size:8.5px; font-weight:700; padding:1px 5px; border-radius:999px; background:rgba(255,255,255,.18); color:#fff; line-height:1.35; text-shadow:none}
+  #lg-demo .ls-badge.lime{background:#c6ff3d; color:#0c0c0e}
+  #lg-demo .ls-user{display:flex; align-items:center; gap:8px; margin-top:auto; padding:8px 4px 0; border-top:1px solid rgba(255,255,255,.14)}
+  #lg-demo .ls-av{width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); display:grid; place-items:center; font-size:9.5px; font-weight:700; flex:0 0 auto}
+  #lg-demo .ls-user b{display:block; font-size:10.5px; line-height:1.25}
+  #lg-demo .ls-user small{display:block; font-size:9px; color:rgba(255,255,255,.55); line-height:1.3}
+
+  #lg-demo .lg-card{position:absolute; left:262px; top:112px; width:min(288px, calc(100% - 300px)); padding:18px 18px 16px; border-radius:22px; color:#fff; background:transparent; display:flex; flex-direction:column; gap:6px; text-shadow:0 1px 2px rgba(0,0,0,.25); --glass-frost:.16}
   #lg-demo .lg-kicker{font-size:9.5px; font-weight:700; letter-spacing:.14em; color:rgba(255,255,255,.75)}
   #lg-demo .lg-card b{font-size:17px; font-weight:700; letter-spacing:-0.025em; line-height:1.32}
   #lg-demo .lg-card p{margin:0; font-size:12px; line-height:1.55; color:rgba(255,255,255,.86); text-shadow:none}
   #lg-demo .lg-pill{align-self:flex-start; margin-top:5px; font-size:10.5px; font-weight:600; color:#fff; background:rgba(0,0,0,.3); border-radius:999px; padding:4px 10px; white-space:nowrap; text-shadow:none; letter-spacing:0}
   #lg-demo .lg-lens{position:absolute; right:34px; bottom:44px; width:96px; height:96px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:10.5px; font-weight:600; letter-spacing:-0.01em; text-align:center; line-height:1.25; padding:0 10px; background:transparent; text-shadow:0 1px 2px rgba(0,0,0,.3); --glass-depth:1.7; --glass-dome:1.5; touch-action:none}
   #lg-demo .lg-lens span{pointer-events:none}
-  #lg-demo .lg-cap{position:absolute; left:22px; bottom:16px; margin:0; font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.62); z-index:2; text-shadow:0 1px 2px rgba(0,0,0,.3)}
+  #lg-demo .lg-cap{position:absolute; left:262px; bottom:16px; margin:0; font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.62); z-index:2; text-shadow:0 1px 2px rgba(0,0,0,.3)}
 
   #lg-demo .lg-ab{position:absolute; inset:0; z-index:6; background-size:cover; background-position:center; background-repeat:no-repeat}
   #lg-demo .lg-ab[hidden]{display:none}
   #lg-demo .lg-ab .lg-nav,
-  #lg-demo .lg-ab .lg-card{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.38); box-shadow:inset 0 1px 1px rgba(255,255,255,.55), 0 10px 30px rgba(0,0,0,.18); -webkit-backdrop-filter:blur(16px) saturate(1.7); backdrop-filter:blur(16px) saturate(1.7); text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  #lg-demo .lg-ab .lg-card,
+  #lg-demo .lg-ab .lg-side,
+  #lg-demo .lg-ab .ls-item.is-on{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.38); box-shadow:inset 0 1px 1px rgba(255,255,255,.55), 0 10px 30px rgba(0,0,0,.18); -webkit-backdrop-filter:blur(16px) saturate(1.7); backdrop-filter:blur(16px) saturate(1.7); text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  #lg-demo .lg-ab .lg-side{--glass-tint:transparent; --glass-frost:0}
+  #lg-demo .lg-ab .ls-item.is-on{background:rgba(255,255,255,.22); border-color:rgba(255,255,255,.46)}
   #lg-demo .lg-ab .lg-cta{background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.42); -webkit-backdrop-filter:blur(16px) saturate(1.7); backdrop-filter:blur(16px) saturate(1.7)}
   #lg-demo .lg-ab .lg-pill{background:rgba(0,0,0,.24)}
+  #lg-demo .lg-ab .ls-item{cursor:default}
 
   #lg-demo .lg-hint{margin:11px 2px 0; font-size:11.5px; line-height:1.55; color:rgba(255,255,255,.5); letter-spacing:-0.005em}
   #lg-demo .lg-hint b{color:rgba(255,255,255,.86); font-weight:600}
@@ -281,41 +313,16 @@
   #lg-demo .lg-src{margin:9px 2px 0; font-size:11px; line-height:1.55; color:rgba(255,255,255,.34)}
   #lg-demo .lg-src a{color:rgba(255,255,255,.6); border-bottom:1px solid rgba(255,255,255,.22)}
 
-  /* ═══ P011 : Glass Sidebar UI 스타일 ═══ */
-  .side-grid{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:14px; align-items:stretch; margin-top:10px}
-  .side-demo{position:relative; border-radius:18px; overflow:hidden; background:#07080d; border:1px solid rgba(255,255,255,.08); isolation:isolate}
-  .side-demo liquid-glass{display:block; width:100%; height:424px; border-radius:18px; min-height:0}
-  .gside{position:absolute; left:18px; top:18px; bottom:18px; width:min(268px,80%); border-radius:22px; padding:16px 11px 10px; display:flex; flex-direction:column; color:#fff; background:transparent; font-size:12px; letter-spacing:-0.01em; --glass-tint:rgba(15,17,23,.58); --glass-frost:.3; --glass-depth:1.05; --glass-dome:1.0}
-  liquid-glass:not([data-renderer='webgl']) .gside{background:rgba(20,22,28,.58) !important; border-color:rgba(255,255,255,.18) !important; -webkit-backdrop-filter:blur(16px) saturate(1.4) !important; backdrop-filter:blur(16px) saturate(1.4) !important}
-  .gs-head{display:flex; align-items:center; gap:10px; padding:0 5px 11px}
-  .gs-logo{width:32px; height:32px; border-radius:50%; background:#c6ff3d; color:#0c0c0e; display:grid; place-items:center; font-size:15px; font-weight:800; flex:0 0 auto; box-shadow:0 0 18px rgba(198,255,61,.4)}
-  .gs-head b{display:block; font-size:13.5px; font-weight:700; letter-spacing:-0.02em; line-height:1.2}
-  .gs-head small{display:block; font-size:10px; color:rgba(255,255,255,.55); margin-top:1px; line-height:1.3}
-  .gs-search{display:flex; align-items:center; gap:7px; height:32px; border-radius:11px; padding:0 9px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); color:rgba(255,255,255,.55); font-size:11px; margin-bottom:8px; flex:0 0 auto}
-  .gs-search i{font-style:normal; opacity:.7}
-  .gs-search kbd{margin-left:auto; font:inherit; font-size:9px; color:rgba(255,255,255,.5); background:rgba(255,255,255,.08); border-radius:5px; padding:2px 5px}
-  .gs-lbl{font-size:8.5px; font-weight:700; letter-spacing:.13em; color:rgba(255,255,255,.4); padding:8px 8px 4px; line-height:1.2}
-  .gs-item{appearance:none; display:flex; align-items:center; gap:8px; width:100%; border:1px solid transparent; background:transparent; color:rgba(255,255,255,.82); font:inherit; font-size:12px; font-weight:500; text-align:left; padding:7px 9px; border-radius:11px; cursor:pointer; transition:background .15s, border-color .15s, color .15s; line-height:1.3; -webkit-tap-highlight-color:transparent}
-  .gs-item:hover{background:rgba(255,255,255,.06)}
-  .gs-item.is-on{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.24); color:#fff; font-weight:600}
-  .gs-ico{width:15px; text-align:center; font-size:11.5px; opacity:.85; flex:0 0 auto}
-  .gs-badge{margin-left:auto; font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:999px; background:rgba(255,255,255,.14); color:#fff; line-height:1.3}
-  .gs-badge.lime{background:#c6ff3d; color:#0c0c0e}
-  .gs-user{display:flex; align-items:center; gap:9px; margin-top:auto; padding:9px 5px 2px; border-top:1px solid rgba(255,255,255,.1)}
-  .gs-av{position:relative; width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); display:grid; place-items:center; font-size:10.5px; font-weight:700; flex:0 0 auto}
-  .gs-av::after{content:""; position:absolute; right:-1px; bottom:-1px; width:9px; height:9px; border-radius:50%; background:#34c759; border:2px solid #14161c}
-  .gs-user b{display:block; font-size:11.5px; line-height:1.25}
-  .gs-user small{display:block; font-size:10px; color:rgba(255,255,255,.5); line-height:1.3}
-  .side-copy{padding:2px 2px 0}
-  .side-copy h4{margin:2px 0 8px; font-size:16px; font-weight:600; letter-spacing:-0.025em; color:var(--ink)}
-  .side-copy p{margin:0 0 10px; font-size:13.5px; line-height:1.64; color:var(--muted)}
-  .side-copy p b{color:var(--ink); font-weight:600}
-  .side-ref{display:flex; flex-direction:column; gap:5px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line)}
+  /* ═══ P011 : Glass Sidebar UI 안내 카드 ═══ */
+  .side-cards{margin-top:14px}
+  .side-cards .card p{margin:9px 0 0; font-size:14px; color:var(--ink-2); line-height:1.64}
+  .side-cards .card p code{white-space:nowrap}
+  .side-ref{display:flex; flex-direction:column; gap:5px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
   .side-ref a{font-size:12.5px; color:var(--blue); font-weight:500; line-height:1.5; overflow-wrap:anywhere}
   .side-ref a:hover{text-decoration:underline}
 
   @media (prefers-reduced-motion: reduce){
-    .lg-seg-btn,.lg-bg,.gs-item{transition:none}
+    .lg-seg-btn,.lg-bg,.ls-item{transition:none}
   }
 
   @media (max-width:860px){
@@ -328,11 +335,14 @@
     .tbl td:first-child{width:38%; padding-right:14px}
     .tbl td{padding:13px 10px 13px 0; font-size:14.5px}
     .prompt pre{font-size:12.2px; line-height:1.74; padding:14px}
-    .quick{flex-direction:column; align-items:flex-start; gap:14px}
+    .quick{flex-direction:column; align-items:stretch; gap:14px}
+    .quick-head{flex-direction:column; align-items:flex-start; gap:12px}
     .quick-btn{width:100%; text-align:center}
-    .side-grid{grid-template-columns:minmax(0,1fr)}
-    .side-demo liquid-glass{height:400px}
-    .side-copy{padding-top:6px}
+  }
+  @media (max-width:700px){
+    #lg-demo .lg-card{display:none}
+    #lg-demo .lg-cap{display:none}
+    #lg-demo .lg-side{left:18px; top:74px; bottom:16px; width:204px}
   }
   @media (max-width:640px){
     .tbl thead{display:none}
@@ -385,18 +395,24 @@
     #lg-demo .lg-logo{font-size:12px}
     #lg-demo .lg-links{display:none}
     #lg-demo .lg-cta{height:28px; padding:0 12px; font-size:10.5px}
-    #lg-demo .lg-card{left:12px; right:12px; width:auto; top:68px; transform:none; padding:14px 14px 12px; border-radius:18px; gap:4px}
-    #lg-demo .lg-card b{font-size:15px}
-    #lg-demo .lg-card p{font-size:11.5px}
+    #lg-demo .lg-side{left:12px; top:58px; bottom:12px; width:196px; border-radius:16px; padding:10px 7px 8px; font-size:10px}
+    #lg-demo .ls-head{padding:0 3px 6px; gap:6px}
+    #lg-demo .ls-logo{width:22px; height:22px; font-size:11px}
+    #lg-demo .ls-head b{font-size:11px}
+    #lg-demo .ls-head small{font-size:8.5px}
+    #lg-demo .ls-search{display:none}
+    #lg-demo .ls-lbl{font-size:7px; padding:5px 5px 2px}
+    #lg-demo .ls-item{height:26px; padding:0 6px; border-radius:8px; gap:6px; font-size:10px}
+    #lg-demo .ls-ic{width:12px; font-size:9.5px}
+    #lg-demo .ls-badge{font-size:7.5px; padding:1px 4px}
+    #lg-demo .ls-user{padding:6px 3px 0; gap:6px}
+    #lg-demo .ls-av{width:20px; height:20px; font-size:8.5px}
+    #lg-demo .ls-user b{font-size:9.5px}
+    #lg-demo .ls-user small{font-size:8px}
     #lg-demo .lg-pill{font-size:10px}
-    #lg-demo .lg-lens{right:16px; bottom:30px; width:82px; height:82px; font-size:9.5px}
-    #lg-demo .lg-cap{left:14px; bottom:12px; font-size:8.5px}
+    #lg-demo .lg-lens{right:12px; bottom:14px; width:74px; height:74px; font-size:9px}
     #lg-demo .lg-seg-btn{font-size:11.5px; padding:7px 13px}
     #lg-demo .lg-bg{font-size:11px}
-    .gside{left:12px; top:12px; bottom:12px; width:min(236px,84%); border-radius:18px; padding:13px 9px 8px}
-    .side-demo liquid-glass{height:368px}
-    .side-demo{border-radius:14px}
-    .side-demo liquid-glass{border-radius:14px}
   }
 </style>
 </head>
@@ -404,7 +420,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <div class="brand">@unprompted.note <span>· 생존치트키 #011</span></div>
+    <div class="brand">@unprompted.note <span>· AI × 디자인 × 생각 #011</span></div>
   </div>
 </header>
 
@@ -441,23 +457,24 @@
 <div class="quick-wrap" id="quick">
   <div class="wrap">
     <div class="quick">
-      <div>
-        <h2 class="quick-title">⚡️ 바로 복붙 스크립트</h2>
-        <p>이 한 줄을 HTML에 넣으면 &lt;liquid-glass&gt; 태그가 생깁니다.</p>
+      <div class="quick-head">
+        <div>
+          <h2 class="quick-title">⚡️ 바로 복붙 스크립트</h2>
+          <p>이 한 줄을 HTML에 넣으면 &lt;liquid-glass&gt; 태그가 생깁니다.</p>
+        </div>
+        <button class="quick-btn" data-copy="q1">스크립트 복사하기</button>
       </div>
-      <button class="quick-btn" data-copy="q1">스크립트 복사하기</button>
+      <pre class="quick-code" id="q1" aria-label="복사할 스크립트 한 줄">&lt;script type="module" src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1.1.1/dist/liquid-glass.js"&gt;&lt;/script&gt;</pre>
     </div>
     <p class="quick-note">바로 아래에서 CSS 블러와 진짜 굴절을 바꿔보고, 렌즈를 끌어볼 수 있어요. 붙이는 순서가 궁금하면 <a href="#how">붙이는 법</a>으로 가세요.</p>
   </div>
 </div>
 
-<pre id="q1" class="sr-only" aria-hidden="true">&lt;script type="module" src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1.1.1/dist/liquid-glass.js"&gt;&lt;/script&gt;</pre>
-
 <section class="sec alt" id="try">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="title">먼저, 직접 만져보세요</h2>
-      <p class="sec-lead">같은 배경, 같은 자리에서 <b>CSS 블러</b>와 <b>리퀴드 글래스</b>를 오갈 수 있어요. 배경 네 가지를 바꿔보고, 물방울 렌즈를 손가락으로 끌어보세요.</p>
+      <p class="sec-lead">같은 배경, 같은 자리에서 <b>CSS 블러</b>와 <b>리퀴드 글래스</b>를 오갈 수 있어요. 배경 네 가지를 바꿔보고, 물방울 렌즈를 끌어보세요.</p>
     </div>
 
     <div class="demo-wrap">
@@ -488,23 +505,62 @@
               <span class="lg-sp"></span>
               <span class="lg-cta" glass>시작하기</span>
             </nav>
+
+            <aside class="lg-side" glass aria-label="글래스 사이드바 예시">
+              <div class="ls-head">
+                <span class="ls-logo">⚡</span>
+                <div><b>Glass Lab</b><small>도구 작업공간</small></div>
+              </div>
+              <div class="ls-search"><i>⌕</i> 도구 검색 <kbd>⌘K</kbd></div>
+              <div class="ls-lbl">MAIN</div>
+              <button class="ls-item is-on" glass type="button" aria-current="true"><span class="ls-ic">▦</span>대시보드</button>
+              <button class="ls-item" type="button"><span class="ls-ic">✦</span>활동<span class="ls-badge">12</span></button>
+              <button class="ls-item" type="button"><span class="ls-ic">✧</span>프롬프트</button>
+              <div class="ls-lbl">WORKSPACE</div>
+              <button class="ls-item" type="button"><span class="ls-ic">✉</span>메시지<span class="ls-badge lime">3</span></button>
+              <button class="ls-item" type="button"><span class="ls-ic">▤</span>프로젝트</button>
+              <div class="ls-user">
+                <span class="ls-av">D</span>
+                <div><b>다니엘</b><small>@glasslab</small></div>
+              </div>
+            </aside>
+
             <div class="lg-card" glass>
               <span class="lg-kicker">GLASS CARD</span>
               <b>진짜 유리로 만든 카드</b>
               <p>가장자리에서 배경이 확대되고 뒤집혀 보여요.</p>
               <span class="lg-pill">dim으로 글자 가독성 조절</span>
             </div>
+
             <div class="lg-lens" glass glass-drag><span>끌어보세요</span></div>
             <span class="lg-cap">liquid glass · ray-traced · MIT</span>
           </liquid-glass>
 
-          <div class="lg-ab" id="lgAb" hidden>
+          <div class="lg-ab" id="lgAb" hidden aria-hidden="true">
             <nav class="lg-nav">
               <span class="lg-logo">◐ Glass Lab</span>
               <span class="lg-links"><span>가이드</span><span>예시</span></span>
               <span class="lg-sp"></span>
               <span class="lg-cta">시작하기</span>
             </nav>
+            <aside class="lg-side">
+              <div class="ls-head">
+                <span class="ls-logo">⚡</span>
+                <div><b>Glass Lab</b><small>도구 작업공간</small></div>
+              </div>
+              <div class="ls-search"><i>⌕</i> 도구 검색 <kbd>⌘K</kbd></div>
+              <div class="ls-lbl">MAIN</div>
+              <div class="ls-item is-on"><span class="ls-ic">▦</span>대시보드</div>
+              <div class="ls-item"><span class="ls-ic">✦</span>활동<span class="ls-badge">12</span></div>
+              <div class="ls-item"><span class="ls-ic">✧</span>프롬프트</div>
+              <div class="ls-lbl">WORKSPACE</div>
+              <div class="ls-item"><span class="ls-ic">✉</span>메시지<span class="ls-badge lime">3</span></div>
+              <div class="ls-item"><span class="ls-ic">▤</span>프로젝트</div>
+              <div class="ls-user">
+                <span class="ls-av">D</span>
+                <div><b>다니엘</b><small>@glasslab</small></div>
+              </div>
+            </aside>
             <div class="lg-card">
               <span class="lg-kicker">CSS CARD</span>
               <b>CSS 블러로 만든 카드</b>
@@ -514,41 +570,17 @@
             <span class="lg-cap">CSS · backdrop-filter</span>
           </div>
         </div>
-        <p class="lg-hint" id="lgHint">지금은 <b>리퀴드 글래스</b>예요. 렌즈를 손가락으로 끌어보고, 배경을 바꿔보세요.</p>
+        <p class="lg-hint" id="lgHint">지금은 <b>리퀴드 글래스</b>예요. 렌즈를 손가락으로 끌어보고, 사이드바 메뉴를 눌러 활성 알약을 옮겨보세요.</p>
         <p class="lg-note" id="lgNote" hidden>이 브라우저에서는 WebGL을 쓸 수 없어 CSS 프로스트로 대신 보여줘요. 컴포넌트가 자동으로 폴백한 상태예요.</p>
         <p class="lg-src">원본 <a href="https://github.com/MuhammadaliMS/liquid-glass" target="_blank" rel="noopener">MuhammadaliMS/liquid-glass</a> (MIT © 2026 zerowing) · <a href="https://zerowing.in/glass/" target="_blank" rel="noopener">zerowing.in/glass</a><br />배경: 메쉬 그라데이션(Paper Shaders 스타일·직접 제작) · 체커보드(직접 제작) · 실크·파스텔 입체(저장소 데모 자산, MIT). 체험은 같은 v1.1.1 파일을 이 페이지에 함께 올려 불러와요.</p>
       </div>
     </div>
 
-    <h3 class="sub">Glass Sidebar UI 스타일</h3>
-    <p style="font-size:14px; color:var(--muted); margin:-2px 0 12px">클로드 아티팩트 <b>Glass Sidebar UI</b>에서 본 다크 반투명 사이드바를, 같은 레이아웃으로 직접 만들어봤어요. 메뉴를 눌러 활성 항목을 바꿔보세요.</p>
-    <div class="side-grid">
-      <div class="side-demo">
-        <liquid-glass id="sideScene" backdrop="./assets/bg-night.webp" dim="0">
-          <aside class="gside" glass>
-            <div class="gs-head">
-              <span class="gs-logo">⚡</span>
-              <div><b>Glass Lab</b><small>도구 작업공간</small></div>
-            </div>
-            <div class="gs-search"><i>⌕</i> 도구 검색 <kbd>⌘K</kbd></div>
-            <div class="gs-lbl">MAIN</div>
-            <button class="gs-item is-on" type="button"><span class="gs-ico">▦</span>대시보드</button>
-            <button class="gs-item" type="button"><span class="gs-ico">✦</span>활동<span class="gs-badge">12</span></button>
-            <button class="gs-item" type="button"><span class="gs-ico">✧</span>프롬프트</button>
-            <div class="gs-lbl">WORKSPACE</div>
-            <button class="gs-item" type="button"><span class="gs-ico">✉</span>메시지<span class="gs-badge lime">3</span></button>
-            <button class="gs-item" type="button"><span class="gs-ico">▤</span>프로젝트</button>
-            <div class="gs-user">
-              <span class="gs-av">D</span>
-              <div><b>다니엘</b><small>@glasslab</small></div>
-            </div>
-          </aside>
-        </liquid-glass>
-      </div>
-      <div class="side-copy">
-        <h4>다크 반투명 사이드바</h4>
-        <p>어두운 배경 위에 반투명 사이드바를 얹고, 활성 메뉴 하나만 밝은 테두리로 남깁니다. 검색창·배지·프로필까지 같은 재질로 묶으면 화면이 한 벌처럼 보여요.</p>
-        <p>여기서는 같은 레이아웃을 실제 <b>&lt;liquid-glass&gt;</b>로 만들었어요. 사이드바 안쪽으로 라임빛 배경이 굴절되는 게 보이고, <b>메뉴를 누르면</b> 활성 항목이 옮겨집니다.</p>
+    <div class="cards side-cards">
+      <div class="card">
+        <div class="card-top"><span class="card-no">GLASS SIDEBAR UI</span><span class="card-name">사이드바도 같은 유리로 합쳤어요</span></div>
+        <p>스테이지 왼쪽 사이드바는 클로드 아티팩트 <b>Glass Sidebar UI</b>에서 본 다크 반투명 사이드바예요. 별도 CSS 블러가 아니라 <b>같은 &lt;liquid-glass&gt; 안의 <code>[glass]</code> 요소</b>라서, 위에서 배경을 바꾸면 사이드바 프레임 안쪽으로 그 배경이 그대로 굴절돼요.</p>
+        <p>메뉴를 누르면 활성 알약이 옮겨가고, <b>그 알약도 별도의 유리 패널</b>로 렌더링돼요. 사이드바 안에서 유리가 한 겹 더 겹치는 셈이에요.</p>
         <div class="side-ref">
           <a href="https://claude.ai/artifact/EuxJ5jbfJhSVYU3gf1WoNq" target="_blank" rel="noopener">Claude Artifact · Glass Sidebar UI (clevr_ai) ↗</a>
           <a href="https://github.com/MuhammadaliMS/liquid-glass" target="_blank" rel="noopener">MuhammadaliMS/liquid-glass · MIT ↗</a>
@@ -644,7 +676,7 @@
 
       <div class="note blue">
         <span class="label">이 페이지에 있는 것</span>
-        <p>스크립트 <b>한 줄</b>, 붙이는 법 <b>두 단계</b>, 그리고 하나의 <b>한계</b>입니다. 복붙 요청문 1개와 직접 만져보는 체험이 같이 있어요.</p>
+        <p>스크립트 <b>한 줄</b>, 붙이는 법 <b>두 단계</b>, 그리고 <b>안 되는 것 두 가지</b>입니다. 복붙 요청문 1개와 직접 만져보는 체험이 같이 있어요.</p>
       </div>
 
       <h3 class="sub">준비물은 셋입니다</h3>
@@ -853,7 +885,7 @@
 
 [1단계] 내 프로젝트 먼저 읽기
 - 프레임워크가 뭔지 알려줘 (일반 HTML, React, Vue, Svelte, Astro, Next.js 등).
-- 지금 페이지의 섹션·네비 바·카드 중에 반투명 배경이나 그림자가 있는 곳을 목록으로 뽑아줘.
+- 지금 페이지의 섹션·네비 바·카드·사이드바 중에 반투명 배경이나 그림자가 있는 곳을 목록으로 뽑아줘.
 - 정적 파일(public, assets 등)의 경로와, 굴절시킬 배경 이미지·영상이 이미 있는지 알려줘. 없으면 그라데이션·체커보드·사진 중 뭘 만들지 제안해줘.
 
 [2단계] 붙이기
@@ -861,6 +893,7 @@
   &lt;script type="module" src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1.1.1/dist/liquid-glass.js"&gt;&lt;/script&gt;
 - 굴절시킬 섹션 하나를 &lt;liquid-glass backdrop="배경 경로" dim="0.12"&gt;로 감싸줘. 배경은 같은 도메인에 두고, 외부 URL이면 CORS 헤더가 있는지 확인해줘.
 - 유리로 만들 요소에 glass 속성을 붙여줘. 네비 바, 카드처럼 꼭 필요한 2~3개만. background는 transparent로 두고 크기·border-radius·padding은 기존 CSS를 그대로 써줘.
+- 리퀴드 글래스 사이드바를 만들 땐: 사이드바 프레임에 glass를, 활성 메뉴 알약에도 glass를 따로 붙여줘. 둘 다 같은 장면 배경을 굴절시키고, 메뉴를 바꾸면 glass 속성도 같이 옮겨줘.
 - 작은 원형 요소에 glass와 glass-drag를 붙이면 손으로 끌 수 있는 물방울 렌즈가 돼. 원하면 --glass-depth:1.7; --glass-dome:1.5; 를 줘.
 - 글자가 안 읽히면 dim을 0.1~0.3으로 올리거나, 그 유리에 --glass-frost:0.3을 줘.
 - 한 씬에 glass 요소는 최대 16개까지야. 페이지 전체가 아니라 &lt;liquid-glass&gt; 안의 배경만 굴절된다는 점을 기억해.
@@ -891,7 +924,7 @@ Why: CSS backdrop-filter blur only fogs what's behind it; it doesn't bend light,
 
 Step 1: Review my project first
 - Tell me the framework (plain HTML, React, Vue, Svelte, Astro, Next.js, etc.).
-- List every section, nav bar, and card in my page that uses a translucent background or shadow.
+- List every section, nav bar, card, and sidebar in my page that uses a translucent background or shadow.
 - Tell me the static file paths (public, assets, etc.) and whether a backdrop image or video already exists. If not, suggest a gradient, checkerboard, or photo.
 
 Step 2: Attach it
@@ -899,6 +932,7 @@ Step 2: Attach it
   &lt;script type="module" src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1.1.1/dist/liquid-glass.js"&gt;&lt;/script&gt;
 - Wrap one section in &lt;liquid-glass backdrop="path/to/backdrop" dim="0.12"&gt;. Keep the backdrop on the same domain, or check for CORS headers if it is external.
 - Add the glass attribute to the elements that should be glass — a nav bar and a card, 2–3 elements only. Keep background transparent and reuse existing size, border-radius, and padding.
+- For a liquid glass sidebar: add glass to the sidebar frame and a second glass to the active menu pill. Both refract the same scene backdrop; move the glass attribute when the active menu changes.
 - A small round element with glass and glass-drag becomes a draggable lens. Optionally set --glass-depth:1.7; --glass-dome:1.5;.
 - If text is hard to read, raise dim to 0.1–0.3 or set --glass-frost:0.3 on that glass element.
 - Up to 16 glass elements per scene. Remember: only the backdrop inside &lt;liquid-glass&gt; is refracted, not the page.
@@ -1046,8 +1080,8 @@ Glass needs a backdrop to show up. Put it over the best-looking background in my
     <h2>여기까지예요</h2>
     <p>리퀴드 글래스는 효과가 화려한 것보다, <b>배경이 있어야 유리가 보인다</b>는 걸 기억하면 어렵지 않아요.</p>
     <p>페이지 전체를 욕심내지 말고, <b>히어로나 네비 바 하나</b>부터 스크립트 한 줄로 붙여보세요.</p>
-    <p>댓글에 <b>[글래스]</b>를 남기면 이 가이드 링크를 DM으로 보내드려요.</p>
-    <div class="save">🫧 생존치트키와 효율화 시스템은 @unprompted.note에서 계속 올려요</div>
+    <p>팔로우한 뒤 댓글에 <b>[글래스]</b>를 남기면 이 가이드 링크를 DM으로 보내드려요.</p>
+    <div class="save">🫧 AI × 디자인 × 생각, @unprompted.note에서 계속 올려요</div>
   </div>
 </div>
 
@@ -1136,7 +1170,7 @@ Glass needs a backdrop to show up. Put it over the best-looking background in my
     });
     if(hint) hint.innerHTML = isCss
       ? '지금은 <b>CSS 블러</b>예요. 뒤가 뿌옇게 흐려지기만 하고 배경이 휘지 않아요. <b>리퀴드 글래스</b>로 바꿔 비교해보세요.'
-      : '지금은 <b>리퀴드 글래스</b>예요. 렌즈를 손가락으로 끌어보고, 배경을 바꿔보세요.';
+      : '지금은 <b>리퀴드 글래스</b>예요. 렌즈를 끌고, 사이드바 메뉴를 눌러 활성 알약을 옮겨보세요.';
   }
   segBtns.forEach(function(btn){ btn.addEventListener('click', function(){ paintMode(btn.getAttribute('data-mode')); }); });
   bgBtns.forEach(function(btn){ btn.addEventListener('click', function(){ paintBg(btn.getAttribute('data-bg')); }); });
@@ -1151,16 +1185,22 @@ Glass needs a backdrop to show up. Put it over the best-looking background in my
   setTimeout(checkRenderer, 1200);
 })();
 
-/* Glass Sidebar UI 메뉴 토글 */
+/* Glass Sidebar UI 메뉴 토글 — 활성 알약이 통째로 [glass] 패널이 된다 */
 (function(){
-  var items = Array.prototype.slice.call(document.querySelectorAll('.gside .gs-item'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('#lgScene .ls-item'));
   if(!items.length) return;
   items.forEach(function(btn){
     btn.addEventListener('click', function(){
       items.forEach(function(b){
         var on = b === btn;
         b.classList.toggle('is-on', on);
-        b.setAttribute('aria-pressed', String(on));
+        if(on){
+          b.setAttribute('glass', '');
+          b.setAttribute('aria-current', 'true');
+        } else {
+          b.removeAttribute('glass');
+          b.removeAttribute('aria-current');
+        }
       });
     });
   });
