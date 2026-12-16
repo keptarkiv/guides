@@ -352,7 +352,7 @@
         <p>설치 한 줄, 프로젝트 한 줄, 클로드에게 던질 문장 한 개.</p>
       </div>
       <button class="quick-btn" data-copy="q1">설치·시작 프롬프트 복사</button>
-      <p class="quick-peek"><b>복사되는 첫 줄</b><code>npx skills add xikhar/pixelcore</code><span class="arw">→</span><span>"my-loop 폴더에서 pixelcore로 8초 seamless 픽셀 루프 하나 만들어줘…"</span><em><a href="#start">03 사용</a>의 시작 프롬프트와 같은 문장이에요</em></p>
+      <p class="quick-peek"><b>복사되는 첫 줄</b><code>npx skills add xikhar/pixelcore</code><span class="arw">→</span><span>"my-loop 폴더에서 pixelcore로 8초 seamless 픽셀 루프 하나 만들어줘. 강변 산책길, 봄·여름·가을·겨울 4계절…"</span><em><a href="#start">03 사용</a>의 시작 프롬프트와 같은 문장이에요</em></p>
     </div>
     <p class="quick-note">Node.js 22 이상과 Chrome이 필요합니다. 조건은 <a href="#check">01 준비</a>에 체크리스트로 있어요.</p>
   </div>
@@ -367,7 +367,7 @@ cd my-loop
 node .claude/skills/pixelcore/scripts/serve.mjs --detach
 
 # 3) 클로드에게 이 한 문장
-"my-loop 폴더에서 pixelcore로 8초 seamless 픽셀 루프 하나 만들어줘. 320x180, 어두운 남색 방에 책상 스탠드와 물방울 캐릭터가 천천히 흔들리는 장면. 팔레트는 남색 계열과 따뜻한 램프색만 써줘. 시작 전에 내 시간과 크기 조건부터 확인하고, 다 만들면 이음새 검사까지 돌려줘."</pre>
+"my-loop 폴더에서 pixelcore로 8초 seamless 픽셀 루프 하나 만들어줘. 강변 산책길, 봄·여름·가을·겨울 4계절 장면으로. 강과 다리 너머 아파트가 보이는 산책길에 왼쪽 수양버드나무, 오른쪽 둥근 벚나무 두 그루를 나눠 세우고, 뒤 자전거길엔 자전거, 앞 산책로엔 걷는 사람·아이·작은 강아지·벤치가 발밑 Y좌표 순서(Y정렬)로 지나가게. 봄 버드나무는 연둣빛, 분홍 꽃은 벚나무에만. 320x180, 팔레트는 하늘·강물 파랑 계열과 계절색만 써줘. 시작 전에 내 시간과 크기 조건부터 확인하고, 다 만들면 이음새 검사까지 돌려줘."</pre>
 
 <div class="lic-wrap" id="license">
   <div class="wrap">
@@ -629,11 +629,12 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
           <span>START PROMPT</span>
           <button class="copy" data-copy="p1">복사</button>
         </div>
-        <pre id="p1">my-loop 폴더에서 pixelcore로 8초 seamless 픽셀 루프 하나 만들어줘.
+        <pre id="p1">my-loop 폴더에서 pixelcore로 8초 seamless 픽셀 루프 하나 만들어줘. 강변 산책길, 봄·여름·가을·겨울 4계절 장면으로.
 
-- 장면: 어두운 남색 방, 책상 위 스탠드, 그 옆에서 천천히 흔들리는 물방울 캐릭터
+- 장면: 강과 다리 너머 아파트가 보이는 강변 산책길. 왼쪽 수양버드나무(늘어진 커튼 가지)와 오른쪽 둥근 벚나무 두 그루를 나눠 세우고, 뒤 자전거길엔 자전거, 앞 산책로엔 걷는 사람·아이·작은 강아지·벤치. 모두 발밑 Y좌표 순서(Y정렬)로 겹치게
+- 계절: 봄·여름·가을·겨울 4계절 전환. 봄 버드나무는 연둣빛이고 분홍 꽃은 벚나무에만, 겨울엔 눈 덮인 길과 앙상한 가지
 - 크기: 320x180 · 길이: 8초 (이음새가 맞아야 함)
-- 팔레트: 남색 계열 + 따뜻한 램프색 두 계열만, 9색 이내
+- 팔레트: 하늘·강물 파랑 계열 + 계절색(연둣빛·분홍·초록·주황·눈 흰색)만
 - 예산: 90분. 절반쯤에서 중간 프레임 한 장 보여줘
 
 시작 전에 내 환경(Node 22, Chrome)과 크기 조건부터 확인하고, 모르는 값은 지어내지 말고 물어봐. 다 만들면 record로 이음새 검사까지 돌리고, 통과 못 하면 어디가 주기에서 어긋났는지 알려줘.</pre>
