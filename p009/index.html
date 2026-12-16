@@ -74,6 +74,8 @@
   .quick-btn{appearance:none; border:0; cursor:pointer; flex:0 0 auto; font:inherit; font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); background:#fff; border-radius:999px; padding:14px 22px; transition:transform .15s, background .15s, color .15s; white-space:nowrap}
   .quick-btn:hover{transform:translateY(-1px)}
   .quick-btn.done{background:#34c759; color:#fff}
+  .quick-btn:focus-visible,.copy:focus-visible,details.faq-item summary:focus-visible,.check li:focus-visible,.road-step a:focus-visible,.toc-first:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+  .prompt .copy:focus-visible{outline-color:#fff}
   .quick-note{margin:9px 2px 0; font-size:12px; color:var(--faint)}
   .quick-note a{color:var(--muted); border-bottom:1px solid var(--line)}
 
@@ -136,6 +138,7 @@
   .copy{appearance:none; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff; font:inherit; font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer; transition:background .15s, border-color .15s, color .15s; white-space:nowrap}
   .copy:hover{background:rgba(255,255,255,.16)}
   .copy.done{background:#fff; color:#1d1d1f; border-color:#fff}
+  .copy:focus-visible{outline:2px solid #fff; outline-offset:2px}
   .prompt pre{margin:0; padding:16px 18px 20px; overflow-x:auto; color:#f2f2f4; font-family:"SF Mono",ui-monospace,Menlo,Consolas,"NanumGothicCoding",monospace; font-size:12.8px; line-height:1.8; letter-spacing:0; white-space:pre-wrap; word-break:break-word}
   .prompt pre b{color:#5CE1E6; font-weight:600}
 
@@ -161,6 +164,22 @@
   details.faq-item .answer{padding:0 40px 20px 0; font-size:14.8px; color:var(--muted); line-height:1.7}
   details.faq-item .answer p{margin:0 0 8px}
   details.faq-item .answer p:last-child{margin:0}
+
+  /* 개정 히스토리 */
+  .history{border-top:1px solid var(--line)}
+  .history .wrap{padding-top:18px; padding-bottom:18px}
+  .hist{border:1px solid var(--line); border-radius:14px; background:var(--soft-2); overflow:hidden}
+  .hist summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; padding:12px 15px; font-size:12.5px; color:var(--muted); font-weight:500; line-height:1.3}
+  .hist summary::-webkit-details-marker{display:none}
+  .hist summary::after{content:""; flex:0 0 auto; width:7px; height:7px; border-right:1.5px solid var(--faint); border-bottom:1.5px solid var(--faint); transform:translateY(-2px) rotate(45deg); transition:transform .2s}
+  .hist[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+  .hist-badge{font-size:10.5px; font-weight:700; letter-spacing:.08em; color:var(--blue); text-transform:uppercase}
+  .hist-title{font-weight:600; color:var(--ink-2)}
+  .hist-date{margin-left:auto; font-variant-numeric:tabular-nums; color:var(--faint)}
+  .hist-list{margin:0; padding:0 15px 13px; list-style:none; border-top:1px solid var(--line)}
+  .hist-list li{padding:9px 0 0; font-size:12.5px; line-height:1.6; color:var(--muted)}
+  .hist-list li b{color:var(--ink-2); font-weight:600; margin-right:6px}
+  .hist summary:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
 
   .closing{padding:64px 0 72px; border-top:1px solid var(--line); text-align:center}
   .closing img{width:170px; margin:0 auto 22px; filter:drop-shadow(0 16px 26px rgba(40,60,90,.12))}
@@ -227,12 +246,12 @@
   .lab-tab b{font-size:11px; font-weight:700; letter-spacing:.06em; color:#b4b4bb; font-variant-numeric:tabular-nums; transition:color .18s}
   .lab-tab span{font-size:14.5px; font-weight:600; letter-spacing:-0.025em; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .lab-tab i{grid-column:2; font-style:normal; font-size:11.5px; color:var(--faint); letter-spacing:-0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .lab-tab[aria-selected="true"]{border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink)}
+  .lab-tab[aria-selected="true"]{border-color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink), 0 8px 20px rgba(0,0,0,.06)}
   .lab-tab[aria-selected="true"] b{color:var(--blue)}
   .lab-tab[aria-selected="true"] span{color:var(--ink)}
 
   .lab-body{min-width:0}
-  .stage{position:relative; height:clamp(220px,30vw,340px); border-radius:var(--r-lg); border:1px solid var(--line); background:#fff; overflow:hidden; isolation:isolate}
+  .stage{position:relative; height:clamp(240px,32vw,400px); border-radius:var(--r-lg); border:1px solid var(--line); background:#fff; overflow:hidden; isolation:isolate; box-shadow:0 18px 40px rgba(0,0,0,.06)}
   .lab-panel{position:absolute; inset:0; display:none}
   .lab-panel.on{display:block}
   .lab-canvas{display:block; width:100%; height:100%}
@@ -302,8 +321,17 @@
     .rb-ch{transition:none !important; opacity:1 !important; transform:none !important; filter:none !important}
   }
 
+  @media (max-width:860px){
+    .copy{padding:9px 15px; font-size:13px; min-height:40px}
+    .peek summary{min-height:44px; display:flex; align-items:center}
+    details.faq-item summary{min-height:48px}
+  }
   @media (max-width:720px){
     .wrap{padding:0 18px}
+    .copy{min-height:44px; padding:0 16px}
+    .chip{min-height:40px; padding:8px 14px}
+    .toc-first{min-height:44px}
+    .lab-tab{min-height:52px}
     .hero-grid{gap:10px}
     .road{grid-template-columns:1fr; gap:8px}
     .road-arrow{display:none}
@@ -367,7 +395,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <div class="brandbar">@unprompted.note <span>· 생존치트키 #009</span></div>
+    <div class="brandbar">@unprompted.note <span>· AI × 디자인 × 생각 #009</span></div>
   </div>
 </header>
 
@@ -378,7 +406,7 @@
     <div class="hero-txt">
       <div class="eyebrow">Design Materials · P009</div>
       <h1>디자이너 vs 엔지니어<br />경계가 무너질 때<br />엔지니어가 준비해야 할 것</h1>
-      <p class="lead">Paper Shaders·Cobe/drei·React Bits·Magic UI. 공개 레포 네 자리를 <b>어디에 쓰는지</b>와 라이선스·모바일 무게까지 같이 적었습니다. 코딩을 몰라도 주소 하나 던지면 됩니다.</p>
+      <p class="lead">Paper Shaders·Cobe/drei·React Bits·Magic UI. 공개 레포 네 자리를 <b>어디에 쓰는지</b>와 라이선스·모바일 무게까지 정리했습니다. 코딩을 몰라도 주소 하나면 됩니다.</p>
     </div>
     <div class="hero-art">
       <img src="./assets/UPD_A_08_wave.png" alt="손을 들어 가리키는 물방울 캐릭터" />
@@ -390,7 +418,7 @@
   <div class="wrap">
     <div class="hello-card">
       <p><b>안녕하세요, @unprompted.note입니다.</b> 릴스에서 보신 공개 레포 네 자리, 어디에 쓰는지와 라이선스까지 한 장에 담았어요.</p>
-      <p>요즘은 사이트 하나 만드는 데 디자이너가 꼭 필요하진 않더라고요. 원하는 느낌을 말로 정리하고 좋은 공개 재료를 건네면, 클로드가 그 자리에서 화면으로 보여줍니다. 문제는 그 <b>재료를 모르면 늘 같은 회색 카드와 밋밋한 버튼</b>이 나온다는 것.</p>
+      <p>원하는 느낌을 말로 정리하고 좋은 공개 재료를 건네면, 클로드가 그 자리에서 화면으로 보여줍니다. 문제는 그 <b>재료를 모르면 늘 같은 회색 카드와 밋밋한 버튼</b>이 나온다는 것.</p>
       <p>‘정크노션’, ‘AI Slop’ 정말 싫어합니다. 자료 직접 테스트하고 수정하며 정성스럽게 만들고있어요.</p>
       <div class="sign">
         <img src="./assets/UPD_A_21c_done-final.png" alt="" />
@@ -405,7 +433,7 @@
     <div class="quick">
       <div>
         <h2 class="quick-title">⚡️ 바로 복붙 프롬프트</h2>
-        <p>아래 한 장이면 시작됩니다. 레포 주소와 원하는 느낌만 내 것으로 바꿔 넣으세요.</p>
+        <p>아래 한 장이면 시작됩니다. 레포 주소와 원하는 느낌만 바꿔 넣으세요.</p>
       </div>
       <button class="quick-btn" data-copy="q1">프롬프트 복사하기</button>
     </div>
@@ -441,7 +469,7 @@
     <div class="sec-head">
       <span class="step-tag"><em>TRY</em><i>·</i>먼저 눌러보기</span>
       <h2 class="title">말로 읽기 전에,<br />다섯 개를 한 번씩 눌러보세요</h2>
-      <p class="sec-lead">다섯 개 모두 <b>라이브러리를 불러오지 않고 HTML·CSS·Canvas로 같은 움직임만 다시 만든 미니 샘플</b>입니다. drei 자리에는 유리 향수병을 돌리고 띄우는 장면을 Canvas 3D로 얹었습니다. 어느 탭이든 누르면 바로 뜨고, 무게와 결부터 비교해 보세요.</p>
+      <p class="sec-lead">다섯 개 모두 <b>라이브러리 없이 HTML·CSS·Canvas로 같은 움직임만 다시 만든 샘플</b>이에요. drei 자리에는 유리 향수병을 Canvas 3D로 얹었습니다. 탭을 누르면 바로 뜹니다.</p>
     </div>
 
     <div class="labs">
@@ -452,8 +480,8 @@
         <button class="lab-tab" type="button" role="tab" id="tab-cobe" aria-controls="panel-cobe" aria-selected="false" tabindex="-1" data-tab="cobe">
           <b>02</b><span>Cobe</span><i>돌려보는 지구본</i>
         </button>
-        <button class="lab-tab" type="button" role="tab" id="tab-drei" aria-controls="panel-drei" data-tab="drei" tabindex="-1"><b>02b</b><span>drei</span><i>제품 돌려보기</i></button>
-<button class="lab-tab" type="button" role="tab" aria-selected="false" id="tab-bits" aria-controls="panel-bits" aria-selected="false" tabindex="-1" data-tab="bits">
+        <button class="lab-tab" type="button" role="tab" id="tab-drei" aria-controls="panel-drei" aria-selected="false" data-tab="drei" tabindex="-1"><b>02b</b><span>drei</span><i>제품 돌려보기</i></button>
+<button class="lab-tab" type="button" role="tab" id="tab-bits" aria-controls="panel-bits" aria-selected="false" tabindex="-1" data-tab="bits">
           <b>03</b><span>React Bits</span><i>한 글자씩 떠오르기</i>
         </button>
         <button class="lab-tab" type="button" role="tab" id="tab-magic" aria-controls="panel-magic" aria-selected="false" tabindex="-1" data-tab="magic">
@@ -507,11 +535,11 @@
           </div>
         </div>
         <div class="lab-foot" data-foot="cobe">
-          <p class="lab-cap">도트 1,000여 개를 위도·경도로 배치하고 앞면만 그립니다. 청록 점 세 개가 서울·도쿄·뉴욕이고, 끌면 돌아가고 손을 떼면 다시 천천히. 이 캔버스는 <b>Cobe</b>로 만든 예시고, 제품·로고를 유리처럼 돌리는 쪽은 같은 자리의 <b>drei</b>입니다. <a href="#cobe">02 Cobe · drei 자세히</a></p>
+          <p class="lab-cap">도트 1,000여 개를 위도·경도로 배치합니다. 청록 점 세 개는 서울·도쿄·뉴욕, 끌면 돌고 놓으면 다시 돕니다. 제품·로고를 유리처럼 돌리는 쪽은 같은 자리의 <b>drei</b>예요. <a href="#cobe">02 Cobe · drei 자세히</a></p>
           <div class="lab-ctl"><button class="chip" type="button" data-act="glreset">처음 각도로</button></div>
         </div>
         <div class="lab-foot" data-foot="drei">
-<p class="lab-cap"><b>drei로 만드는 유리 제품 장면을 Canvas로 다시 만들었습니다.</b> 끌어서 돌리면 <code>PresentationControls</code>처럼 놓은 뒤 관성으로 조금 더 돌다가 제자리로 돌아오고, <code>Float</code>처럼 둥둥 떠 있고, 유리 두께와 가장자리에 빛이 맺힙니다. 색을 바꾸면 병과 뚜껑 색이 바로 바뀝니다. <a href="#drei">02 설명으로 →</a></p>
+<p class="lab-cap"><b>drei로 만드는 유리 제품 장면을 Canvas로 다시 만들었습니다.</b> 끌면 <code>PresentationControls</code>처럼 관성으로 조금 더 돌다 제자리로 돌아오고, <code>Float</code>처럼 떠 있습니다. 색을 바꾸면 병과 뚜껑 색이 바로 바뀝니다. <a href="#drei">02 설명으로 →</a></p>
           <div class="lab-ctl" role="group" aria-label="제품 색상">
             <button class="chip" type="button" data-drei="ocean" aria-pressed="true">오션</button>
             <button class="chip" type="button" data-drei="amber" aria-pressed="false">앰버</button>
@@ -527,7 +555,6 @@
           <p class="lab-cap">테두리 빛이 카드를 한 바퀴 돌고, 버튼 위로 빛이 훑고 지나갑니다. 카드를 눌러보면 빨라져요. <a href="#magicui">04 Magic UI 자세히</a></p>
         </div>
 
-        <p class="lab-note">다섯 개 모두 실제 라이브러리를 불러오지 않고 같은 방식만 다시 만든 샘플입니다. 실제 라이브러리를 붙이면 코드와 무게는 여기에 조금 더 붙습니다.</p>
       </div>
     </div>
   </div>
@@ -566,7 +593,7 @@
     <div class="sec-head">
       <span class="step-tag"><em>STEP 1</em><i>·</i>준비</span>
       <h2 class="title">밋밋한 건 감각이 아니라<br />재료가 없어서입니다</h2>
-      <p class="sec-lead">예전엔 한 사람이 그림을 그리고 다른 사람이 코드로 옮겼어요. 넘기는 사이에 그 느낌이 조금씩 사라졌죠. 지금은 말로 정리하고 재료를 건네면 같은 클로드가 그 자리에서 화면으로 보여줍니다.</p>
+      <p class="sec-lead">예전엔 그림과 코드 사이에서 그 느낌이 조금씩 사라졌어요. 지금은 말로 정리하고 재료를 건네면 같은 클로드가 화면으로 보여줍니다.</p>
     </div>
 
     <div class="body">
@@ -575,19 +602,19 @@
         <tbody>
           <tr>
             <td><span class="cell-lbl">그림으로 넘긴다</span><small>· 시안 → 개발</small></td>
-            <td>“이 색, 이 움직임”을 <b>화면에서 바로</b> 확인합니다. 넘기는 단계가 없으니 의도가 흐려질 자리도 없어요.</td>
+            <td>“이 색, 이 움직임”을 <b>화면에서 바로</b> 확인합니다. 넘길 단계가 없어요.</td>
           </tr>
           <tr>
             <td><span class="cell-lbl">“좀 더 세련되게”</span><small>· 말로만</small></td>
-            <td>그 말이 안 통해서 밋밋했다면, 이제는 <b>레포 주소 한 줄 + 원하는 느낌 한 줄</b>로 바꿔 말하면 됩니다.</td>
+            <td>이제는 <b>레포 주소 한 줄 + 원하는 느낌 한 줄</b>로 말하면 됩니다.</td>
           </tr>
           <tr>
             <td><span class="cell-lbl">며칠 걸리는 수정</span><small>· 왕복 3~4번</small></td>
-            <td>미리보기에서 바로 고칩니다. 마음에 안 들면 <b>그 자리에서 되돌리면</b> 그만이에요.</td>
+            <td>미리보기에서 바로 고치고, 안 들면 <b>그 자리에서 되돌리면</b> 끝이에요.</td>
           </tr>
           <tr>
             <td><span class="cell-lbl">감각이 없어서</span><small>· 재능 문제</small></td>
-            <td>대부분은 <b>재료를 안 골라서</b> 밋밋합니다. 좋은 재료를 알아보는 눈이 실력이 됐어요.</td>
+            <td>대부분은 <b>재료를 안 골라서</b> 밋밋합니다. 좋은 재료를 알아보는 눈이 실력이에요.</td>
           </tr>
         </tbody>
       </table>
@@ -595,7 +622,6 @@
       <div class="note blue">
         <span class="label">그래서 고르는 눈이 실력입니다</span>
         <p>재료가 넘치니까, 이제 어려운 건 만드는 게 아니라 <b>안 넣는 일</b>이에요. 첫 화면의 주인공은 하나, 라이선스는 한 번 확인, 모바일 무게는 먼저 보기. 이 셋만 지키면 결과가 달라집니다.</p>
-        <p>아래 네 자리는 제가 직접 열어서 라이선스 파일까지 확인한 것들입니다. 02는 같은 자리에 두 가지 선택지(Cobe·drei)예요. 뭘 할 수 있고 뭘 하면 안 되는지도 같이 적었어요.</p>
       </div>
 
       <h3 class="sub" id="diag">내 화면에 뭐가 빠졌는지 — 30초 자가진단</h3>
@@ -616,7 +642,7 @@
     <div class="sec-head">
       <span class="step-tag"><em>STEP 2</em><i>·</i>세팅</span>
       <h2 class="title">네 자리를 같은 기준으로<br />놓고 봤습니다</h2>
-      <p class="sec-lead">무엇을 하는지 · 어디에 쓰는지 · 프레임워크 · 라이선스 · 주의. 라이선스는 README가 아니라 저장소의 라이선스 파일을 직접 열어 확인했고, 01·03·04는 2026년 12월 13일에, 02의 drei는 12월 15일에 다시 확인했습니다.</p>
+      <p class="sec-lead">무엇을 하는지 · 어디에 쓰는지 · 프레임워크 · 라이선스 · 주의. 라이선스는 저장소의 라이선스 파일을 직접 열어 확인했습니다(01·03·04 12월 13일, 02 drei 12월 15일).</p>
     </div>
 
     <div class="repos">
@@ -631,10 +657,10 @@
         <p class="repo-line">배경이 숨 쉬듯 천천히 움직입니다. 사진 한 장 없이도 화면이 살아 있어 보여요.</p>
         <a class="repo-link" href="https://github.com/paper-design/shaders" target="_blank" rel="noopener">github.com/paper-design/shaders</a>
         <dl class="spec">
-          <div><dt>무엇</dt><dd>캔버스로 그리는 셰이더 모음. 메시 그라데이션·그레인·도트 오빗 같은 효과를 <b>이미지 파일 없이 코드로</b> 그립니다. 의존성이 없습니다.</dd></div>
+          <div><dt>무엇</dt><dd>캔버스로 그리는 셰이더 모음. 메시 그라데이션·그레인·도트 오빗 효과를 <b>이미지 파일 없이 코드로</b> 그립니다. 의존성 0.</dd></div>
           <div><dt>쓰는 자리</dt><dd>히어로 배경, 섹션 사이 구분, 카드 뒤의 은은한 질감. 글자를 위에 얹을 때는 대비부터 확인하세요.</dd></div>
           <div><dt>프레임워크</dt><dd>React는 <b>@paper-design/shaders-react</b>(React 18·19), 그냥 HTML이면 <b>@paper-design/shaders</b>. 같은 효과를 두 패키지로 냅니다.</dd></div>
-          <div><dt>라이선스</dt><dd><span class="lic">Apache-2.0</span> — 상업 사이트에 <b>출처 표기 없이</b> 써도 됩니다. 라이브러리 코드를 다른 도구에 넣어 <b>배포</b>할 때만 LICENSE·NOTICE를 남기세요.</dd></div>
+          <div><dt>라이선스</dt><dd><span class="lic">Apache-2.0</span> — 상업 사이트에 <b>출처 표기 없이</b> 써도 됩니다. 코드를 다른 도구에 넣어 <b>배포</b>할 때만 LICENSE·NOTICE를 남기세요.</dd></div>
           <div><dt>주의</dt><dd><b>0.0.x 버전</b>이라 소수점 아래에서 호환이 깨질 수 있어요. README도 버전을 고정(pin)하라고 적어둡니다. <em>2026-12-13 기준 최신 0.0.84</em></dd></div>
         </dl>
         <div class="prompt">
@@ -791,13 +817,13 @@
       </tbody>
     </table>
 
-    <h3 class="sub" id="check">라이선스 · 프레임워크 · 모바일, 이 셋만 확인하세요</h3>
+    <h3 class="sub" id="check">쓰기 전에 확인할 다섯 가지</h3>
     <ul class="care">
-      <li><span class="em">⚖️</span><div><b>라이선스는 “팔아도 되나”만 보면 됩니다</b><span class="t">내 사이트에 쓰는 건 네 자리 다 됩니다. 갈리는 건 재배포예요. Paper Shaders는 Apache-2.0(코드를 다른 도구에 넣어 배포할 때만 고지 유지), Cobe·Magic UI·drei는 MIT, React Bits는 MIT+Commons Clause라 <b>컴포넌트 자체를 파는 것만</b> 막습니다.</span></div></li>
-      <li><span class="em">🧩</span><div><b>프레임워크가 안 맞으면 재료도 반쪽</b><span class="t">Cobe와 Paper Shaders는 바닐라로도 돌아가지만, React Bits와 Magic UI, 02의 drei는 React가 있어야 돌아갑니다. React가 아니면 같은 효과를 CSS로 다시 만드는 쪽이 빠를 때도 있어요.</span></div></li>
-      <li><span class="em">📱</span><div><b>모바일이 먼저, 예쁜 건 그다음</b><span class="t">픽셀 비율 상한(2), 화면 밖에서 렌더 정지, 탭이 가려지면 정지. 이 세 줄만 프롬프트에 넣어도 발열과 배터리가 달라집니다. 움직임이 많은 효과는 아이폰에서 특히 티가 나요.</span></div></li>
-      <li><span class="em">♿</span><div><b>움직임 줄이기 설정은 선택이 아닙니다</b><span class="t">아이폰·안드로이드·맥 모두 ‘동작 줄이기’ 설정이 있고, 브라우저는 그걸 <b>prefers-reduced-motion</b>으로 알려줍니다. 어지럼증이 있는 사람에게는 움직이는 배경이 불편함이 아니라 문제가 됩니다. 정지 이미지로 대체하세요.</span></div></li>
-      <li><span class="em">📌</span><div><b>0.0.x는 버전을 못 박아 두세요</b><span class="t">Paper Shaders는 0.0.x에서 호환이 깨질 수 있다고 공식 README에 적혀 있습니다. package.json에 <b>"0.0.84"</b>처럼 정확히 적고, <b>^</b>를 붙이지 마세요. 나머지 셋도 업그레이드는 한 번에 하나씩.</span></div></li>
+      <li><span class="em">⚖️</span><div><b>라이선스는 “팔아도 되나”만 보면 됩니다</b><span class="t">내 사이트에 쓰는 건 네 자리 다 됩니다. 갈리는 건 재배포예요. React Bits만 MIT+Commons Clause라 <b>컴포넌트 자체를 파는 것</b>을 막고, Cobe·Magic UI·drei는 MIT, Paper Shaders는 Apache-2.0입니다.</span></div></li>
+      <li><span class="em">🧩</span><div><b>프레임워크가 안 맞으면 재료도 반쪽</b><span class="t">Cobe와 Paper Shaders는 바닐라에서 돌지만, React Bits·Magic UI·drei는 React가 있어야 합니다. 아니면 같은 효과를 CSS로 다시 만드는 쪽이 빨라요.</span></div></li>
+      <li><span class="em">📱</span><div><b>모바일이 먼저, 예쁜 건 그다음</b><span class="t">픽셀 비율 상한 2, 화면 밖·탭이 가려지면 렌더 정지. 이 세 줄만 프롬프트에 넣어도 발열과 배터리가 달라집니다.</span></div></li>
+      <li><span class="em">♿</span><div><b>움직임 줄이기 설정은 선택이 아닙니다</b><span class="t">브라우저는 ‘동작 줄이기’ 설정을 <b>prefers-reduced-motion</b>으로 알려줍니다. 어지럼증이 있는 사람에게는 움직이는 배경이 문제가 되니 정지 이미지로 대체하세요.</span></div></li>
+      <li><span class="em">📌</span><div><b>0.0.x는 버전을 못 박아 두세요</b><span class="t">Paper Shaders README도 버전을 고정하라고 안내합니다. package.json에 <b>"0.0.84"</b>처럼 정확히 적고 <b>^</b>는 붙이지 마세요.</span></div></li>
     </ul>
   </div>
 </section>
@@ -807,7 +833,7 @@
     <div class="sec-head">
       <span class="step-tag"><em>STEP 3</em><i>·</i>사용</span>
       <h2 class="title">네 개 다 넣으면<br />놀이공원 됩니다</h2>
-      <p class="sec-lead">한 화면의 주인공은 하나. 효과는 섹션마다 하나, 페이지 전체로는 두 개까지가 한계예요. 그 이상은 예뻐지는 게 아니라 시끄러워집니다.</p>
+      <p class="sec-lead">한 화면의 주인공은 하나. 섹션마다 하나, 페이지 전체로는 두 개까지. 그 이상은 예뻐지는 게 아니라 시끄러워집니다.</p>
     </div>
 
     <div class="body">
@@ -846,8 +872,8 @@
 
       <div class="note" id="cost">
         <span class="label">클로드 코드는 무료가 아닙니다</span>
-        <p>이 작업은 클로드에게 파일을 고치게 하는 일이라 <b>클로드 코드</b>가 편합니다. 클로드 코드는 무료 플랜에 없고, <b>Pro 월 $20</b>(연 결제 시 월 $17)부터, Max 월 $100, Ultra 월 $200입니다. 사용량은 채팅과 같은 한도를 나눠 씁니다.</p>
-        <p>돈을 안 쓰고 싶으면 <b>웹 클로드에 코드를 받아 직접 붙이는 방법</b>도 있습니다. 다만 파일이 여러 개로 늘어나면 손이 많이 가요. 처음 한 번은 무료로 해보고, 계속 할 것 같으면 그때 결제해도 늦지 않습니다.</p>
+        <p>이 작업은 <b>클로드 코드</b>가 편합니다. 무료 플랜에는 없고, <b>Pro 월 $20</b>(연 결제 시 월 $17)부터, Max 월 $100, Ultra 월 $200입니다. 사용량은 채팅과 한도를 나눠 씁니다.</p>
+        <p>무료로 하려면 <b>웹 클로드에서 코드를 받아 직접 붙여도</b> 됩니다. 파일이 두세 개면 오히려 금방 끝나요. 계속 할 것 같으면 그때 결제해도 늦지 않습니다.</p>
       </div>
 
       <h3 class="sub" id="faq">여기까지 했는데 궁금한 것</h3>
@@ -855,29 +881,27 @@
         <details class="faq-item">
           <summary>코딩을 하나도 모르는데 가능한가요?</summary>
           <div class="answer">
-            <p>레포 주소 한 줄, 원하는 느낌 한 줄이면 시작됩니다. 클로드가 어떤 파일을 어떻게 고칠지 알려주고, 명령어도 같이 적어줍니다.</p>
-            <p>다만 브랜치 만들기, 빌드 확인은 처음 한 번은 낯설 거예요. 위 프롬프트에 “내가 복붙할 명령어를 하나씩 알려줘”를 붙이면 순서대로 안내합니다.</p>
+            <p>레포 주소 한 줄, 원하는 느낌 한 줄이면 시작됩니다. 클로드가 고칠 파일과 명령어도 같이 알려줘요.</p>
+            <p>브랜치·빌드가 낯설면 위 프롬프트에 “내가 복붙할 명령어를 하나씩 알려줘”를 붙이세요.</p>
           </div>
         </details>
         <details class="faq-item">
           <summary>React를 안 쓰는데 쓸 수 있나요?</summary>
           <div class="answer">
-            <p>Cobe와 Paper Shaders는 됩니다. 둘 다 프레임워크 없이 동작하고, 캔버스 하나만 있으면 붙습니다.</p>
-            <p>React Bits와 Magic UI는 React 컴포넌트라 그냥 HTML에는 안 들어가요. 02에서 drei를 골라도 React에 three까지 필요합니다. 대신 비슷한 효과를 CSS 애니메이션으로 다시 만들어 달라고 하면 됩니다.</p>
+            <p>Cobe와 Paper Shaders는 됩니다. 프레임워크 없이 캔버스 하나만 있으면 붙어요.</p>
+            <p>React Bits·Magic UI는 React 컴포넌트라 그냥 HTML에는 안 들어가요. drei도 React에 three까지 필요합니다. 비슷한 효과를 CSS 애니메이션으로 다시 만들어 달라고 하면 됩니다.</p>
           </div>
         </details>
         <details class="faq-item">
           <summary>회사 사이트에 써도 되나요?</summary>
           <div class="answer">
-            <p>네 자리 다 회사 사이트에 쓰는 건 됩니다. Paper Shaders는 Apache-2.0, Cobe·Magic UI·drei는 MIT, React Bits는 MIT+Commons Clause예요.</p>
-            <p>막히는 건 <b>재배포</b>입니다. React Bits 컴포넌트를 모아서 다른 사람에게 팔거나, 같은 기능을 호스팅 서비스로 파는 건 안 됩니다. 회사 내부 규정·법무 검토가 따로 있다면 그쪽이 우선이고요.</p>
+            <p>네 자리 다 회사 사이트에 쓰는 건 됩니다. 막히는 건 <b>재배포</b>예요. React Bits 컴포넌트를 모아 팔거나 같은 기능을 호스팅 서비스로 파는 건 안 됩니다. 회사 규정·법무 검토가 있으면 그쪽이 우선이고요.</p>
           </div>
         </details>
         <details class="faq-item">
           <summary>Magic UI Pro를 사야 하나요?</summary>
           <div class="answer">
-            <p>아니요. 저장소의 무료 컴포넌트 150개로 랜딩은 거의 다 됩니다. Pro는 템플릿과 페이지 섹션이고, 1회 결제(2026-12-13 기준 $199)에 환불이 없습니다.</p>
-            <p>무료로 만들어 보고, 같은 배치를 다섯 번쯤 반복하고 있다 싶을 때 사세요.</p>
+            <p>아니요. 무료 컴포넌트 150개로 랜딩은 거의 다 됩니다. Pro는 템플릿·페이지 섹션이고 1회 결제(2026-12-13 기준 $199)에 환불이 없어요. 무료로 만들어 보고, 같은 배치를 다섯 번쯤 반복할 때 사세요.</p>
           </div>
         </details>
         <details class="faq-item">
@@ -890,8 +914,7 @@
         <details class="faq-item">
           <summary>무료로만 하고 싶어요</summary>
           <div class="answer">
-            <p>레포 네 자리와 무료 컴포넌트는 모두 무료입니다. 돈이 드는 건 클로드 코드(유료 요금제) 쪽이에요.</p>
-            <p>웹 클로드 무료로 코드를 받아 직접 붙이는 방법도 충분히 됩니다. 효과 하나만 붙이는 작업이면 파일도 두세 개라 금방 끝나요.</p>
+            <p>레포 네 자리와 무료 컴포넌트는 모두 무료입니다. 돈이 드는 건 클로드 코드 쪽이에요. 웹 클로드 무료로 코드를 받아 직접 붙여도, 효과 하나면 파일이 두세 개라 금방 끝납니다.</p>
           </div>
         </details>
       </div>
@@ -904,11 +927,25 @@
     <img src="./assets/UPD_A_21c_done-final.png" alt="두 팔을 번쩍 든 물방울 캐릭터" />
     <h2>여기까지예요</h2>
     <p>재료는 네 개, 답은 하나입니다. 오늘은 제일 눈에 거슬리는 그 자리 하나에만 붙여보세요.</p>
-    <p>효과를 고르는 기준은 <b>“이게 없으면 내 사이트가 남들과 똑같아 보이는가”</b> 하나면 충분해요.</p>
+    <p>기준은 <b>“이게 없으면 내 사이트가 남들과 똑같아 보이는가”</b> 하나면 충분해요.</p>
     <p>댓글에 <b>[보는 눈]</b>을 남기면 이 가이드 링크를 DM으로 보내드려요.</p>
-    <div class="save">🫧 생존치트키와 효율화 시스템은 @unprompted.note에서 계속 올려요</div>
+    <div class="save">🫧 AI × 디자인 × 생각, @unprompted.note에서 계속 올려요</div>
   </div>
 </div>
+
+<section class="history" id="history" aria-label="개정 히스토리">
+  <div class="wrap">
+    <details class="hist">
+      <summary><span class="hist-badge">업데이트 기록</span><span class="hist-title">개정 히스토리</span><span class="hist-date">2026.12.17</span></summary>
+      <ul class="hist-list">
+        <li><b>브랜드 표기</b> 헤더·하단을 채널 이름 ‘AI × 디자인 × 생각’으로 통일</li>
+        <li><b>중복 정리</b> 체험 안내문·주의 목록에서 겹치던 설명 삭제, 제목과 항목 수 맞춤(다섯 가지)</li>
+        <li><b>접근성</b> 체험 탭의 중복 aria-selected 속성 수정, 복사·칩·탭 버튼 터치 영역 확대와 포커스 표시</li>
+        <li><b>UI/UX</b> 체험 스테이지·활성 탭·카드 그림자와 여백 조정, 긴 문단 축소</li>
+      </ul>
+    </details>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
