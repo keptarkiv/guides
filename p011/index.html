@@ -504,6 +504,32 @@
     .quick .quick-btn{transition:none}
     .confetti-bit{display:none}
   }
+
+  /* ── 셀프 유지보수 ⚒️ · 원본 릴스 배너 (2026-12-17) ── */
+  .reel-wrap{padding:12px 0 0}
+  .reel-banner{display:flex; align-items:center; gap:9px; min-height:46px; padding:0 15px; border:1px solid rgba(0,113,227,.22); border-radius:14px; background:var(--blue-soft); color:var(--blue); font-size:13.5px; font-weight:600; letter-spacing:-0.01em; line-height:1.4; transition:border-color .15s, transform .15s}
+  .reel-banner:hover{border-color:var(--blue); transform:translateY(-1px)}
+  .reel-banner .rb-ico{font-size:15px; line-height:1}
+  .reel-banner .rb-txt{flex:1 1 auto; min-width:0}
+  .reel-banner .rb-arrow{margin-left:auto; font-weight:500}
+  .sc{display:grid; gap:10px}
+  .sc-item{background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:13px 16px 14px}
+  .sc-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .sc-when{font-size:13.5px; font-weight:600; color:var(--ink); letter-spacing:-0.01em; line-height:1.42}
+  .sc-say{margin:4px 0 0; font-size:15px; line-height:1.62; color:var(--ink-2); font-weight:500}
+  .sc-say .q{color:var(--faint)}
+  .copy.lite{color:var(--ink); background:#fff; border-color:#d8d8de; font-size:12px; padding:6px 12px}
+  .copy.lite:hover{background:var(--soft)}
+  .copy.lite.done{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .lnk{color:var(--blue); font-weight:500; text-decoration:underline; text-underline-offset:2px}
+  .lnk:hover{text-decoration:none}
+  @media (max-width:640px){
+    .sc-item{padding:12px 14px 13px}
+    .sc-say{font-size:14.5px}
+  }
+  @media (max-width:430px){
+    .copy.lite{min-height:44px; padding:0 14px}
+  }
 </style>
 </head>
 <body>
@@ -534,11 +560,17 @@
     <div class="hello-card">
       <p><b>안녕하세요, @unprompted.note입니다.</b> 릴스에서 보신 리퀴드 글래스, 스크립트 한 줄 붙이는 법부터 직접 만져보는 데모까지 담았어요.</p>
       <p>‘정크노션’, ‘AI Slop’ 정말 싫어합니다. 자료 직접 테스트하고 수정하며 정성스럽게 만들고있어요.</p>
-      <div class="sign">
-        <img src="./assets/UPD_A_13_typing.png" alt="" />
-        <span>1X년차 연구원 · Home PM</span>
-      </div>
     </div>
+  </div>
+</div>
+
+<div class="reel-wrap">
+  <div class="wrap">
+    <a class="reel-banner" href="https://www.instagram.com/reel/DhAlf29vAxC/" target="_blank" rel="noopener" aria-label="이 가이드의 원본 릴스 다시 보기 (새 창)">
+      <span class="rb-ico" aria-hidden="true">🎬</span>
+      <span class="rb-txt">이 가이드의 원본 릴스 다시 보기</span>
+      <span class="rb-arrow" aria-hidden="true">→</span>
+    </a>
   </div>
 </div>
 
@@ -694,7 +726,7 @@
       <div class="road-arrow" aria-hidden="true">→</div>
       <div class="road-step">
         <a class="road-top" href="#how"><span class="road-no">02</span><span class="road-name">세팅</span></a>
-        <div class="road-links"><a href="#how">붙이는 법</a><a href="#limits">한계</a><a href="#diff">P006 차이</a></div>
+        <div class="road-links"><a href="#how">붙이는 법</a><a href="#limits">한계</a><a href="#diff">애플 편 차이</a></div>
       </div>
       <div class="road-arrow" aria-hidden="true">→</div>
       <div class="road-step">
@@ -900,40 +932,40 @@
       <p>다른 도메인의 이미지·영상을 배경으로 쓰려면 서버가 <code>Access-Control-Allow-Origin</code> 헤더를 보내줘야 해요. 없으면 콘솔 경고와 함께 <b>기본 오로라로 조용히 바뀝니다</b>.</p>
       <p>이미지를 <b>같은 도메인</b>(예: <code>public/assets/</code>)에 복사해 상대 경로로 넣으면 끝이에요.</p>
 
-      <h3 class="sub" id="diff">P006 것과 뭐가 달라요?</h3>
-      <p>P006에서 다룬 것은 <code>dashersw/liquid-glass-js</code>, 여기 것은 <code>MuhammadaliMS/liquid-glass</code>로 <b>다른 라이브러리</b>예요. 이름만 비슷해서 자주 헷갈리니 표로 정리했어요.</p>
+      <h3 class="sub" id="diff">Apple 디자인 스킬 편과 뭐가 달라요?</h3>
+      <p><a class="lnk" href="../p006/" target="_blank" rel="noopener">Apple 디자인 스킬 편 가이드</a>(<a class="lnk" href="https://www.instagram.com/reel/Dg4wjMnzBl3/" target="_blank" rel="noopener">원본 릴스</a>)에서 다룬 것은 <code>dashersw/liquid-glass-js</code>, 여기 것은 <code>MuhammadaliMS/liquid-glass</code>로 <b>다른 라이브러리</b>예요. 이름만 비슷해서 자주 헷갈리니 표로 정리했어요.</p>
       <table class="tbl">
-        <thead><tr><th>항목</th><th>P006 · dashersw/liquid-glass-js</th><th>P011 · MuhammadaliMS/liquid-glass</th></tr></thead>
+        <thead><tr><th>항목</th><th>Apple 디자인 스킬 편 · dashersw/liquid-glass-js</th><th>이 가이드 · MuhammadaliMS/liquid-glass</th></tr></thead>
         <tbody>
           <tr>
             <td><span class="cell-lbl">무엇을 굴절하나</span></td>
-            <td><small class="col-tag">P006 · dashersw</small>html2canvas로 페이지 전체를 한 번 찍은 <b>스냅샷</b></td>
-            <td><small class="col-tag">P011 · MuhammadaliMS</small><code>&lt;liquid-glass&gt;</code> 안에 넣은 <b>배경 이미지·영상·오로라</b></td>
+            <td><small class="col-tag">Apple 디자인 스킬 편 · dashersw</small>html2canvas로 페이지 전체를 한 번 찍은 <b>스냅샷</b></td>
+            <td><small class="col-tag">이 가이드 · MuhammadaliMS</small><code>&lt;liquid-glass&gt;</code> 안에 넣은 <b>배경 이미지·영상·오로라</b></td>
           </tr>
           <tr>
             <td><span class="cell-lbl">실시간성</span></td>
-            <td><small class="col-tag">P006 · dashersw</small>1회성. 영상·스크롤·애니메이션은 반영되지 않음</td>
-            <td><small class="col-tag">P011 · MuhammadaliMS</small>매 프레임 다시 그려 <b>실시간</b>으로 반영</td>
+            <td><small class="col-tag">Apple 디자인 스킬 편 · dashersw</small>1회성. 영상·스크롤·애니메이션은 반영되지 않음</td>
+            <td><small class="col-tag">이 가이드 · MuhammadaliMS</small>매 프레임 다시 그려 <b>실시간</b>으로 반영</td>
           </tr>
           <tr>
             <td><span class="cell-lbl">설치와 의존성</span></td>
-            <td><small class="col-tag">P006 · dashersw</small>클래스 API + html2canvas CDN 의존, 요소마다 캔버스</td>
-            <td><small class="col-tag">P011 · MuhammadaliMS</small>스크립트 한 줄, 런타임 의존성 0, 씬마다 WebGL 캔버스 하나</td>
+            <td><small class="col-tag">Apple 디자인 스킬 편 · dashersw</small>클래스 API + html2canvas CDN 의존, 요소마다 캔버스</td>
+            <td><small class="col-tag">이 가이드 · MuhammadaliMS</small>스크립트 한 줄, 런타임 의존성 0, 씬마다 WebGL 캔버스 하나</td>
           </tr>
           <tr>
             <td><span class="cell-lbl">WebGL이 없을 때</span></td>
-            <td><small class="col-tag">P006 · dashersw</small>에러를 남기고 아무것도 그려지지 않음</td>
-            <td><small class="col-tag">P011 · MuhammadaliMS</small><b>프로스트 CSS로 자동 폴백</b></td>
+            <td><small class="col-tag">Apple 디자인 스킬 편 · dashersw</small>에러를 남기고 아무것도 그려지지 않음</td>
+            <td><small class="col-tag">이 가이드 · MuhammadaliMS</small><b>프로스트 CSS로 자동 폴백</b></td>
           </tr>
           <tr>
             <td><span class="cell-lbl">드래그 렌즈</span></td>
-            <td><small class="col-tag">P006 · dashersw</small>없음</td>
-            <td><small class="col-tag">P011 · MuhammadaliMS</small><code>glass-drag</code>로 지원</td>
+            <td><small class="col-tag">Apple 디자인 스킬 편 · dashersw</small>없음</td>
+            <td><small class="col-tag">이 가이드 · MuhammadaliMS</small><code>glass-drag</code>로 지원</td>
           </tr>
           <tr>
             <td><span class="cell-lbl">어울리는 곳</span></td>
-            <td><small class="col-tag">P006 · dashersw</small>페이지 전체를 유리 뒤에 넣고 싶을 때</td>
-            <td><small class="col-tag">P011 · MuhammadaliMS</small>히어로·네비·카드처럼 섹션 하나를 진짜 유리로 만들 때</td>
+            <td><small class="col-tag">Apple 디자인 스킬 편 · dashersw</small>페이지 전체를 유리 뒤에 넣고 싶을 때</td>
+            <td><small class="col-tag">이 가이드 · MuhammadaliMS</small>히어로·네비·카드처럼 섹션 하나를 진짜 유리로 만들 때</td>
           </tr>
         </tbody>
       </table>
@@ -948,7 +980,8 @@
         <li><a href="https://github.com/MuhammadaliMS/liquid-glass" target="_blank" rel="noopener">github.com/MuhammadaliMS/liquid-glass</a><span>저장소 · MIT © 2026 zerowing</span></li>
         <li><a href="https://zerowing.in/glass/" target="_blank" rel="noopener">zerowing.in/glass</a><span>공식 데모</span></li>
         <li><a href="https://claude.ai/artifact/EuxJ5jbfJhSVYU3gf1WoNq" target="_blank" rel="noopener">Claude Artifact · Glass Sidebar UI</a><span>clevr_ai · 다크 글래스 사이드바</span></li>
-        <li><a href="../p006/" target="_blank" rel="noopener">P006 · Apple 디자인 스킬 3가지</a><span>P006에서 다룬 다른 라이브러리</span></li>
+        <li><a href="../p006/" target="_blank" rel="noopener">Apple 디자인 스킬 3가지 — 가이드</a><span>Apple 디자인 스킬 편</span></li>
+        <li><a href="https://www.instagram.com/reel/Dg4wjMnzBl3/" target="_blank" rel="noopener">Apple 디자인 스킬 3가지 — 원본 릴스</a><span>@unprompted.note</span></li>
       </ul>
     </div>
   </div>
@@ -1068,18 +1101,6 @@ Glass needs a backdrop to show up. Put it over the best-looking background in my
         </li>
       </ol>
 
-      <h3 class="sub" id="say">이럴 때 이렇게 말하기</h3>
-      <table class="tbl">
-        <thead><tr><th>증상</th><th>이렇게 말하면 됩니다</th></tr></thead>
-        <tbody>
-          <tr><td>굴절이 안 보이고 그냥 흐려요</td><td class="say">“배경 이미지가 같은 도메인에 있는지 확인하고, --glass-depth 1.4, --glass-dome 1.2로 올려줘”</td></tr>
-          <tr><td>배경이 오로라로 바뀌었어요</td><td class="say">“CORS 때문이야. 이미지를 public/assets로 복사하고 backdrop을 상대 경로로 다시 넣어줘”</td></tr>
-          <tr><td>글자가 안 읽혀요</td><td class="say">“dim을 0.25로 올리고, 그 유리에 --glass-frost 0.3을 줘. 아니면 글자를 유리 밖으로 빼줘”</td></tr>
-          <tr><td>너무 촌스러워요</td><td class="say">“유리 요소를 네비 바 하나와 카드 하나로 줄이고, 버튼은 glass 대신 일반 버튼으로 남겨줘”</td></tr>
-          <tr><td>물방울 렌즈를 넣고 싶어요</td><td class="say">“작은 원형 요소에 glass와 glass-drag를 붙이고, --glass-depth 1.7, --glass-dome 1.5로 둬”</td></tr>
-        </tbody>
-      </table>
-
       <h3 class="sub">마지막 점검</h3>
       <ul class="check rich" id="check2">
         <li><i class="box"></i><span><b>배경이 &lt;liquid-glass&gt; 안에, 같은 도메인으로 들어 있다</b><i>backdrop 경로가 상대 경로다. 외부 URL이면 CORS 확인</i></span></li>
@@ -1092,7 +1113,39 @@ Glass needs a backdrop to show up. Put it over the best-looking background in my
   </div>
 </section>
 
-<section class="sec" id="faq">
+<!-- 셀프 유지보수 ⚒️ -->
+<section class="sec" id="selfcare">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title">셀프 유지보수 ⚒️</h2>
+      <p class="sec-lead"><b>이럴 때 이렇게 말하기</b> — 문장 그대로 복사해 붙여넣으세요.</p>
+    </div>
+    <div class="sc">
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">굴절이 안 보이고 그냥 흐려요</span><button class="copy lite" type="button" data-copy="sc1" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc1">배경 이미지가 같은 도메인에 있는지 확인하고, --glass-depth 1.4, --glass-dome 1.2로 올려줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">배경이 오로라로 바뀌었어요</span><button class="copy lite" type="button" data-copy="sc2" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc2">CORS 때문이야. 이미지를 public/assets로 복사하고 backdrop을 상대 경로로 다시 넣어줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">글자가 안 읽혀요</span><button class="copy lite" type="button" data-copy="sc3" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc3">dim을 0.25로 올리고, 그 유리에 --glass-frost 0.3을 줘. 아니면 글자를 유리 밖으로 빼줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">너무 촌스러워요</span><button class="copy lite" type="button" data-copy="sc4" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc4">유리 요소를 네비 바 하나와 카드 하나로 줄이고, 버튼은 glass 대신 일반 버튼으로 남겨줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">물방울 렌즈를 넣고 싶어요</span><button class="copy lite" type="button" data-copy="sc5" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc5">작은 원형 요소에 glass와 glass-drag를 붙이고, --glass-depth 1.7, --glass-dome 1.5로 둬</span><span class="q">”</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="faq">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="title">여기까지 했는데 안 될 때</h2>
@@ -1154,6 +1207,7 @@ Glass needs a backdrop to show up. Put it over the best-looking background in my
     <details class="hist">
       <summary><span class="hist-badge">업데이트 기록</span><span class="hist-title">개정 히스토리</span><span class="hist-date">2026.12.17</span></summary>
       <ul class="hist-list">
+        <li><b>2026.12.17</b> 맨 위 서명 줄을 원본 릴스 바로가기로 바꾸고, 자주 겪는 상황별 셀프 유지보수 문장에 복사 버튼을 붙였어요.</li>
         <li><b>2026.12.17</b> &lt;liquid-glass&gt; CDN 스크립트(1.1.1)와 라이브 데모가 지금도 잘 뜨는지 확인했어요.</li>
       </ul>
     </details>
