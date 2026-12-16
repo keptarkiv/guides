@@ -82,7 +82,8 @@
   .lic-list li{display:grid; grid-template-columns:26px minmax(0,1fr); gap:11px; padding:12px 0; border-top:1px solid var(--line)}
   .lic-list li:first-child{border-top:none}
   .lic-no{font-size:10.5px; font-weight:700; letter-spacing:.05em; color:var(--blue); padding-top:2px; font-variant-numeric:tabular-nums}
-  .lic-list b{display:block; font-size:14.6px; font-weight:600; letter-spacing:-0.02em; margin-bottom:3px; color:var(--ink)}
+  .lic-list li > div > b{display:block; font-size:14.6px; font-weight:600; letter-spacing:-0.02em; margin-bottom:3px; color:var(--ink)}
+  .lic-list p b{display:inline; font-weight:600; color:var(--ink); letter-spacing:0; font-size:inherit}
   .lic-list p{margin:0; font-size:13.4px; color:var(--muted); line-height:1.62}
   .lic-list code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:12.4px; background:var(--soft); border:1px solid var(--line); border-radius:5px; padding:0 5px; color:var(--ink-2); word-break:break-all}
   .lic-foot{margin:10px 0 0; padding:12px 14px; background:var(--soft-2); border:1px solid var(--line); border-radius:13px; font-size:13px; color:var(--ink-2); line-height:1.62}
@@ -380,7 +381,7 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
           <span class="lic-no">03</span>
           <div>
             <b>실행 환경과 초기 버전 제약을 확인한다</b>
-            <p>Node.js 22 이상 · Chrome/Chromium, 결과물 하나에 <b>45~90분</b>. 버전이 <code>0.2.0</code>처럼 이르면 <code>CHANGELOG.md</code>의 알려진 한계를 먼저 읽으세요. 쓰는 동안 버전을 고정해 두면 나중에 덜 깨집니다.</p>
+            <p>Node.js 22 이상 · Chrome/Chromium, 결과물 하나에 <b>45~90분</b>입니다. 버전이 <code>0.2.0</code>처럼 이르면 <code>CHANGELOG.md</code>의 알려진 한계를 먼저 읽으세요. 쓰는 동안 버전을 고정해 두면 나중에 덜 깨집니다.</p>
           </div>
         </li>
       </ol>
