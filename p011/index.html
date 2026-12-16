@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>[P011] 애플 리퀴드 글래스 — 이 코드 모르면 짝퉁 티 나요 · 스크립트 한 줄</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d1d1f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%235CE1E6'/%3E%3C/svg%3E">
+<meta name="description" content="애플 리퀴드 글래스, 이 코드 모르면 짝퉁 티 나요. CSS 블러와 진짜 굴절의 차이부터 스크립트 한 줄로 붙이는 법, 직접 만져보는 체험, 그리고 안 되는 것 하나까지 정리했습니다." />
+<script type="module" src="./liquid-glass.js"></script>
+<style>
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+  :root{
+    --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --faint:#86868b;
+    --bg:#ffffff; --soft:#f5f5f7; --soft-2:#fafafa; --line:#e6e6eb;
+    --blue:#0071e3; --blue-soft:#eaf3ff; --cyan:#5CE1E6;
+    --r-lg:26px; --r-md:18px; --r-sm:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:66px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:16.5px; line-height:1.7; letter-spacing:-0.012em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  .wrap{width:100%; max-width:980px; margin:0 auto; padding:0 24px}
+  .body p{color:var(--ink-2)}
+  .body strong,.body b{color:var(--ink); font-weight:600}
+  .nw{white-space:nowrap}
+
+  /* top bar */
+  .bar{
+    position:sticky; top:0; z-index:50; height:52px; display:flex; align-items:center;
+    background:rgba(255,255,255,.78); backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.07);
+  }
+  .bar .wrap{display:flex; align-items:center; gap:14px}
+  .brand{font-size:13.5px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap}
+  .brand span{color:var(--faint); font-weight:400}
+
+  /* hero */
+  .hero{padding:46px 0 30px}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(12px,3vw,48px); align-items:center}
+  .eyebrow{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
+  h1{margin:10px 0 14px; font-size:clamp(23px,5.2vw,64px); line-height:1.06; letter-spacing:-0.045em; font-weight:700}
+  .hero p.lead{font-size:clamp(14px,1.5vw,19px); line-height:1.58; color:var(--ink-2); margin:0; max-width:38ch; letter-spacing:-0.02em}
+  .hero-art{position:relative; display:flex; justify-content:center}
+  .hero-art::before{
+    content:""; position:absolute; inset:-8% -4% -6% -4%; border-radius:50%;
+    background:radial-gradient(circle at 52% 42%, #eef4ff 0%, #f7f7fa 46%, rgba(255,255,255,0) 72%);
+    filter:blur(2px);
+  }
+  .hero-art img{position:relative; width:clamp(88px,24vw,330px); filter:drop-shadow(0 20px 30px rgba(40,60,90,.13))}
+
+  /* 인사 */
+  .hello{padding:0}
+  .hello-card{background:var(--soft-2); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(16px,2.4vw,30px) clamp(18px,3.2vw,38px)}
+  .hello-card p{margin:0 0 9px; color:var(--ink-2); font-size:clamp(14px,1.1vw,15.5px); line-height:1.65}
+  .hello-card p:last-of-type{margin-bottom:0}
+  .hello-card b{color:var(--ink); font-weight:600}
+  .sign{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px; color:var(--faint); line-height:1}
+  .sign img{width:24px; height:24px; object-fit:contain}
+
+  /* ⚡ */
+  .quick-wrap{padding:16px 0 0}
+  .quick{background:var(--ink); color:#fff; border-radius:var(--r-lg); padding:clamp(18px,2.6vw,26px) clamp(18px,3vw,30px); display:flex; align-items:center; justify-content:space-between; gap:18px}
+  .quick-title{font-size:clamp(19px,2.4vw,24px); font-weight:700; letter-spacing:-0.03em; margin:0 0 5px; line-height:1.25}
+  .quick p{margin:0; font-size:clamp(13.5px,1.1vw,14.5px); line-height:1.55; color:rgba(255,255,255,.72)}
+  .quick-btn{appearance:none; border:0; cursor:pointer; flex:0 0 auto; font:inherit; font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); background:#fff; border-radius:999px; padding:14px 22px; transition:transform .15s, background .15s, color .15s; white-space:nowrap}
+  .quick-btn:hover{transform:translateY(-1px)}
+  .quick-btn.done{background:#34c759; color:#fff}
+  .quick-note{margin:9px 2px 0; font-size:12px; color:var(--faint)}
+  .quick-note a{color:var(--muted); border-bottom:1px solid var(--line)}
+
+  /* 로드맵 */
+  .toc{padding:24px 0 30px}
+  .toc-cap{display:block; font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); margin:0 0 10px}
+  .road{display:grid; align-items:stretch; grid-template-columns:1fr 36px 1fr 36px 1fr}
+  .road-step{min-width:0; display:flex; flex-direction:column; gap:7px; border:1px solid var(--line); border-radius:16px; background:#fff; padding:14px 16px 15px; transition:border-color .18s, box-shadow .18s}
+  .road-step:hover{border-color:#d5d5da; box-shadow:0 8px 20px rgba(0,0,0,.045)}
+  .road-top{display:flex; align-items:baseline; gap:8px; min-width:0}
+  .road-no{font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--blue); font-variant-numeric:tabular-nums}
+  .road-name{font-size:16px; font-weight:600; letter-spacing:-0.025em; color:var(--ink); white-space:nowrap}
+  .road-links{display:flex; flex-wrap:wrap; align-items:baseline; row-gap:1px; font-size:12.5px; line-height:1.5; letter-spacing:-0.012em}
+  .road-links a{color:var(--muted); transition:color .15s; white-space:nowrap}
+  .road-links a:hover{color:var(--ink)}
+  .road-links a:not(:last-child)::after{content:"·"; color:#c7c7cc; margin:0 6px; font-weight:400}
+  .road-arrow{display:flex; align-items:center; justify-content:center; color:#b4b4bb; font-size:13px; line-height:1}
+
+  .step-tag{display:inline-flex; align-items:center; gap:7px; margin:0 0 13px; padding:6px 12px 6px 11px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:11.5px; font-weight:600; letter-spacing:-0.005em; color:var(--ink-2); line-height:1}
+  .step-tag em{font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.11em; color:var(--blue)}
+  .step-tag i{font-style:normal; color:#c7c7cc; font-weight:400}
+
+  /* sections */
+  section.sec{padding:54px 0; border-top:1px solid var(--line)}
+  section.sec.alt{background:var(--soft)}
+  .sec-head{margin-bottom:26px}
+  h2.title{font-size:clamp(24px,3.2vw,36px); line-height:1.22; letter-spacing:-0.035em; margin:0 0 12px; font-weight:700}
+  .sec-lead{font-size:16px; color:var(--ink-2); margin:0; max-width:62ch}
+  h3.sub{font-size:14.5px; font-weight:600; letter-spacing:-0.01em; margin:34px 0 10px; color:var(--ink)}
+  p{margin:0 0 16px}
+
+  .tbl{width:100%; border-collapse:collapse; margin:6px 0 8px; font-size:15.5px}
+  .tbl th{text-align:left; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); font-weight:600; padding:0 0 10px; border-bottom:1px solid var(--ink)}
+  .tbl td{padding:16px 16px 16px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2); line-height:1.64}
+  .tbl td:first-child{width:31%; color:var(--ink); font-weight:600; padding-right:24px}
+  .tbl td:first-child small{display:block; font-weight:400; font-size:12px; color:var(--faint); margin-top:5px; letter-spacing:0; line-height:1.5}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl .say{color:var(--ink); font-weight:500}
+  .tbl td .cell-lbl{display:block; line-height:1.36}
+
+  .note{background:var(--soft); border-radius:var(--r-md); padding:18px 22px 18px 24px; margin:20px 0; font-size:14.5px; line-height:1.68; color:var(--ink-2)}
+  .note.blue{background:var(--blue-soft)}
+  .note b{color:var(--ink)}
+  .note .label{display:block; font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin-bottom:6px}
+  .note p{margin:0 0 8px}
+  .note p:last-child{margin-bottom:0}
+
+  .steps{counter-reset:s; list-style:none; margin:4px 0 0; padding:0}
+  .steps li{counter-increment:s; display:grid; grid-template-columns:34px 1fr; gap:14px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{content:counter(s); width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:2px}
+  .steps h4{margin:0 0 3px; font-size:15.5px; font-weight:600; letter-spacing:-0.015em}
+  .steps h4 em{font-style:normal; font-weight:500; font-size:12px; color:var(--faint); margin-left:6px}
+  .steps p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.62}
+  .steps > li > div{min-width:0}
+
+  .prompt{position:relative; margin:18px 0 8px; background:#1d1d1f; border-radius:var(--r-md); overflow:hidden}
+  .prompt-top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px 10px 16px; border-bottom:1px solid rgba(255,255,255,.09)}
+  .prompt-top span{font-size:11.5px; color:rgba(255,255,255,.55); letter-spacing:.04em}
+  .copy{appearance:none; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff; font:inherit; font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer; transition:background .15s, border-color .15s, color .15s; white-space:nowrap}
+  .copy:hover{background:rgba(255,255,255,.16)}
+  .copy.done{background:#fff; color:#1d1d1f; border-color:#fff}
+  .prompt pre{margin:0; padding:16px 18px 20px; overflow-x:auto; color:#f2f2f4; font-family:"SF Mono",ui-monospace,Menlo,Consolas,"NanumGothicCoding",monospace; font-size:12.8px; line-height:1.8; letter-spacing:0; white-space:pre-wrap; word-break:break-word}
+  .copy.lite{color:var(--ink); background:#fff; border-color:#d8d8de; font-size:12px; padding:6px 12px}
+  .copy.lite:hover{background:var(--soft)}
+  .copy.lite.done{background:var(--ink); color:#fff; border-color:var(--ink)}
+
+  .sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+  .peek{margin:10px 0 0; max-width:100%; border:1px solid var(--line); border-radius:var(--r-md); background:#fff; overflow:hidden}
+  .peek summary{list-style:none; cursor:pointer; position:relative; padding:13px 40px 13px 16px; font-size:13.5px; font-weight:600; color:var(--ink-2)}
+  .peek summary::-webkit-details-marker{display:none}
+  .peek summary::after{content:""; position:absolute; right:18px; top:50%; width:8px; height:8px; border-right:1.5px solid var(--faint); border-bottom:1.5px solid var(--faint); transform:translateY(-70%) rotate(45deg); transition:transform .2s}
+  .peek[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  .peek summary span{font-weight:400; color:var(--faint); font-size:12.5px; margin-left:6px}
+  .peek .prompt{margin:0; border-radius:0}
+  .peek .prompt-top{border-top:1px solid rgba(255,255,255,.09)}
+
+  .check{list-style:none; margin:12px 0 0; padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden}
+  .check li{display:flex; gap:12px; align-items:flex-start; padding:13px 18px; border-bottom:1px solid var(--line); cursor:pointer; background:#fff; transition:background .15s}
+  .check li:last-child{border-bottom:none}
+  .check li:hover{background:var(--soft-2)}
+  .box{width:19px; height:19px; border-radius:6px; border:1.5px solid #c7c7cc; flex:0 0 auto; margin-top:2px; position:relative; transition:.15s}
+  .check li.on .box{background:var(--ink); border-color:var(--ink)}
+  .check li.on .box::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+  .check span{font-size:14.5px; color:var(--ink-2); line-height:1.55; min-width:0}
+  .check span b{color:var(--ink); font-weight:600; display:block; margin-bottom:2px}
+  .check span i{font-style:normal; color:var(--muted); font-size:13.5px}
+  .check.rich li.on span{text-decoration:none; color:var(--muted)}
+  .check.rich li.on span b{text-decoration:line-through; color:var(--faint)}
+  .check.rich li.on span i{color:var(--faint)}
+
+  .faq{border-top:1px solid var(--line)}
+  details.faq-item{border-bottom:1px solid var(--line)}
+  details.faq-item summary{list-style:none; cursor:pointer; padding:18px 40px 18px 0; position:relative; font-size:16px; font-weight:600; letter-spacing:-0.02em; color:var(--ink)}
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{content:""; position:absolute; right:6px; top:50%; width:10px; height:10px; border-right:1.6px solid var(--faint); border-bottom:1.6px solid var(--faint); transform:translateY(-70%) rotate(45deg); transition:transform .2s}
+  details.faq-item[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details.faq-item .answer{padding:0 40px 20px 0; font-size:14.8px; color:var(--muted); line-height:1.7}
+  details.faq-item .answer p{margin:0 0 8px}
+  details.faq-item .answer p:last-child{margin:0}
+
+  .cards{display:grid; gap:12px; margin:24px 0 0}
+  .card{border:1px solid var(--line); border-radius:var(--r-md); background:#fff; padding:clamp(15px,2.2vw,22px) clamp(16px,2.4vw,24px)}
+  .card-top{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .card-no{font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--blue); font-variant-numeric:tabular-nums}
+  .card-name{font-size:16.5px; font-weight:600; letter-spacing:-0.025em; color:var(--ink)}
+  .card p{font-size:14.5px; color:var(--ink-2); margin:9px 0 0; line-height:1.64}
+  .card .when{display:inline-block; margin-top:8px; font-size:12px; font-weight:600; color:var(--muted); background:var(--soft); border-radius:999px; padding:3px 10px}
+
+  .closing{padding:64px 0 72px; border-top:1px solid var(--line); text-align:center}
+  .closing img{width:170px; margin:0 auto 22px; filter:drop-shadow(0 16px 26px rgba(40,60,90,.12))}
+  .closing h2{font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.035em; margin:0 0 14px; font-weight:700}
+  .closing p{color:var(--muted); max-width:52ch; margin:0 auto 12px; font-size:15.5px}
+  .closing .save{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:13.5px; font-weight:600; color:var(--blue)}
+  footer{padding:26px 0 40px; border-top:1px solid var(--line); font-size:12px; color:var(--faint)}
+  footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+  /* 먼저 눌러보는 섹션 — ⚡ 카드 바로 아래 */
+  section#try{border-top:0; padding:38px 0 46px}
+
+  /* 인라인 코드 · 3열 비교표 라벨 */
+  code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,"NanumGothicCoding",monospace; font-size:.88em; letter-spacing:0; background:#eef0f4; color:#2a2a2e; padding:1px 6px; border-radius:6px; overflow-wrap:anywhere}
+  .prompt code{background:rgba(255,255,255,.1); color:#f2f2f4}
+  .tbl .col-tag{display:none}
+
+  /* 코드 스니펫 */
+  .snip{background:var(--soft); border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; margin-top:14px}
+  .snip-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 10px 9px 15px}
+  .snip-top span{font-size:12px; font-weight:600; color:var(--ink-2); letter-spacing:-0.01em}
+  .snip pre{margin:0; padding:0 15px 15px; overflow-x:auto; font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:12.2px; line-height:1.72; color:#333336; white-space:pre; letter-spacing:0}
+
+  /* 오픈소스 무료·상업 이용 체크리스트 */
+  .oss-card{margin:0 0 30px; border:1px solid var(--line); border-radius:var(--r-lg); background:#fff; overflow:hidden}
+  .oss-head{padding:clamp(16px,2.4vw,24px) clamp(16px,2.6vw,26px) 4px}
+  .oss-badge{display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:700; letter-spacing:.1em; color:var(--blue); background:var(--blue-soft); border-radius:999px; padding:5px 10px; line-height:1}
+  .oss-head h3{margin:11px 0 5px; font-size:clamp(17px,2vw,20px); font-weight:700; letter-spacing:-0.03em; line-height:1.3}
+  .oss-head p{margin:0; font-size:14px; color:var(--muted); line-height:1.6}
+  .oss-list{list-style:none; margin:8px 0 0; padding:0 clamp(16px,2.6vw,26px)}
+  .oss-list li{display:grid; grid-template-columns:28px 1fr; gap:12px; padding:13px 0; border-bottom:1px solid var(--line)}
+  .oss-list li:last-child{border-bottom:none}
+  .oss-list li > div{min-width:0}
+  .oss-no{width:22px; height:22px; border-radius:50%; background:var(--ink); color:#fff; font-size:10.5px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:2px; font-variant-numeric:tabular-nums}
+  .oss-list b{display:block; font-size:14.5px; font-weight:600; letter-spacing:-0.015em; color:var(--ink); margin-bottom:2px}
+  .oss-list p{margin:0; font-size:13.5px; line-height:1.62; color:var(--muted)}
+  .oss-verdict{background:var(--soft); border-top:1px solid var(--line); padding:13px clamp(16px,2.6vw,26px) 15px; display:flex; flex-wrap:wrap; align-items:center; gap:3px 8px; font-size:12.5px; line-height:1.5}
+  .oss-vlbl{font-size:10.5px; font-weight:700; letter-spacing:.08em; color:var(--blue); margin-right:2px}
+  .oss-vitem{font-weight:600; color:var(--ink)}
+  .oss-vdot{color:#c7c7cc}
+  .oss-vnote{flex-basis:100%; margin-top:4px; color:var(--faint); font-size:11.5px; line-height:1.55}
+
+  /* 참고 링크 */
+  .refs{list-style:none; margin:8px 0 0; padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; background:#fff}
+  .refs li{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:12px 16px; border-bottom:1px solid var(--line); font-size:14px; line-height:1.5}
+  .refs li:last-child{border-bottom:none}
+  .refs a{color:var(--blue); font-weight:500; word-break:break-word; overflow-wrap:anywhere}
+  .refs a:hover{text-decoration:underline}
+  .refs span{color:var(--muted); font-size:12.5px; white-space:nowrap; flex:0 0 auto}
+
+  /* ═══ P011 : 리퀴드 글래스 체험 패널 (#lg-demo 안에서만) ═══ */
+  .demo-wrap{padding:24px 0 4px}
+  #lg-demo{background:#0c0c0e; color:#fff; border-radius:var(--r-lg); padding:clamp(15px,2.4vw,26px); overflow:hidden}
+  #lg-demo .demo-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:13px}
+  #lg-demo .demo-top h3{margin:0; font-size:clamp(16.5px,2.1vw,20px); font-weight:700; letter-spacing:-0.03em; color:#fff}
+  #lg-demo .demo-top span{font-size:11.5px; color:rgba(255,255,255,.45); letter-spacing:-0.005em}
+  #lg-demo .lg-ctl{display:flex; align-items:center; justify-content:space-between; gap:10px 14px; flex-wrap:wrap; margin-bottom:12px}
+  #lg-demo .lg-seg{display:inline-flex; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:999px; padding:3px; gap:2px}
+  #lg-demo .lg-seg-btn{appearance:none; border:0; background:transparent; color:rgba(255,255,255,.62); font:inherit; font-size:12px; font-weight:600; letter-spacing:-0.01em; padding:7px 15px; border-radius:999px; cursor:pointer; transition:background .18s, color .18s; white-space:nowrap; -webkit-tap-highlight-color:transparent}
+  #lg-demo .lg-seg-btn.is-on{background:#fff; color:#111}
+  #lg-demo .lg-bgs{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  #lg-demo .lg-bg{appearance:none; display:inline-flex; align-items:center; gap:6px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05); color:rgba(255,255,255,.7); font:inherit; font-size:11.5px; font-weight:600; letter-spacing:-0.01em; padding:4px 10px 4px 5px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:border-color .15s, background .15s, color .15s; -webkit-tap-highlight-color:transparent}
+  #lg-demo .lg-bg i{width:19px; height:19px; border-radius:50%; background-size:cover; background-position:center; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28); flex:0 0 auto}
+  #lg-demo .lg-bg:hover{border-color:rgba(255,255,255,.3)}
+  #lg-demo .lg-bg.is-on{border-color:var(--cyan); color:#fff; background:rgba(92,225,230,.13)}
+
+  #lg-demo .lg-stage{position:relative; border-radius:18px; overflow:hidden; background:#0a0818; isolation:isolate}
+  #lg-demo .lg-stage liquid-glass{display:block; width:100%; height:440px; border-radius:18px}
+  #lg-demo .lg-nav{position:absolute; top:16px; left:16px; right:16px; height:50px; border-radius:25px; display:flex; align-items:center; gap:12px; padding:0 10px 0 18px; z-index:2; color:#fff; font-size:12.5px; letter-spacing:-0.01em; background:transparent; text-shadow:0 1px 2px rgba(0,0,0,.28); --glass-frost:.12}
+  #lg-demo .lg-logo{font-weight:700; letter-spacing:-0.02em; font-size:13.5px; white-space:nowrap}
+  #lg-demo .lg-links{display:flex; gap:14px; color:rgba(255,255,255,.82); font-size:12px; white-space:nowrap}
+  #lg-demo .lg-sp{flex:1 1 auto}
+  #lg-demo .lg-cta{display:inline-flex; align-items:center; height:32px; padding:0 14px; border-radius:999px; font-size:11.5px; font-weight:600; color:#fff; white-space:nowrap; background:transparent; text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  #lg-demo .lg-card{position:absolute; left:22px; top:50%; transform:translateY(-50%); width:min(300px,64%); padding:18px 18px 16px; border-radius:22px; color:#fff; background:transparent; display:flex; flex-direction:column; gap:6px; text-shadow:0 1px 2px rgba(0,0,0,.25); --glass-frost:.16}
+  #lg-demo .lg-kicker{font-size:9.5px; font-weight:700; letter-spacing:.14em; color:rgba(255,255,255,.75)}
+  #lg-demo .lg-card b{font-size:17px; font-weight:700; letter-spacing:-0.025em; line-height:1.32}
+  #lg-demo .lg-card p{margin:0; font-size:12px; line-height:1.55; color:rgba(255,255,255,.86); text-shadow:none}
+  #lg-demo .lg-pill{align-self:flex-start; margin-top:5px; font-size:10.5px; font-weight:600; color:#fff; background:rgba(0,0,0,.3); border-radius:999px; padding:4px 10px; white-space:nowrap; text-shadow:none; letter-spacing:0}
+  #lg-demo .lg-lens{position:absolute; right:34px; bottom:44px; width:96px; height:96px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:10.5px; font-weight:600; letter-spacing:-0.01em; text-align:center; line-height:1.25; padding:0 10px; background:transparent; text-shadow:0 1px 2px rgba(0,0,0,.3); --glass-depth:1.7; --glass-dome:1.5; touch-action:none}
+  #lg-demo .lg-lens span{pointer-events:none}
+  #lg-demo .lg-cap{position:absolute; left:22px; bottom:16px; margin:0; font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.62); z-index:2; text-shadow:0 1px 2px rgba(0,0,0,.3)}
+
+  #lg-demo .lg-ab{position:absolute; inset:0; z-index:6; background-size:cover; background-position:center; background-repeat:no-repeat}
+  #lg-demo .lg-ab[hidden]{display:none}
+  #lg-demo .lg-ab .lg-nav,
+  #lg-demo .lg-ab .lg-card{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.38); box-shadow:inset 0 1px 1px rgba(255,255,255,.55), 0 10px 30px rgba(0,0,0,.18); -webkit-backdrop-filter:blur(16px) saturate(1.7); backdrop-filter:blur(16px) saturate(1.7); text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  #lg-demo .lg-ab .lg-cta{background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.42); -webkit-backdrop-filter:blur(16px) saturate(1.7); backdrop-filter:blur(16px) saturate(1.7)}
+  #lg-demo .lg-ab .lg-pill{background:rgba(0,0,0,.24)}
+
+  #lg-demo .lg-hint{margin:11px 2px 0; font-size:11.5px; line-height:1.55; color:rgba(255,255,255,.5); letter-spacing:-0.005em}
+  #lg-demo .lg-hint b{color:rgba(255,255,255,.86); font-weight:600}
+  #lg-demo .lg-note{margin:9px 0 0; padding:9px 12px; border-radius:11px; background:rgba(255,196,0,.1); border:1px solid rgba(255,196,0,.28); font-size:11.5px; line-height:1.55; color:rgba(255,224,140,.92)}
+  #lg-demo .lg-note[hidden]{display:none}
+  #lg-demo .lg-src{margin:9px 2px 0; font-size:11px; line-height:1.55; color:rgba(255,255,255,.34)}
+  #lg-demo .lg-src a{color:rgba(255,255,255,.6); border-bottom:1px solid rgba(255,255,255,.22)}
+
+  /* ═══ P011 : Glass Sidebar UI 스타일 ═══ */
+  .side-grid{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:14px; align-items:stretch; margin-top:10px}
+  .side-demo{position:relative; border-radius:18px; overflow:hidden; background:#07080d; border:1px solid rgba(255,255,255,.08); isolation:isolate}
+  .side-demo liquid-glass{display:block; width:100%; height:424px; border-radius:18px; min-height:0}
+  .gside{position:absolute; left:18px; top:18px; bottom:18px; width:min(268px,80%); border-radius:22px; padding:16px 11px 10px; display:flex; flex-direction:column; color:#fff; background:transparent; font-size:12px; letter-spacing:-0.01em; --glass-tint:rgba(15,17,23,.58); --glass-frost:.3; --glass-depth:1.05; --glass-dome:1.0}
+  liquid-glass:not([data-renderer='webgl']) .gside{background:rgba(20,22,28,.58) !important; border-color:rgba(255,255,255,.18) !important; -webkit-backdrop-filter:blur(16px) saturate(1.4) !important; backdrop-filter:blur(16px) saturate(1.4) !important}
+  .gs-head{display:flex; align-items:center; gap:10px; padding:0 5px 11px}
+  .gs-logo{width:32px; height:32px; border-radius:50%; background:#c6ff3d; color:#0c0c0e; display:grid; place-items:center; font-size:15px; font-weight:800; flex:0 0 auto; box-shadow:0 0 18px rgba(198,255,61,.4)}
+  .gs-head b{display:block; font-size:13.5px; font-weight:700; letter-spacing:-0.02em; line-height:1.2}
+  .gs-head small{display:block; font-size:10px; color:rgba(255,255,255,.55); margin-top:1px; line-height:1.3}
+  .gs-search{display:flex; align-items:center; gap:7px; height:32px; border-radius:11px; padding:0 9px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); color:rgba(255,255,255,.55); font-size:11px; margin-bottom:8px; flex:0 0 auto}
+  .gs-search i{font-style:normal; opacity:.7}
+  .gs-search kbd{margin-left:auto; font:inherit; font-size:9px; color:rgba(255,255,255,.5); background:rgba(255,255,255,.08); border-radius:5px; padding:2px 5px}
+  .gs-lbl{font-size:8.5px; font-weight:700; letter-spacing:.13em; color:rgba(255,255,255,.4); padding:8px 8px 4px; line-height:1.2}
+  .gs-item{appearance:none; display:flex; align-items:center; gap:8px; width:100%; border:1px solid transparent; background:transparent; color:rgba(255,255,255,.82); font:inherit; font-size:12px; font-weight:500; text-align:left; padding:7px 9px; border-radius:11px; cursor:pointer; transition:background .15s, border-color .15s, color .15s; line-height:1.3; -webkit-tap-highlight-color:transparent}
+  .gs-item:hover{background:rgba(255,255,255,.06)}
+  .gs-item.is-on{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.24); color:#fff; font-weight:600}
+  .gs-ico{width:15px; text-align:center; font-size:11.5px; opacity:.85; flex:0 0 auto}
+  .gs-badge{margin-left:auto; font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:999px; background:rgba(255,255,255,.14); color:#fff; line-height:1.3}
+  .gs-badge.lime{background:#c6ff3d; color:#0c0c0e}
+  .gs-user{display:flex; align-items:center; gap:9px; margin-top:auto; padding:9px 5px 2px; border-top:1px solid rgba(255,255,255,.1)}
+  .gs-av{position:relative; width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); display:grid; place-items:center; font-size:10.5px; font-weight:700; flex:0 0 auto}
+  .gs-av::after{content:""; position:absolute; right:-1px; bottom:-1px; width:9px; height:9px; border-radius:50%; background:#34c759; border:2px solid #14161c}
+  .gs-user b{display:block; font-size:11.5px; line-height:1.25}
+  .gs-user small{display:block; font-size:10px; color:rgba(255,255,255,.5); line-height:1.3}
+  .side-copy{padding:2px 2px 0}
+  .side-copy h4{margin:2px 0 8px; font-size:16px; font-weight:600; letter-spacing:-0.025em; color:var(--ink)}
+  .side-copy p{margin:0 0 10px; font-size:13.5px; line-height:1.64; color:var(--muted)}
+  .side-copy p b{color:var(--ink); font-weight:600}
+  .side-ref{display:flex; flex-direction:column; gap:5px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line)}
+  .side-ref a{font-size:12.5px; color:var(--blue); font-weight:500; line-height:1.5; overflow-wrap:anywhere}
+  .side-ref a:hover{text-decoration:underline}
+
+  @media (prefers-reduced-motion: reduce){
+    .lg-seg-btn,.lg-bg,.gs-item{transition:none}
+  }
+
+  @media (max-width:860px){
+    .hero{padding:30px 0 20px}
+    .road{grid-template-columns:1fr 22px 1fr 22px 1.2fr}
+    .road-step{padding:12px 13px 13px; border-radius:14px; gap:6px}
+    .road-name{font-size:15px}
+    .road-links{font-size:12px}
+    section.sec{padding:42px 0}
+    .tbl td:first-child{width:38%; padding-right:14px}
+    .tbl td{padding:13px 10px 13px 0; font-size:14.5px}
+    .prompt pre{font-size:12.2px; line-height:1.74; padding:14px}
+    .quick{flex-direction:column; align-items:flex-start; gap:14px}
+    .quick-btn{width:100%; text-align:center}
+    .side-grid{grid-template-columns:minmax(0,1fr)}
+    .side-demo liquid-glass{height:400px}
+    .side-copy{padding-top:6px}
+  }
+  @media (max-width:640px){
+    .tbl thead{display:none}
+    .tbl, .tbl tbody, .tbl tr, .tbl td{display:block; width:auto}
+    .tbl tr{padding:15px 0; border-bottom:1px solid var(--line)}
+    .tbl tr:last-child{border-bottom:none}
+    .tbl td{border:none; padding:0}
+    .tbl td:first-child{width:auto; padding:0 0 5px; font-size:15px}
+    .tbl td:first-child small{margin-top:3px}
+    .tbl td:last-child{color:var(--muted); font-size:14.5px}
+    .tbl .col-tag{display:block; font-size:11px; font-weight:700; letter-spacing:.03em; color:var(--blue); margin:7px 0 2px}
+    .tbl td:first-child + td .col-tag{margin-top:0}
+    .refs li{flex-direction:column; gap:2px}
+    .refs span{white-space:normal}
+  }
+  @media (max-width:430px){
+    .wrap{padding:0 18px}
+    body{font-size:16px}
+    html{scroll-padding-top:60px}
+    .bar{height:46px}
+    .toc{padding:18px 0 24px}
+    .road{grid-template-columns:1fr 15px 1fr 15px 1.25fr}
+    .road-step{padding:11px 10px 12px; border-radius:13px; gap:5px}
+    .road-no{font-size:10px; letter-spacing:.04em}
+    .road-name{font-size:14.5px}
+    .road-links{display:grid; grid-template-columns:minmax(0,1fr); row-gap:1px; font-size:10.5px; line-height:1.45; letter-spacing:-0.02em}
+    .road-links a:not(:last-child)::after{content:none}
+    .road-step:last-child .road-links{grid-template-columns:auto minmax(0,1fr); column-gap:6px}
+    .road-arrow{font-size:11px}
+    .step-tag{margin-bottom:11px; padding:5px 10px 5px 9px; gap:6px; font-size:11px}
+    .step-tag em{font-size:9px; letter-spacing:.1em}
+    .hero{padding:18px 0 14px}
+    .hero-art{align-self:start; margin-top:2px}
+    h1{margin:8px 0 10px; font-size:23.5px; line-height:1.08}
+    .hero-grid{gap:12px}
+    .hero-art img{width:100px}
+    .eyebrow{font-size:10.5px}
+    .hero p.lead{font-size:13.5px; line-height:1.55}
+    .steps li{grid-template-columns:30px 1fr; gap:11px}
+    .hello-card{border-radius:22px}
+    .quick{border-radius:22px}
+    .peek{max-width:none}
+    section#try{padding:28px 0 34px}
+    .snip pre{font-size:11.6px}
+    .oss-card{border-radius:22px}
+    #lg-demo{border-radius:22px; padding:14px}
+    #lg-demo .lg-stage{border-radius:14px}
+    #lg-demo .lg-stage liquid-glass{border-radius:14px; height:352px}
+    #lg-demo .lg-nav{top:10px; left:10px; right:10px; height:44px; border-radius:22px; padding:0 8px 0 14px; gap:8px}
+    #lg-demo .lg-logo{font-size:12px}
+    #lg-demo .lg-links{display:none}
+    #lg-demo .lg-cta{height:28px; padding:0 12px; font-size:10.5px}
+    #lg-demo .lg-card{left:12px; right:12px; width:auto; top:68px; transform:none; padding:14px 14px 12px; border-radius:18px; gap:4px}
+    #lg-demo .lg-card b{font-size:15px}
+    #lg-demo .lg-card p{font-size:11.5px}
+    #lg-demo .lg-pill{font-size:10px}
+    #lg-demo .lg-lens{right:16px; bottom:30px; width:82px; height:82px; font-size:9.5px}
+    #lg-demo .lg-cap{left:14px; bottom:12px; font-size:8.5px}
+    #lg-demo .lg-seg-btn{font-size:11.5px; padding:7px 13px}
+    #lg-demo .lg-bg{font-size:11px}
+    .gside{left:12px; top:12px; bottom:12px; width:min(236px,84%); border-radius:18px; padding:13px 9px 8px}
+    .side-demo liquid-glass{height:368px}
+    .side-demo{border-radius:14px}
+    .side-demo liquid-glass{border-radius:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">@unprompted.note <span>· 생존치트키 #011</span></div>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <div class="eyebrow">Liquid Glass Guide · P011</div>
+      <h1>애플 리퀴드 글래스<br />이 코드 모르면<br />짝퉁 티 나요</h1>
+      <p class="lead">CSS 블러로 만든 반투명 카드는 유리가 아니라 흐린 판이에요. 스크립트 한 줄로 배경이 진짜로 휘어 보이는 리퀴드 글래스를 붙이는 법이에요.</p>
+    </div>
+    <div class="hero-art">
+      <img src="./assets/UPD_A_08_wave.png" alt="손을 들어 가리키는 물방울 캐릭터" />
+    </div>
+  </div>
+</div>
+
+<div class="hello">
+  <div class="wrap">
+    <div class="hello-card">
+      <p><b>1X년차 대기업 연구원으로 회사에서는 AX 프로젝트를 운영하고, 집에서는 Home PM으로 일하는 워킹맘입니다.</b></p>
+      <p>iOS 26에 리퀴드 글래스가 나온 뒤로 앱마다 반투명 카드가 쏟아졌어요. 그런데 대부분은 뒤가 뿌옇게 흐려질 뿐, 휘어 보이지는 않더라고요.</p>
+      <p>그래서 웹에서 이걸 진짜로 굴절시키는 웹 컴포넌트를 찾아 우리 가이드에 직접 붙여봤어요. 아래에서 배경을 바꾸고 렌즈를 끌어보고, 한 줄만 가져가세요 🫧</p>
+      <p>‘정크노션’, ‘AI Slop’ 정말 싫어합니다. 자료 직접 테스트하고 수정하며 정성스럽게 만들고있어요.</p>
+      <div class="sign">
+        <img src="./assets/UPD_A_13_typing.png" alt="" />
+        <span>1X년차 연구원 · Home PM</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="quick-wrap" id="quick">
+  <div class="wrap">
+    <div class="quick">
+      <div>
+        <h2 class="quick-title">⚡️ 바로 복붙 스크립트</h2>
+        <p>이 한 줄을 HTML에 넣으면 &lt;liquid-glass&gt; 태그가 생깁니다.</p>
+      </div>
+      <button class="quick-btn" data-copy="q1">스크립트 복사하기</button>
+    </div>
+    <p class="quick-note">바로 아래에서 CSS 블러와 진짜 굴절을 바꿔보고, 렌즈를 끌어볼 수 있어요. 붙이는 순서가 궁금하면 <a href="#how">붙이는 법</a>으로 가세요.</p>
+  </div>
+</div>
+
+<pre id="q1" class="sr-only" aria-hidden="true">&lt;script type="module" src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1.1.1/dist/liquid-glass.js"&gt;&lt;/script&gt;</pre>
+
+<section class="sec alt" id="try">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title">먼저, 직접 만져보세요</h2>
+      <p class="sec-lead">같은 배경, 같은 자리에서 <b>CSS 블러</b>와 <b>리퀴드 글래스</b>를 오갈 수 있어요. 배경 네 가지를 바꿔보고, 물방울 렌즈를 손가락으로 끌어보세요.</p>
+    </div>
+
+    <div class="demo-wrap">
+      <div id="lg-demo">
+        <div class="demo-top">
+          <h3>리퀴드 글래스 체험</h3>
+          <span>모두 실제로 동작합니다</span>
+        </div>
+
+        <div class="lg-ctl">
+          <div class="lg-seg" role="group" aria-label="비교 모드">
+            <button class="lg-seg-btn" data-mode="css" type="button" aria-pressed="false">CSS 블러</button>
+            <button class="lg-seg-btn is-on" data-mode="glass" type="button" aria-pressed="true">리퀴드 글래스</button>
+          </div>
+          <div class="lg-bgs" role="group" aria-label="배경 선택">
+            <button class="lg-bg is-on" data-bg="mesh" type="button" aria-pressed="true" aria-label="배경: 메쉬 그라데이션"><i style="background-image:url('./assets/bg-mesh.webp')"></i>메쉬</button>
+            <button class="lg-bg" data-bg="silk" type="button" aria-pressed="false" aria-label="배경: 실크"><i style="background-image:url('./assets/bg-silk.webp')"></i>실크</button>
+            <button class="lg-bg" data-bg="ceramic" type="button" aria-pressed="false" aria-label="배경: 파스텔 입체"><i style="background-image:url('./assets/bg-ceramic.webp')"></i>파스텔</button>
+            <button class="lg-bg" data-bg="checker" type="button" aria-pressed="false" aria-label="배경: 체커보드"><i style="background-image:url('./assets/bg-checker.png')"></i>체커</button>
+          </div>
+        </div>
+
+        <div class="lg-stage">
+          <liquid-glass id="lgScene" backdrop="./assets/bg-mesh.webp" dim="0.10">
+            <nav class="lg-nav" glass>
+              <span class="lg-logo">◐ Glass Lab</span>
+              <span class="lg-links"><span>가이드</span><span>예시</span></span>
+              <span class="lg-sp"></span>
+              <span class="lg-cta" glass>시작하기</span>
+            </nav>
+            <div class="lg-card" glass>
+              <span class="lg-kicker">GLASS CARD</span>
+              <b>진짜 유리로 만든 카드</b>
+              <p>가장자리에서 배경이 확대되고 뒤집혀 보여요.</p>
+              <span class="lg-pill">dim으로 글자 가독성 조절</span>
+            </div>
+            <div class="lg-lens" glass glass-drag><span>끌어보세요</span></div>
+            <span class="lg-cap">liquid glass · ray-traced · MIT</span>
+          </liquid-glass>
+
+          <div class="lg-ab" id="lgAb" hidden>
+            <nav class="lg-nav">
+              <span class="lg-logo">◐ Glass Lab</span>
+              <span class="lg-links"><span>가이드</span><span>예시</span></span>
+              <span class="lg-sp"></span>
+              <span class="lg-cta">시작하기</span>
+            </nav>
+            <div class="lg-card">
+              <span class="lg-kicker">CSS CARD</span>
+              <b>CSS 블러로 만든 카드</b>
+              <p>뒤가 뿌옇게 흐려질 뿐, 휘어 보이지는 않아요.</p>
+              <span class="lg-pill">backdrop-filter: blur(16px)</span>
+            </div>
+            <span class="lg-cap">CSS · backdrop-filter</span>
+          </div>
+        </div>
+        <p class="lg-hint" id="lgHint">지금은 <b>리퀴드 글래스</b>예요. 렌즈를 손가락으로 끌어보고, 배경을 바꿔보세요.</p>
+        <p class="lg-note" id="lgNote" hidden>이 브라우저에서는 WebGL을 쓸 수 없어 CSS 프로스트로 대신 보여줘요. 컴포넌트가 자동으로 폴백한 상태예요.</p>
+        <p class="lg-src">원본 <a href="https://github.com/MuhammadaliMS/liquid-glass" target="_blank" rel="noopener">MuhammadaliMS/liquid-glass</a> (MIT © 2026 zerowing) · <a href="https://zerowing.in/glass/" target="_blank" rel="noopener">zerowing.in/glass</a><br />배경: 메쉬 그라데이션(Paper Shaders 스타일·직접 제작) · 체커보드(직접 제작) · 실크·파스텔 입체(저장소 데모 자산, MIT). 체험은 같은 v1.1.1 파일을 이 페이지에 함께 올려 불러와요.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Glass Sidebar UI 스타일</h3>
+    <p style="font-size:14px; color:var(--muted); margin:-2px 0 12px">클로드 아티팩트 <b>Glass Sidebar UI</b>에서 본 다크 반투명 사이드바를, 같은 레이아웃으로 직접 만들어봤어요. 메뉴를 눌러 활성 항목을 바꿔보세요.</p>
+    <div class="side-grid">
+      <div class="side-demo">
+        <liquid-glass id="sideScene" backdrop="./assets/bg-night.webp" dim="0">
+          <aside class="gside" glass>
+            <div class="gs-head">
+              <span class="gs-logo">⚡</span>
+              <div><b>Glass Lab</b><small>도구 작업공간</small></div>
+            </div>
+            <div class="gs-search"><i>⌕</i> 도구 검색 <kbd>⌘K</kbd></div>
+            <div class="gs-lbl">MAIN</div>
+            <button class="gs-item is-on" type="button"><span class="gs-ico">▦</span>대시보드</button>
+            <button class="gs-item" type="button"><span class="gs-ico">✦</span>활동<span class="gs-badge">12</span></button>
+            <button class="gs-item" type="button"><span class="gs-ico">✧</span>프롬프트</button>
+            <div class="gs-lbl">WORKSPACE</div>
+            <button class="gs-item" type="button"><span class="gs-ico">✉</span>메시지<span class="gs-badge lime">3</span></button>
+            <button class="gs-item" type="button"><span class="gs-ico">▤</span>프로젝트</button>
+            <div class="gs-user">
+              <span class="gs-av">D</span>
+              <div><b>다니엘</b><small>@glasslab</small></div>
+            </div>
+          </aside>
+        </liquid-glass>
+      </div>
+      <div class="side-copy">
+        <h4>다크 반투명 사이드바</h4>
+        <p>어두운 배경 위에 반투명 사이드바를 얹고, 활성 메뉴 하나만 밝은 테두리로 남깁니다. 검색창·배지·프로필까지 같은 재질로 묶으면 화면이 한 벌처럼 보여요.</p>
+        <p>여기서는 같은 레이아웃을 실제 <b>&lt;liquid-glass&gt;</b>로 만들었어요. 사이드바 안쪽으로 라임빛 배경이 굴절되는 게 보이고, <b>메뉴를 누르면</b> 활성 항목이 옮겨집니다.</p>
+        <div class="side-ref">
+          <a href="https://claude.ai/artifact/EuxJ5jbfJhSVYU3gf1WoNq" target="_blank" rel="noopener">Claude Artifact · Glass Sidebar UI (clevr_ai) ↗</a>
+          <a href="https://github.com/MuhammadaliMS/liquid-glass" target="_blank" rel="noopener">MuhammadaliMS/liquid-glass · MIT ↗</a>
+          <a href="https://zerowing.in/glass/" target="_blank" rel="noopener">공식 데모 · zerowing.in/glass ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toc" id="toc">
+  <div class="wrap">
+    <span class="toc-cap">로드맵</span>
+    <nav class="road" aria-label="준비 · 세팅 · 사용 로드맵">
+      <div class="road-step">
+        <a class="road-top" href="#ready"><span class="road-no">01</span><span class="road-name">준비</span></a>
+        <div class="road-links"><a href="#oss">체크리스트</a><a href="#why">블러 vs 굴절</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#how"><span class="road-no">02</span><span class="road-name">세팅</span></a>
+        <div class="road-links"><a href="#how">붙이는 법</a><a href="#limits">한계</a><a href="#diff">P006 차이</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#prompt"><span class="road-no">03</span><span class="road-name">사용</span></a>
+        <div class="road-links"><a href="#prompt">프롬프트</a><a href="#order">적용 순서</a><a href="#faq">FAQ</a></div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<section class="sec" id="ready">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 1</em><i>·</i>준비</span>
+      <h2 class="title">블러와 굴절은<br />다른 겁니다</h2>
+      <p class="sec-lead">CSS <code>backdrop-filter: blur()</code>는 뒤를 뿌옇게 만들 뿐 빛을 꺾지 않아요. 리퀴드 글래스는 유리 두께를 지나며 배경이 <b>확대되고 가장자리에서 뒤집혀요</b>.</p>
+    </div>
+
+    <div class="oss-card" id="oss">
+      <div class="oss-head">
+        <span class="oss-badge">OPEN SOURCE CHECK</span>
+        <h3>오픈소스, 회사 프로젝트에 써도 될까요?</h3>
+        <p>레포를 붙여 쓰기 전에 1분만 확인하면 되는 세 가지예요.</p>
+      </div>
+      <ol class="oss-list">
+        <li>
+          <span class="oss-no">01</span>
+          <div>
+            <b>LICENSE 파일부터 열어보세요</b>
+            <p>저장소 루트의 <code>LICENSE</code> 파일에서 MIT·Apache-2.0처럼 <b>상업적 이용을 허용하는 라이선스</b>인지 확인합니다. 라이선스가 아예 없으면 코드를 쓰면 안 돼요.</p>
+          </div>
+        </li>
+        <li>
+          <span class="oss-no">02</span>
+          <div>
+            <b>데모 이미지·폰트는 따로 확인하세요</b>
+            <p>코드와 라이선스가 다른 경우가 있어요. 데모에 쓰인 사진·아이콘·폰트는 각자의 라이선스가 붙어 있으니, 내 페이지에 가져오기 전에 출처를 한 번 더 봅니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="oss-no">03</span>
+          <div>
+            <b>package.json에서 의존성과 유료 조건을 봅니다</b>
+            <p><code>dependencies</code>에 무엇이 걸려 있는지, API 키나 유료 플랜이 있어야 동작하는지 확인하세요. 의존성이 0이면 관리할 것도 0입니다.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="oss-verdict">
+        <span class="oss-vlbl">이 레포 판정</span>
+        <span class="oss-vitem">MIT (© 2026 zerowing)</span><span class="oss-vdot">·</span>
+        <span class="oss-vitem">런타임 의존성 0</span><span class="oss-vdot">·</span>
+        <span class="oss-vitem">무료 · 상업 이용 가능</span>
+        <span class="oss-vnote">저장소의 LICENSE 파일(MIT)과 package.json을 직접 확인했어요. 체험에 쓴 실크·파스텔 배경은 저장소 데모 자산(MIT), 메쉬·체커·다크 배경과 물방울 캐릭터는 @unprompted.note에서 직접 만들었고, 폰트 Pretendard는 SIL OFL 1.1이에요.</span>
+      </div>
+    </div>
+
+    <div class="body">
+      <table class="tbl" id="why">
+        <thead><tr><th>같은 배경, 다른 느낌</th><th>무엇이 다른가요</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="cell-lbl">CSS 블러</span><small>· 흔한 반투명 카드</small></td>
+            <td>뒤가 뿌옇게 흐려지는 것까지예요. 어느 앱에나 있는 그 카드라, <b>어떤 앱인지 기억에 남지 않아요</b>.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">리퀴드 글래스</span><small>· 굴절하는 유리</small></td>
+            <td>가장자리에서 배경이 확대되거나 뒤집히고, 유리 안쪽 색이 배경을 따라가요. 같은 이미지인데 <b>유리가 물체가 됩니다</b>. 대신 굴절할 <b>배경을 직접 넣어야</b> 해요.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note blue">
+        <span class="label">이 페이지에 있는 것</span>
+        <p>스크립트 <b>한 줄</b>, 붙이는 법 <b>두 단계</b>, 그리고 하나의 <b>한계</b>입니다. 복붙 요청문 1개와 직접 만져보는 체험이 같이 있어요.</p>
+      </div>
+
+      <h3 class="sub">준비물은 셋입니다</h3>
+      <table class="tbl">
+        <thead><tr><th>준비물</th><th>왜 필요한지</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="cell-lbl">웹페이지 하나</span><small>· HTML이면 충분</small></td>
+            <td>클로드가 만든 페이지, 리틀리나 노션 같은 도구로 만든 사이트, 그냥 index.html 파일이어도 됩니다. 태그 한 줄을 넣을 곳만 있으면 돼요.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">굴절시킬 배경 1장</span><small>· 같은 도메인 또는 CORS 허용</small></td>
+            <td>사진, 그라데이션, 체커보드, 짧은 영상 모두 됩니다. <b>같은 도메인에 두는 게 제일 안전해요.</b> 없으면 기본 오로라 배경이 그려집니다.</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">10분</span><small>· 붙이는 1분 + 다듬기 9분</small></td>
+            <td>코드를 이해할 필요는 없어요. 어디에 넣을지 정하는 데 대부분의 시간을 씁니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <span class="label">프레임워크는 가리지 않습니다</span>
+        <p><b>React, Vue, Svelte, Astro, 그리고 그냥 HTML</b>까지 모두 됩니다. 표준 커스텀 엘리먼트라서 <code>&lt;liquid-glass&gt;</code> 태그를 그대로 쓰면 돼요. 런타임 의존성은 0입니다.</p>
+      </div>
+
+      <h3 class="sub">10초 자가진단</h3>
+      <ul class="check" id="check">
+        <li><i class="box"></i><span>내 페이지에 반투명 카드나 네비 바가 하나 있다</span></li>
+        <li><i class="box"></i><span>그 뒤에 사진·그라데이션처럼 굴절시킬 배경이 있다</span></li>
+        <li><i class="box"></i><span>HTML에 태그 한 줄을 넣을 수 있다 (또는 클로드한테 시킬 수 있다)</span></li>
+      </ul>
+      <p style="margin-top:14px; font-size:14px; color:var(--muted)">두 번째 질문에서 막혔다면, 배경부터 한 장 준비하는 게 먼저예요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 2</em><i>·</i>세팅</span>
+      <h2 class="title">스크립트 한 줄,<br />붙이는 건 두 단계</h2>
+      <p class="sec-lead">패키지 설치도, 빌드도 없어요. 스크립트 한 줄을 넣고, 배경을 감싸고, 유리로 만들 요소에 <code>glass</code>만 붙이면 끝입니다.</p>
+    </div>
+
+    <div class="body">
+      <h3 class="sub" id="step1">1단계 · 배경을 <code>&lt;liquid-glass&gt;</code>로 감싸기</h3>
+      <p>굴절시킬 배경이 있는 섹션을 태그로 감싸고, <code>backdrop</code>에 이미지·영상 주소를 넣어요. 글자가 잘 안 읽히면 <code>dim</code>을 0.1~0.3으로 올립니다.</p>
+      <div class="snip">
+        <div class="snip-top"><span>배경 감싸기 — backdrop · dim</span><button class="copy lite" data-copy="s1">복사</button></div>
+        <pre id="s1">&lt;liquid-glass backdrop="./assets/bg-mesh.webp" dim="0.1"&gt;
+  ... 네비 바와 카드 ...
+&lt;/liquid-glass&gt;</pre>
+      </div>
+
+      <h3 class="sub">2단계 · 유리로 만들 요소에 <code>glass</code> 붙이기</h3>
+      <p>안쪽의 네비 바·카드·버튼에 <code>glass</code> 속성만 붙여요. 크기·모서리·안쪽 여백은 평소처럼 CSS로 정하고, <b>배경색만 투명으로</b> 두면 됩니다.</p>
+      <div class="snip">
+        <div class="snip-top"><span>유리로 만들 요소 — glass · glass-drag</span><button class="copy lite" data-copy="s2">복사</button></div>
+        <pre id="s2">&lt;nav glass class="navbar"&gt;Glass Lab&lt;/nav&gt;
+&lt;div glass class="card"&gt;진짜 유리로 만든 카드&lt;/div&gt;
+&lt;div glass glass-drag class="lens"&gt;끌어보세요&lt;/div&gt;
+
+/* CSS는 평소처럼, 배경만 transparent */
+.navbar { height: 52px; border-radius: 26px; background: transparent; }
+.card   { padding: 18px; border-radius: 22px; background: transparent; }
+.lens   { width: 96px; height: 96px; border-radius: 50%;
+          --glass-depth: 1.7; --glass-dome: 1.5; }</pre>
+      </div>
+
+      <h3 class="sub">전체 예시 — 다 합치면 이만큼</h3>
+      <div class="snip">
+        <div class="snip-top"><span>index.html 통째로</span><button class="copy lite" data-copy="s3">복사</button></div>
+        <pre id="s3">&lt;!doctype html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8" /&gt;
+  &lt;script type="module"
+    src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1.1.1/dist/liquid-glass.js"&gt;&lt;/script&gt;
+  &lt;style&gt;
+    liquid-glass { height: 420px; border-radius: 24px; }
+    .nav  { position: absolute; top: 18px; left: 18px; right: 18px;
+            height: 52px; border-radius: 26px; background: transparent; }
+    .card { position: absolute; left: 24px; top: 42%; width: 260px;
+            padding: 18px; border-radius: 22px; background: transparent; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;liquid-glass backdrop="./bg-mesh.webp" dim="0.1"&gt;
+    &lt;nav glass class="nav"&gt;Glass Lab&lt;/nav&gt;
+    &lt;div glass class="card"&gt;진짜 유리로 만든 카드&lt;/div&gt;
+  &lt;/liquid-glass&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+
+      <h3 class="sub">알아두면 좋은 속성 6개</h3>
+      <table class="tbl">
+        <thead><tr><th>속성 · 변수</th><th>무슨 일을 하나요</th></tr></thead>
+        <tbody>
+          <tr><td><span class="cell-lbl"><code>backdrop</code></span><small>· 배경</small></td><td>굴절시킬 배경이에요. 이미지·영상 URL을 넣고, 비우면 기본 오로라가 그려집니다.</td></tr>
+          <tr><td><span class="cell-lbl"><code>dim</code></span><small>· 0 ~ 0.9</small></td><td>배경을 어둡게 만들어 그 위 흰 글자를 읽기 좋게 해요.</td></tr>
+          <tr><td><span class="cell-lbl"><code>glass</code></span><small>· 유리로 만들기</small></td><td>이 요소를 유리로 렌더링해요. 씬 하나당 최대 16개까지.</td></tr>
+          <tr><td><span class="cell-lbl"><code>glass-drag</code></span><small>· 끌기</small></td><td>이 유리를 손가락·마우스로 끌 수 있게 해요. 물방울 렌즈용.</td></tr>
+          <tr><td><span class="cell-lbl"><code>--glass-depth</code> <code>--glass-dome</code></span><small>· CSS 변수</small></td><td>유리 두께와 볼록함이에요. 기본값은 둘 다 1이고, 렌즈는 1.7 / 1.5 정도가 예뻐요.</td></tr>
+          <tr><td><span class="cell-lbl"><code>--glass-frost</code></span><small>· 0 ~ 1</small></td><td>배경이 복잡할 때 유리 안을 살짝 흐리게 해서 글자를 읽기 좋게 해요.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <span class="label">왜 이렇게 동작하나요</span>
+        <p>컴포넌트는 매 프레임 <code>[glass]</code> 요소의 실제 크기·위치·둥근 모서리를 읽어서 그 자리에 유리 슬래브를 광선추적합니다. 그래서 CSS <b>transition·hover·반응형</b>을 평소처럼 쓰면 유리가 그걸 그대로 따라와요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="limits">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title">안 되는 것 두 가지는<br />먼저 말할게요</h2>
+      <p class="sec-lead">직접 붙여보니 좋은 점보다 <b>안 되는 것</b>이 먼저 눈에 들어왔어요. 이걸 알고 쓰면 실망할 일이 없습니다.</p>
+    </div>
+
+    <div class="body">
+      <h3 class="sub" id="limit1">한계 1 · 페이지 전체가 아니라, 섹션 하나예요</h3>
+      <p>브라우저는 WebGL이 <b>페이지 내용을 읽는 걸 막아요</b>. 그래서 이 컴포넌트는 <code>&lt;liquid-glass&gt;</code> 안에 <code>backdrop</code>으로 넣어준 배경만 굴절시킵니다. “페이지 전체가 휘어요”가 아니라 <b>“섹션 하나를 진짜 유리로”</b>라고 약속하는 이유예요.</p>
+      <div class="note blue">
+        <span class="label">그래서 이렇게 쓰세요</span>
+        <p>히어로 섹션, 플로팅 네비 바, 카드 한두 개처럼 <b>배경이 예쁜 섹션</b>에만 붙이세요. 배경이 단색이면 유리도 밋밋해요.</p>
+      </div>
+
+      <h3 class="sub" id="limit2">한계 2 · 외부 이미지는 CORS 허용이 필요해요</h3>
+      <p>다른 도메인에 있는 이미지·영상을 배경으로 쓰려면 서버가 <code>Access-Control-Allow-Origin</code> 헤더를 보내줘야 해요. 없으면 콘솔에 경고를 남기고 <b>기본 오로라 배경으로 조용히 바뀝니다</b>.</p>
+      <p>해결은 제일 쉬운 쪽으로 하세요. 이미지를 <b>같은 도메인</b>(예: <code>public/assets/</code>)에 복사하고 상대 경로로 넣으면 끝이에요. 이 페이지의 체험 배경도 전부 그렇게 했어요.</p>
+
+      <h3 class="sub" id="diff">P006 것과 뭐가 달라요?</h3>
+      <p>P006에서 다룬 것은 <code>dashersw/liquid-glass-js</code>, 여기 것은 <code>MuhammadaliMS/liquid-glass</code>로 <b>다른 라이브러리</b>예요. 이름만 비슷해서 자주 헷갈리니 표로 정리했어요.</p>
+      <table class="tbl">
+        <thead><tr><th>항목</th><th>P006 · dashersw/liquid-glass-js</th><th>P011 · MuhammadaliMS/liquid-glass</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="cell-lbl">무엇을 굴절하나</span></td>
+            <td><small class="col-tag">P006 · dashersw</small>html2canvas로 페이지 전체를 한 번 찍은 <b>스냅샷</b></td>
+            <td><small class="col-tag">P011 · MuhammadaliMS</small><code>&lt;liquid-glass&gt;</code> 안에 넣은 <b>배경 이미지·영상·오로라</b></td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">실시간성</span></td>
+            <td><small class="col-tag">P006 · dashersw</small>1회성. 영상·스크롤·애니메이션은 반영되지 않음</td>
+            <td><small class="col-tag">P011 · MuhammadaliMS</small>매 프레임 다시 그려 <b>실시간</b>으로 반영</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">설치와 의존성</span></td>
+            <td><small class="col-tag">P006 · dashersw</small>클래스 API + html2canvas CDN 의존, 요소마다 캔버스</td>
+            <td><small class="col-tag">P011 · MuhammadaliMS</small>스크립트 한 줄, 런타임 의존성 0, 씬마다 WebGL 캔버스 하나</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">WebGL이 없을 때</span></td>
+            <td><small class="col-tag">P006 · dashersw</small>에러를 남기고 아무것도 그려지지 않음</td>
+            <td><small class="col-tag">P011 · MuhammadaliMS</small><b>프로스트 CSS로 자동 폴백</b></td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">드래그 렌즈</span></td>
+            <td><small class="col-tag">P006 · dashersw</small>없음</td>
+            <td><small class="col-tag">P011 · MuhammadaliMS</small><code>glass-drag</code>로 지원</td>
+          </tr>
+          <tr>
+            <td><span class="cell-lbl">어울리는 곳</span></td>
+            <td><small class="col-tag">P006 · dashersw</small>페이지 전체를 유리 뒤에 넣고 싶을 때</td>
+            <td><small class="col-tag">P011 · MuhammadaliMS</small>히어로·네비·카드처럼 섹션 하나를 진짜 유리로 만들 때</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <span class="label">제작자 설명과 실측을 구분해서</span>
+        <p>“ray-traced”는 제작자가 쓰는 표현이고, “15.4KB gzip”은 배포 파일을 직접 재보니 47,977바이트를 gzip으로 압축한 15,821바이트였어요.</p>
+        <p>레퍼런스 캡션에 있던 검증되지 않은 퍼센트 수치는 이 페이지에 쓰지 않았어요.</p>
+      </div>
+
+      <h3 class="sub">참고 링크</h3>
+      <ul class="refs">
+        <li><a href="https://github.com/MuhammadaliMS/liquid-glass" target="_blank" rel="noopener">github.com/MuhammadaliMS/liquid-glass</a><span>저장소 · MIT © 2026 zerowing</span></li>
+        <li><a href="https://zerowing.in/glass/" target="_blank" rel="noopener">zerowing.in/glass</a><span>공식 데모</span></li>
+        <li><a href="https://claude.ai/artifact/EuxJ5jbfJhSVYU3gf1WoNq" target="_blank" rel="noopener">Claude Artifact · Glass Sidebar UI</a><span>clevr_ai · 다크 글래스 사이드바</span></li>
+        <li><a href="../p006/" target="_blank" rel="noopener">P006 · Apple 디자인 스킬 3가지</a><span>P006에서 다룬 다른 라이브러리</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="prompt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 3</em><i>·</i>사용</span>
+      <h2 class="title">내 페이지에 맞춰<br />붙이는 요청문</h2>
+      <p class="sec-lead">클로드 코드에 이 요청문을 그대로 붙여넣고, <b>지금 만들고 있는 페이지가 뭐예요?</b>만 알려주세요. 어디에 붙일지 먼저 제안하고, 승인한 곳만 건드립니다.</p>
+    </div>
+
+    <div class="body">
+      <div class="prompt">
+        <div class="prompt-top"><span>CLAUDE CODE · LIQUID GLASS PROMPT</span><button class="copy" data-copy="p1">복사</button></div>
+        <pre id="p1">지금 열려 있는 내 웹 프로젝트에 애플 iOS 26 느낌의 리퀴드 글래스를 붙여줘. 라이브러리는 MuhammadaliMS/liquid-glass v1.1.1을 그대로 쓰고, 비슷한 걸 새로 만들지 마.
+
+왜 이걸 쓰냐면, CSS backdrop-filter 블러는 뒤를 흐리게 만들 뿐 빛을 꺾지 않아서 납작해 보여. 이 라이브러리는 &lt;liquid-glass&gt; 안에 넣은 배경을 WebGL로 실제 굴절시켜. 유리 가장자리에서 배경이 확대되고 뒤집혀 보여.
+
+[1단계] 내 프로젝트 먼저 읽기
+- 프레임워크가 뭔지 알려줘 (일반 HTML, React, Vue, Svelte, Astro, Next.js 등).
+- 지금 페이지의 섹션·네비 바·카드 중에 반투명 배경이나 그림자가 있는 곳을 목록으로 뽑아줘.
+- 정적 파일(public, assets 등)의 경로와, 굴절시킬 배경 이미지·영상이 이미 있는지 알려줘. 없으면 그라데이션·체커보드·사진 중 뭘 만들지 제안해줘.
+
+[2단계] 붙이기
+- &lt;head&gt;에 이 스크립트 한 줄을 넣어줘 (jsDelivr, 1.1.1 고정):
+  &lt;script type="module" src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1.1.1/dist/liquid-glass.js"&gt;&lt;/script&gt;
+- 굴절시킬 섹션 하나를 &lt;liquid-glass backdrop="배경 경로" dim="0.12"&gt;로 감싸줘. 배경은 같은 도메인에 두고, 외부 URL이면 CORS 헤더가 있는지 확인해줘.
+- 유리로 만들 요소에 glass 속성을 붙여줘. 네비 바, 카드처럼 꼭 필요한 2~3개만. background는 transparent로 두고 크기·border-radius·padding은 기존 CSS를 그대로 써줘.
+- 작은 원형 요소에 glass와 glass-drag를 붙이면 손으로 끌 수 있는 물방울 렌즈가 돼. 원하면 --glass-depth:1.7; --glass-dome:1.5; 를 줘.
+- 글자가 안 읽히면 dim을 0.1~0.3으로 올리거나, 그 유리에 --glass-frost:0.3을 줘.
+- 한 씬에 glass 요소는 최대 16개까지야. 페이지 전체가 아니라 &lt;liquid-glass&gt; 안의 배경만 굴절된다는 점을 기억해.
+
+[3단계] 확인
+- WebGL이 없는 환경에서 CSS 프로스트로 자동 폴백되는지 확인해줘.
+- prefers-reduced-motion 설정을 존중하는지 확인해줘.
+- 모바일 390px에서 가로 스크롤이 생기지 않는지 확인해줘.
+
+내가 어디에 붙일지 승인하기 전에는 코드를 고치지 마.
+
+[결과물]
+1) 1단계 목록: 붙일 후보와 추천 2~3곳, 그리고 이유.
+2) 붙인 코드 변경 사항.
+3) 배경 이미지가 CORS에 걸릴 때의 대체 방법.
+4) 확인할 것: 폰 390px, 글자 가독성, WebGL이 꺼진 상태, 동작 줄이기.
+
+유리는 배경이 있어야 보여. 내 페이지에서 제일 예쁜 배경 위에 올려줘.</pre>
+      </div>
+
+      <details class="peek">
+        <summary>영어 원문도 있어요 <span>영문 프로젝트에서 그대로 쓰고 싶을 때</span></summary>
+        <div class="prompt">
+          <div class="prompt-top"><span>ORIGINAL · ENGLISH</span><button class="copy" data-copy="p2">복사</button></div>
+          <pre id="p2">Add Apple iOS 26 style Liquid Glass to the web project I have open. Use MuhammadaliMS/liquid-glass v1.1.1 as it is, and do not build a lookalike from scratch.
+
+Why: CSS backdrop-filter blur only fogs what's behind it; it doesn't bend light, so it looks flat. This library refracts the backdrop inside &lt;liquid-glass&gt; with WebGL. Edges magnify and flip the background like a real glass slab.
+
+Step 1: Review my project first
+- Tell me the framework (plain HTML, React, Vue, Svelte, Astro, Next.js, etc.).
+- List every section, nav bar, and card in my page that uses a translucent background or shadow.
+- Tell me the static file paths (public, assets, etc.) and whether a backdrop image or video already exists. If not, suggest a gradient, checkerboard, or photo.
+
+Step 2: Attach it
+- Add this one line to &lt;head&gt; (jsDelivr, pinned to 1.1.1):
+  &lt;script type="module" src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1.1.1/dist/liquid-glass.js"&gt;&lt;/script&gt;
+- Wrap one section in &lt;liquid-glass backdrop="path/to/backdrop" dim="0.12"&gt;. Keep the backdrop on the same domain, or check for CORS headers if it is external.
+- Add the glass attribute to the elements that should be glass — a nav bar and a card, 2–3 elements only. Keep background transparent and reuse existing size, border-radius, and padding.
+- A small round element with glass and glass-drag becomes a draggable lens. Optionally set --glass-depth:1.7; --glass-dome:1.5;.
+- If text is hard to read, raise dim to 0.1–0.3 or set --glass-frost:0.3 on that glass element.
+- Up to 16 glass elements per scene. Remember: only the backdrop inside &lt;liquid-glass&gt; is refracted, not the page.
+
+Step 3: Verify
+- Confirm it falls back to frosted CSS when WebGL is unavailable.
+- Confirm it respects prefers-reduced-motion.
+- Confirm there is no horizontal scroll at 390px.
+
+Do not modify my code until I approve where to attach it.
+
+Required output
+1) The Step 1 list: candidates, 2–3 recommended spots, and why.
+2) The code changes.
+3) A fallback plan if the backdrop fails CORS.
+4) Checks: 390px phone, text legibility, WebGL off, Reduce Motion.
+
+Glass needs a backdrop to show up. Put it over the best-looking background in my page.</pre>
+        </div>
+      </details>
+
+      <h3 class="sub" id="order">쓰는 순서는 네 단계</h3>
+      <ol class="steps">
+        <li>
+          <div>
+            <h4>프로젝트 폴더에서 요청문 붙여넣기<em>1분</em></h4>
+            <p>클로드 코드나 커서를 내 웹 프로젝트 폴더에서 열고, 위 요청문을 그대로 붙여넣습니다. 프롬프트가 먼저 내 페이지를 읽으라고 했으니, 엉뚱한 프레임워크 문법을 쓰지 않아요.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h4>붙일 자리와 배경을 먼저 받기<em>고치기 전</em></h4>
+            <p>1단계 목록에서 추천한 2~3곳을 봅니다. 히어로·네비 바처럼 뒤에 예쁜 배경이 있는 곳을 고르세요. 배경이 없으면 배경부터 만들라고 시키면 됩니다.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h4>하나씩 승인하고 붙이기<em>가장 중요</em></h4>
+            <p>“네비 바에만 먼저 붙여줘”처럼 고릅니다. 한 번에 다 붙이면 어디가 좋아졌는지 모르고, 글자가 안 읽혔을 때 원인 찾기도 어려워요.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h4>폰에서 직접 만져보기<em>3분</em></h4>
+            <p>390px 화면에서 가로 스크롤이 없는지, 드래그 렌즈가 손가락을 따라오는지 봅니다. 글자가 안 읽히면 dim을 0.25로 올려보세요.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="sub" id="say">이럴 때 이렇게 말하기</h3>
+      <table class="tbl">
+        <thead><tr><th>증상</th><th>이렇게 말하면 됩니다</th></tr></thead>
+        <tbody>
+          <tr><td>굴절이 안 보이고 그냥 흐려요</td><td class="say">“배경 이미지가 같은 도메인에 있는지 확인하고, --glass-depth 1.4, --glass-dome 1.2로 올려줘”</td></tr>
+          <tr><td>배경이 오로라로 바뀌었어요</td><td class="say">“CORS 때문이야. 이미지를 public/assets로 복사하고 backdrop을 상대 경로로 다시 넣어줘”</td></tr>
+          <tr><td>글자가 안 읽혀요</td><td class="say">“dim을 0.25로 올리고, 그 유리에 --glass-frost 0.3을 줘. 아니면 글자를 유리 밖으로 빼줘”</td></tr>
+          <tr><td>너무 촌스러워요</td><td class="say">“유리 요소를 네비 바 하나와 카드 하나로 줄이고, 버튼은 glass 대신 일반 버튼으로 남겨줘”</td></tr>
+          <tr><td>물방울 렌즈를 넣고 싶어요</td><td class="say">“작은 원형 요소에 glass와 glass-drag를 붙이고, --glass-depth 1.7, --glass-dome 1.5로 둬”</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub">마지막 점검</h3>
+      <ul class="check rich" id="check2">
+        <li><i class="box"></i><span><b>배경이 &lt;liquid-glass&gt; 안에, 같은 도메인으로 들어 있다</b><i>backdrop 경로가 상대 경로다. 외부 URL이면 CORS 확인</i></span></li>
+        <li><i class="box"></i><span><b>유리는 화면당 2~3개만 썼다</b><i>씬당 16개까지 되지만, 다 채우면 산만하다</i></span></li>
+        <li><i class="box"></i><span><b>글자가 배경 위에서 읽힌다</b><i>dim 0.1~0.3, 필요하면 --glass-frost로 유리 안을 살짝 흐리게</i></span></li>
+        <li><i class="box"></i><span><b>폰에서 드래그 렌즈가 손끝을 따라온다</b><i>glass-drag를 붙인 요소에 touch-action: none이 자동 적용된다</i></span></li>
+        <li><i class="box"></i><span><b>WebGL이 막혀도 모양이 남는다</b><i>data-renderer="css"로 떨어져도 프로스트 유리로 보인다</i></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title">여기까지 했는데 안 될 때</h2>
+      <p class="sec-lead">가장 많이 받은 순서입니다.</p>
+    </div>
+
+    <div class="faq">
+      <details class="faq-item" open>
+        <summary>진짜 무료인가요?</summary>
+        <div class="answer">
+          <p>무료입니다. MIT 라이선스라 개인 작업은 물론 회사 프로젝트에도 쓸 수 있어요. jsDelivr CDN 한 줄이라 회원가입이나 API 키도 필요 없습니다.</p>
+          <p>단, LICENSE의 저작권·허가 문구는 코드를 복사해 가져갈 때 그대로 함께 둬야 합니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>페이지 전체를 유리로 만들 수 없나요?</summary>
+        <div class="answer">
+          <p>안 됩니다. 브라우저가 보안 때문에 WebGL로 페이지 내용을 읽는 걸 막아요. 그래서 <code>&lt;liquid-glass&gt;</code> 안에 그린 배경만 굴절합니다.</p>
+          <p>대신 히어로·네비·카드처럼 <b>섹션 하나</b>를 진짜 유리로 만드는 데는 이보다 간단한 게 없어요. 페이지 전체를 유리 뒤에 넣고 싶다면 P006에서 다룬 <code>dashersw/liquid-glass-js</code> 쪽을 보세요.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>외부 이미지를 배경으로 쓰면요?</summary>
+        <div class="answer">
+          <p>다른 도메인 이미지·영상은 CORS 허용 헤더가 필요해요. 없으면 콘솔에 경고를 남기고 기본 오로라 배경으로 조용히 바뀝니다.</p>
+          <p>해결은 간단해요. 이미지를 <b>같은 도메인</b>(예: <code>public/assets/</code>)에 복사하고 상대 경로로 넣으면 끝입니다. 이 페이지의 체험도 전부 그렇게 했어요.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>P006에서 다룬 것과 같은 건가요?</summary>
+        <div class="answer">
+          <p>다른 라이브러리예요. P006의 <code>dashersw/liquid-glass-js</code>는 html2canvas로 페이지를 한 번 찍어서 그 스냅샷을 굴절시켜요. 페이지 전체를 유리로 쓸 수 있지만 영상·스크롤·움직임은 반영되지 않고, WebGL이 없으면 아무것도 그려지지 않았죠.</p>
+          <p>P011의 <code>MuhammadaliMS/liquid-glass</code>는 <code>&lt;liquid-glass&gt;</code> 안의 배경을 매 프레임 실시간으로 굴절시키고, WebGL이 없으면 프로스트 CSS로 자동 폴백해요. 드래그 렌즈(<code>glass-drag</code>)도 기본으로 붙어 있습니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>아이폰 사파리에서도 되나요?</summary>
+        <div class="answer">
+          <p>표준 커스텀 엘리먼트와 WebGL1로 만들었기 때문에 일반 브라우저에서 동작합니다. 다만 솔직하게 말하면 이번 재현 검증은 데스크톱 크롬 계열과 390px 모바일 뷰포트에서만 했고, <b>아이폰 사파리 실기기는 따로 확인하지 못했어요</b>.</p>
+          <p>WebGL이 막힌 환경에서는 CSS 프로스트 폴백으로 떨어져서 모양은 그대로 남습니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>React·Vue 같은 프레임워크에서도 쓰나요?</summary>
+        <div class="answer">
+          <p>됩니다. README 기준으로 React, Vue, Svelte, Astro, 일반 HTML에서 그대로 동작하는 표준 커스텀 엘리먼트예요. JSX에 <code>&lt;liquid-glass&gt;</code> 태그를 그대로 넣으면 됩니다. 타입스크립트 타입도 패키지에 들어 있어요.</p>
+          <p>설치 없이 CDN 스크립트 한 줄로도 되고, npm 패키지(<code>@zerowing/liquid-glass</code>)로 설치해도 됩니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>유리는 몇 개까지 넣을 수 있나요?</summary>
+        <div class="answer">
+          <p>씬 하나(<code>&lt;liquid-glass&gt;</code>)당 최대 16개예요. 저사양 GPU에서는 이보다 적게 렌더링될 수 있어요.</p>
+          <p>다 채우기보다 네비 바·카드·렌즈처럼 <b>2~3개만</b> 쓰는 편이 예쁘고 가벼워요.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>이미 만든 사이트에도 붙일 수 있나요?</summary>
+        <div class="answer">
+          <p>됩니다. 요청문이 먼저 페이지의 섹션·네비·카드를 읽고 어디에 붙일지 목록으로 제안해요. 마음에 드는 곳만 승인하면 됩니다.</p>
+          <p>한 번에 다 바꾸지 말고, 가장 눈에 띄는 섹션 하나에만 먼저 붙여보세요.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  <div class="wrap">
+    <img src="./assets/UPD_A_21c_done-final.png" alt="두 팔을 번쩍 든 물방울 캐릭터" />
+    <h2>여기까지예요</h2>
+    <p>리퀴드 글래스는 효과가 화려한 것보다, <b>배경이 있어야 유리가 보인다</b>는 걸 기억하면 어렵지 않아요.</p>
+    <p>페이지 전체를 욕심내지 말고, <b>히어로나 네비 바 하나</b>부터 스크립트 한 줄로 붙여보세요.</p>
+    <p>댓글에 <b>[글래스]</b>를 남기면 이 가이드 링크를 DM으로 보내드려요.</p>
+    <div class="save">🫧 생존치트키와 효율화 시스템은 @unprompted.note에서 계속 올려요</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 @unprompted.note</span>
+    <span>P011 · 애플 리퀴드 글래스</span>
+  </div>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  function copyFrom(btn){
+    var id = btn.getAttribute('data-copy');
+    var el = id && document.getElementById(id);
+    if(!el) return false;
+    var text = (el.textContent || '').trim();
+    var label = btn.dataset.label || btn.textContent;
+    btn.dataset.label = label;
+    var done = function(){
+      btn.textContent = '복사됐어요 ✓';
+      btn.classList.add('done');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function(){ btn.textContent = label; btn.classList.remove('done'); }, 2000);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+    } else { fallback(text, done); }
+    return true;
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.dataset.label = btn.textContent;
+    btn.addEventListener('click', function(){ copyFrom(btn); });
+  });
+
+  document.querySelectorAll('.check li').forEach(function(li){
+    li.addEventListener('click', function(){ li.classList.toggle('on'); });
+  });
+})();
+
+/* P011 리퀴드 글래스 체험 */
+(function(){
+  var root = document.getElementById('lg-demo');
+  if(!root) return;
+  var scene = document.getElementById('lgScene');
+  var ab = document.getElementById('lgAb');
+  var segBtns = root.querySelectorAll('.lg-seg-btn');
+  var bgBtns = root.querySelectorAll('.lg-bg');
+  var hint = document.getElementById('lgHint');
+  var note = document.getElementById('lgNote');
+  var BGS = {
+    mesh:    { url:'./assets/bg-mesh.webp',    dim:0.10 },
+    silk:    { url:'./assets/bg-silk.webp',    dim:0.14 },
+    ceramic: { url:'./assets/bg-ceramic.webp', dim:0.06 },
+    checker: { url:'./assets/bg-checker.png',  dim:0.00 }
+  };
+  function paintBg(key){
+    var b = BGS[key]; if(!b) return;
+    if(scene){ scene.setAttribute('backdrop', b.url); scene.setAttribute('dim', String(b.dim)); }
+    if(ab){
+      var shade = b.dim ? 'linear-gradient(rgba(0,0,0,' + b.dim + '), rgba(0,0,0,' + b.dim + ')), ' : '';
+      ab.style.backgroundImage = shade + 'url("' + b.url + '")';
+    }
+    bgBtns.forEach(function(btn){
+      var on = btn.getAttribute('data-bg') === key;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  }
+  function paintMode(mode){
+    var isCss = mode === 'css';
+    if(ab) ab.hidden = !isCss;
+    segBtns.forEach(function(btn){
+      var on = btn.getAttribute('data-mode') === mode;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    if(hint) hint.innerHTML = isCss
+      ? '지금은 <b>CSS 블러</b>예요. 뒤가 뿌옇게 흐려지기만 하고 배경이 휘지 않아요. <b>리퀴드 글래스</b>로 바꿔 비교해보세요.'
+      : '지금은 <b>리퀴드 글래스</b>예요. 렌즈를 손가락으로 끌어보고, 배경을 바꿔보세요.';
+  }
+  segBtns.forEach(function(btn){ btn.addEventListener('click', function(){ paintMode(btn.getAttribute('data-mode')); }); });
+  bgBtns.forEach(function(btn){ btn.addEventListener('click', function(){ paintBg(btn.getAttribute('data-bg')); }); });
+  paintBg('mesh');
+  paintMode('glass');
+
+  function checkRenderer(){
+    if(scene && scene.dataset.renderer === 'css' && note) note.hidden = false;
+  }
+  if(document.readyState === 'complete'){ setTimeout(checkRenderer, 60); }
+  else { window.addEventListener('load', function(){ setTimeout(checkRenderer, 60); }); }
+  setTimeout(checkRenderer, 1200);
+})();
+
+/* Glass Sidebar UI 메뉴 토글 */
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.gside .gs-item'));
+  if(!items.length) return;
+  items.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      items.forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
