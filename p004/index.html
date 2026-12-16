@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>[P004] 카드뉴스 밤티 없애는 이미지 생성 프롬프트</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d1d1f'/%3E%3C/svg%3E">
-<meta name="description" content="AI가 만든 티 덜 나는 배경 사진을 뽑는 프롬프트. 복사해서 붙여넣으면 카드뉴스 배경 한 장이 나옵니다. 네 모델 비교와 실제 결과 포함." />
+<meta name="description" content="AI 카드뉴스의 밤티를 빼는 이미지 생성 프롬프트. 복사해 붙여넣으면 배경 사진 한 장이 나옵니다. 네 모델 비교와 실제 결과 포함." />
 <style>
   @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -182,6 +182,8 @@
   }
   .copy:hover{background:rgba(255,255,255,.16)}
   .copy.done{background:#fff; color:#1d1d1f; border-color:#fff}
+  .copy:focus-visible,.quick-btn:focus-visible,.peek summary:focus-visible,details.faq-item summary:focus-visible,.quick-note a:focus-visible,.road-step a:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+  .prompt .copy:focus-visible{outline-color:#fff}
   .prompt pre{
     margin:0; padding:16px 18px 20px; overflow-x:auto; color:#f2f2f4;
     font-family:"SF Mono",ui-monospace,Menlo,Consolas,"NanumGothicCoding",monospace;
@@ -250,13 +252,14 @@
   .ba figcaption{font-size:12.5px; color:var(--faint); margin:12px 2px 0; line-height:1.6}
 
   /* model gallery (dark panel) */
-  .panel{background:var(--ink); border-radius:var(--r-lg); padding:clamp(14px,2.4vw,24px); margin:18px 0 0}
-  .gal{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .panel{background:linear-gradient(180deg,#232326 0%,#131315 100%); border-radius:var(--r-lg); padding:clamp(14px,2.4vw,24px); margin:18px 0 0; box-shadow:0 22px 50px rgba(0,0,0,.16)}
+  .gal{display:grid; grid-template-columns:1fr 1fr; gap:14px}
   .gal-item{min-width:0}
-  .gal-item img{width:100%; border-radius:12px; background:#111}
-  .gal-cap{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; margin:8px 2px 0; font-size:12.5px; line-height:1.4}
+  .gal-item img{width:100%; border-radius:14px; background:#111; transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .gal-item:hover img{transform:translateY(-2px)}
+  .gal-cap{display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:9px 2px 0; font-size:12.5px; line-height:1.4}
   .gal-cap b{color:#fff; font-weight:600; letter-spacing:-0.01em}
-  .gal-cap span{font-size:11.5px; color:rgba(255,255,255,.55); font-variant-numeric:tabular-nums}
+  .gal-cap span{font-size:11px; color:rgba(255,255,255,.62); font-variant-numeric:tabular-nums; background:rgba(255,255,255,.09); border-radius:999px; padding:2px 8px; white-space:nowrap}
   .strip-scroll{
     overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:16px; border-radius:12px;
     scrollbar-width:thin;
@@ -264,6 +267,22 @@
   .strip-scroll img{height:clamp(148px,20vw,232px); width:auto; max-width:none; border-radius:10px}
   .strip-hint{font-size:11.5px; color:rgba(255,255,255,.5); margin:9px 2px 0}
   .panel-cap{font-size:11.5px; color:rgba(255,255,255,.55); margin:0 2px 12px}
+
+  /* 개정 히스토리 */
+  .history{border-top:1px solid var(--line)}
+  .history .wrap{padding-top:18px; padding-bottom:18px}
+  .hist{border:1px solid var(--line); border-radius:14px; background:var(--soft-2); overflow:hidden}
+  .hist summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; padding:12px 15px; font-size:12.5px; color:var(--muted); font-weight:500; line-height:1.3}
+  .hist summary::-webkit-details-marker{display:none}
+  .hist summary::after{content:""; flex:0 0 auto; width:7px; height:7px; border-right:1.5px solid var(--faint); border-bottom:1.5px solid var(--faint); transform:translateY(-2px) rotate(45deg); transition:transform .2s}
+  .hist[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+  .hist-badge{font-size:10.5px; font-weight:700; letter-spacing:.08em; color:var(--blue); text-transform:uppercase}
+  .hist-title{font-weight:600; color:var(--ink-2)}
+  .hist-date{margin-left:auto; font-variant-numeric:tabular-nums; color:var(--faint)}
+  .hist-list{margin:0; padding:0 15px 13px; list-style:none; border-top:1px solid var(--line)}
+  .hist-list li{padding:9px 0 0; font-size:12.5px; line-height:1.6; color:var(--muted)}
+  .hist-list li b{color:var(--ink-2); font-weight:600; margin-right:6px}
+  .hist summary:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
 
   /* faq */
   .faq{border-top:1px solid var(--line)}
@@ -308,7 +327,13 @@
     .quick{flex-direction:column; align-items:flex-start; gap:14px}
     .quick-btn{width:100%; text-align:center}
   }
+  @media (max-width:860px){
+    .copy{padding:9px 15px; font-size:13px; min-height:40px}
+    .peek summary{min-height:44px; display:flex; align-items:center}
+    details.faq-item summary{min-height:48px}
+  }
   @media (max-width:640px){
+    .copy{min-height:44px; padding:0 16px}
     .tbl thead{display:none}
     .tbl, .tbl tbody, .tbl tr, .tbl td{display:block; width:auto}
     .tbl tr{padding:15px 0; border-bottom:1px solid var(--line)}
@@ -347,7 +372,7 @@
     .peek{max-width:none}
     .panel{border-radius:22px; padding:12px}
     .gal{gap:8px}
-    .gal-cap{font-size:11.5px; gap:4px; margin-top:6px}
+    .gal-cap{flex-direction:column; align-items:flex-start; gap:3px; font-size:11.5px; margin-top:6px}
     .gal-cap span{font-size:10.5px}
     .strip-scroll img{height:132px}
     .ba img{border-radius:14px}
@@ -358,7 +383,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <div class="brand">@unprompted.note <span>· 생존치트키 #004</span></div>
+    <div class="brand">@unprompted.note <span>· AI × 디자인 × 생각 #004</span></div>
   </div>
 </header>
 
@@ -370,7 +395,7 @@
     <div class="hero-txt">
       <div class="eyebrow">Image Prompt Guide · P004</div>
       <h1>밤티<br />없애는<br />이미지</h1>
-      <p class="lead">카드뉴스 배경으로 쓸 사진, AI로 뽑으면 왠지 촌스러워집니다. 그 느낌을 빼는 프롬프트 한 장입니다.</p>
+      <p class="lead">카드뉴스 배경으로 쓸 사진, AI로 뽑으면 왠지 촌스러워집니다. 그 느낌을 빼는 프롬프트 한 장이에요.</p>
     </div>
     <div class="hero-art">
       <img src="../p002/assets/UPD_A_06_build.png" alt="안전모를 쓰고 망치를 든 물방울 캐릭터" />
@@ -398,7 +423,7 @@
     <div class="quick">
       <div>
         <h2 class="quick-title">⚡️ 바로 복붙 프롬프트</h2>
-        <p>복사해서 이미지 생성 AI에 그대로 붙여넣으면 됩니다. 세로 9:16은 첫 줄에 적혀 있어요.</p>
+        <p>복사해서 이미지 생성 AI에 붙여넣기만 하세요. 세로 9:16은 첫 줄에 들어 있어요.</p>
       </div>
       <button class="quick-btn" data-copy="p1">프롬프트 복사하기</button>
     </div>
@@ -450,7 +475,7 @@
     <div class="sec-head">
       <span class="step-tag"><em>STEP 1</em><i>·</i>준비</span>
       <h2 class="title">필요한 건 이미지 생성 AI 하나,<br />그리고 프롬프트 한 장</h2>
-      <p class="sec-lead">포토샵도, 사진 구하는 일도 필요 없어요. 글 넣을 자리만 비워두면 사진이 그 자리를 채웁니다.</p>
+      <p class="sec-lead">포토샵도, 사진 구할 필요도 없어요. 글 넣을 자리만 비워두면 사진이 그 자리를 채웁니다.</p>
     </div>
 
     <div class="body">
@@ -459,29 +484,29 @@
         <tbody>
           <tr>
             <td>이미지 생성 AI 하나<small>챗GPT · 피클 · 뮤즈 중 아무거나</small></td>
-            <td>아래 네 개를 같은 프롬프트로 돌려봤어요. 무료로 되는 걸로 시작하면 됩니다.</td>
+            <td>같은 프롬프트로 네 개를 돌려봤어요. 무료인 걸로 시작하세요.</td>
           </tr>
           <tr>
             <td>이 페이지의 프롬프트<small>한 글자도 안 바꿔도 됨</small></td>
-            <td>구도부터 네거티브까지 다 적혀 있어요. 복사해서 붙여넣기만 하면 됩니다.</td>
+            <td>구도부터 네거티브까지 다 적혀 있어요. 복사·붙여넣기만 하세요.</td>
           </tr>
           <tr>
             <td>카드뉴스에 올릴 글<small>제목 + 부제 두 줄</small></td>
-            <td>사진의 어두운 자리에 얹을 글입니다. 사진을 먼저 만들고 글을 맞추면 편해요.</td>
+            <td>사진의 어두운 자리에 얹을 글. 사진을 먼저 만들고 글을 맞추면 편해요.</td>
           </tr>
         </tbody>
       </table>
 
       <div class="note blue">
         <span class="label">이 프롬프트의 절반은 ‘빼기’</span>
-        넣고 싶은 것만 적으면 AI는 자기가 아는 제일 흔한 그림을 그려요. 그래서 마지막 문단에 <b>넣지 말아야 할 것을 몰아 적었습니다.</b> 이게 밤티를 줄이는 부분이에요.
+        넣을 것만 적으면 AI는 제일 흔한 그림을 그려요. 마지막 문단에 <b>넣지 말아야 할 것을 몰아 적은</b> 이유입니다.
       </div>
 
       <h3 class="sub" id="limit">시작 전에 알아두면 실망이 적어요</h3>
       <dl class="day">
-        <div class="day-row"><dt>매번 다름</dt><dd>같은 프롬프트라도 만들 때마다 결과가 조금씩 달라요. 한 번에 나오는 게 아니라, 두세 번 중에 제일 나은 걸 고르는 쪽입니다.</dd></div>
-        <div class="day-row"><dt>손가락·글자</dt><dd>AI가 자주 틀리는 부분이에요. 네거티브 프롬프트로 줄일 수는 있지만 0이 되지는 않아요. 마음에 안 들면 다시 만들면 됩니다.</dd></div>
-        <div class="day-row"><dt>광고에 쓸 때</dt><dd>실제 인물 사진처럼 보이는 이미지를 홍보에 쓰면, 진짜 사진으로 오해받을 수 있어요. 그럴 땐 설정이나 문구로 밝혀주세요.</dd></div>
+        <div class="day-row"><dt>매번 다름</dt><dd>같은 프롬프트라도 매번 조금씩 달라요. 두세 번 뽑아 제일 나은 걸 고르세요.</dd></div>
+        <div class="day-row"><dt>손가락·글자</dt><dd>AI가 자주 틀리는 부분이에요. 네거티브로 줄여도 0은 아니니, 이상하면 다시 뽑으세요.</dd></div>
+        <div class="day-row"><dt>광고에 쓸 때</dt><dd>실제 사진처럼 보이는 이미지를 홍보에 쓰면 오해받을 수 있어요. 그럴 땐 문구로 밝혀주세요.</dd></div>
       </dl>
 
       <h3 class="sub">10초 자가진단</h3>
@@ -507,20 +532,20 @@
       <li>
         <div>
           <h4>AI 대화창 열기<em>1분</em></h4>
-          <p>챗GPT, 피클, 뮤즈 중 하나를 새 대화로 엽니다. 이미지가 만들어지는 모델인지 먼저 확인하세요.</p>
+          <p>챗GPT·피클·뮤즈 중 하나를 새 대화로 여세요. 이미지가 만들어지는 모델인지 확인하세요.</p>
           <p class="tiny">GPT-6.3 Astra는 무료 요금제에서 안 됩니다. GPT-6.2 Sol은 무료로 됩니다.</p>
         </div>
       </li>
       <li>
         <div>
           <h4>세로 9:16 맞추기<em>10초</em></h4>
-          <p>앱에 비율 선택이 있으면 9:16으로 고르세요. 없으면 그냥 넘어가도 됩니다. 프롬프트 첫 줄이 비율을 지정해요.</p>
+          <p>비율 선택이 있으면 9:16. 없으면 넘어가도 됩니다. 첫 줄이 비율을 지정해요.</p>
         </div>
       </li>
       <li id="paste">
         <div>
           <h4>프롬프트 붙여넣기<em>30초</em></h4>
-          <p>아래 프롬프트를 통째로 붙여넣고 보내면 됩니다. 문장을 다듬거나 줄을 지우지 않아도 돼요.</p>
+          <p>아래 프롬프트를 통째로 붙여넣고 보내세요. 고칠 필요 없어요.</p>
           <details class="peek">
             <summary>프롬프트 내용 보기 <span>그대로 붙여넣으세요</span></summary>
             <div class="prompt">
@@ -545,20 +570,20 @@
       <li>
         <div>
           <h4>기다리기<em>17초 ~ 1분 5초</em></h4>
-          <p>모델마다 다릅니다. 만드는 동안 창을 닫거나 새로 고치지 마세요. 처음부터 다시 시작합니다.</p>
+          <p>모델마다 달라요. 만드는 동안 창을 닫지 마세요. 처음부터 다시 시작해요.</p>
         </div>
       </li>
       <li>
         <div>
           <h4>마음에 안 들면 한 번 더<em>같은 프롬프트</em></h4>
-          <p>같은 프롬프트로 다시 만들어 보세요. 손 모양이나 물빛이 매번 조금씩 달라집니다. 세 번까지는 그냥 뽑아보는 쪽이 빨라요.</p>
+          <p>같은 프롬프트로 다시 뽑으세요. 손 모양과 물빛이 매번 달라집니다.</p>
         </div>
       </li>
     </ol>
 
     <h3 class="sub" id="seven">프롬프트는 일곱 문단이에요</h3>
     <div class="body">
-      <p>순서대로 읽으면 왜 이렇게 썼는지 보입니다. 직접 고칠 때도 이 순서를 기억하면 덜 헤매요.</p>
+      <p>직접 고칠 때도 이 일곱 문단 순서만 기억하면 덜 헤매요.</p>
     </div>
     <table class="tbl">
       <thead><tr><th>문단</th><th>무엇을 시키는지</th></tr></thead>
@@ -575,13 +600,13 @@
 
     <div class="note blue">
       <span class="label">⑦번은 지우지 마세요</span>
-      앞의 여섯 문단은 “이렇게 그려줘”이고, 마지막 문단은 “이렇게는 하지 마”입니다. 빼는 말을 뒤에 몰아두면 앞에서 시킨 걸 AI가 덜 망쳐요.
+      여섯 문단은 “이렇게 그려줘”, 마지막은 “이렇게는 하지 마”입니다. 빼는 말을 뒤에 몰아야 AI가 앞의 지시를 덜 망쳐요.
     </div>
 
     <div class="note">
       <span class="label">막혔을 때</span>
-      <p><b>“이미지가 안 나와요”</b> — 텍스트만 답하는 모델일 수 있어요. 이미지 생성이 되는 모델인지 확인하고, 무료 요금제에서 되는지도 같이 보세요.</p>
-      <p><b>“비율이 안 맞아요”</b> — 앱에 비율 선택이 있으면 9:16을 직접 고르세요. 첫 줄의 ‘세로 9:16’ 문장은 그대로 두면 됩니다.</p>
+      <p><b>“이미지가 안 나와요”</b> — 이미지 생성이 되는 모델인지, 무료 요금제에서 되는지 확인하세요.</p>
+      <p><b>“비율이 안 맞아요”</b> — 앱에 비율 선택이 있으면 9:16을 직접 고르세요. 첫 줄의 ‘세로 9:16’은 그대로 두면 됩니다.</p>
     </div>
   </div>
 </section>
@@ -592,7 +617,7 @@
     <div class="sec-head">
       <span class="step-tag"><em>STEP 3</em><i>·</i>사용</span>
       <h2 class="title">달라지는 건 배경 한 장입니다</h2>
-      <p class="sec-lead">같은 글, 같은 레이아웃이에요. 왼쪽은 색만 깐 카드, 오른쪽은 같은 카드에 사진을 배경으로 깐 것입니다.</p>
+      <p class="sec-lead">같은 글, 같은 레이아웃. 왼쪽은 색만 깐 카드, 오른쪽은 같은 카드에 사진을 배경으로 깐 것입니다.</p>
     </div>
 
     <figure class="ba">
@@ -602,13 +627,13 @@
 
     <h3 class="sub" id="compare">네 개 모델로 돌려봤어요</h3>
     <div class="body">
-      <p>같은 프롬프트를 폰으로 넣고 시간을 쟀습니다. 무료로 되는지도 같이 적었어요. 결과 차이는 생각보다 크지 않았습니다.</p>
+      <p>같은 프롬프트를 폰으로 넣고 시간과 무료 여부를 쟀어요. 결과 차이는 생각보다 크지 않았습니다.</p>
     </div>
     <table class="tbl">
       <thead><tr><th>모델</th><th>걸린 시간 · 무료</th><th>결과</th></tr></thead>
       <tbody>
         <tr><td>GPT-6.2 Sol</td><td class="num">46초 · 무료 가능</td><td>이끼 바위와 물결이 가장 차분하고 자연스러움</td></tr>
-        <tr><td>GPT-6.3 Astra</td><td class="num">1분 5초 · 무료 불가</td><td>햇빛 반짝임이 가장 사진 같음. Sol과 차이는 미미</td></tr>
+        <tr><td>GPT-6.3 Astra</td><td class="num">1분 5초 · 유료</td><td>햇빛 반짝임이 가장 사진 같음. Sol과 차이는 미미</td></tr>
         <tr><td>뮤즈</td><td class="num">약 17초 · 무료</td><td>가장 빠름. 대비가 세서 살짝 AI 느낌</td></tr>
         <tr><td>피클</td><td class="num">약 37초 · 무료</td><td>9:16(941×1672)으로 바로 줌. 손등 결이 조금 어색</td></tr>
       </tbody>
@@ -649,13 +674,13 @@
       <li>
         <div>
           <h4>박스에 넣지 말고 배경으로</h4>
-          <p>이미지를 작은 박스에 넣으면 다시 그냥 카드가 됩니다. 카드 전체 배경으로 깔고, 글자는 사진의 어두운 곳(바위·그늘)에 얹으세요.</p>
+          <p>작은 박스에 넣으면 다시 그냥 카드가 됩니다. 카드 전체 배경으로 깔고, 글자는 사진의 어두운 곳(바위·그늘)에 얹으세요.</p>
         </div>
       </li>
       <li>
         <div>
           <h4>글자가 안 읽히면 어둡게</h4>
-          <p>사진 위에 검정을 15~20%만 덮으면 글자가 살아납니다. 너무 덮으면 사진이 죽어요.</p>
+          <p>사진 위에 검정을 15~20%만 덮으면 글자가 살아납니다. 더 덮으면 사진이 죽어요.</p>
         </div>
       </li>
       <li>
@@ -668,12 +693,12 @@
 
     <div class="note">
       <span class="label">글자는 이미지에 넣지 마세요</span>
-      AI가 만든 글자는 거의 다 이상하게 나옵니다. 그래서 프롬프트 마지막 문단에도 ‘글자는 넣지 않는다’가 들어 있어요. <b>글은 카드 편집 앱에서 얹는 쪽이 열 배 깔끔합니다.</b>
+      AI가 만든 글자는 거의 다 이상하게 나옵니다. <b>글은 카드 편집 앱에서 얹는 쪽이 열 배 깔끔합니다.</b>
     </div>
 
     <h3 class="sub" id="fix">마음에 안 드는 부분만 고치기</h3>
     <div class="body">
-      <p>처음부터 다시 시키지 말고, 바꾸고 싶은 부분만 말하세요. 같은 대화에서 이어서 물으면 됩니다.</p>
+      <p>처음부터 다시 말고, 바꿀 부분만 말하세요. 같은 대화에서 이어서 합니다.</p>
     </div>
     <div class="prompt">
       <div class="prompt-top"><span>RE-RUN PROMPT · 한 부분만 고치기</span><button class="copy" data-copy="p3">복사</button></div>
@@ -705,42 +730,38 @@
       <details class="faq-item" open>
         <summary>무료로 어디까지 되나요?</summary>
         <div class="answer">
-          <p>GPT-6.2 Sol, 뮤즈, 피클은 무료로 됩니다. GPT-6.3 Astra만 무료로 안 돼요.</p>
-          <p>이번 비교에서는 Astra와 Sol의 결과 차이가 크지 않았습니다. 무료로 되는 것부터 쓰셔도 충분해요.</p>
+          <p>GPT-6.2 Sol, 뮤즈, 피클은 무료로 됩니다. GPT-6.3 Astra만 무료 요금제에서 안 돼요.</p>
+          <p>Astra와 Sol의 차이도 크지 않았어요. 무료로 되는 것부터 쓰셔도 충분합니다.</p>
         </div>
       </details>
       <details class="faq-item">
         <summary>피클은 뭔가요?</summary>
         <div class="answer">
-          <p>폰에서 대화하듯 쓰는 개인 비서 앱이에요. 이미지 생성도 되기 때문에, 대화창에 프롬프트를 그대로 붙여넣으면 사진이 나옵니다.</p>
+          <p>폰에서 대화하듯 쓰는 개인 비서 앱이에요. 대화창에 프롬프트를 그대로 붙여넣으면 사진이 나옵니다.</p>
         </div>
       </details>
       <details class="faq-item">
         <summary>사진에 글자가 같이 나와요</summary>
         <div class="answer">
-          <p>프롬프트 마지막 문단에 ‘글자, 워터마크는 넣지 않는다’가 들어 있는데도 나올 때가 있어요.</p>
-          <p>그때는 그 문장을 프롬프트 맨 앞쪽으로 옮겨서 한 번 더 만들어 보세요. 뒤에 있을수록 AI가 덜 봅니다.</p>
+          <p>마지막 문단에 ‘글자, 워터마크는 넣지 않는다’가 있어도 가끔 나와요. 그때는 그 문장을 프롬프트 맨 앞으로 옮겨 한 번 더 만들어 보세요. 뒤에 있을수록 AI가 덜 봅니다.</p>
         </div>
       </details>
       <details class="faq-item">
         <summary>9:16이 안 맞고 잘려요</summary>
         <div class="answer">
-          <p>앱에서 세로 비율을 직접 고를 수 있으면 9:16으로 고르세요. 인스타 피드용이면 4:5로 다시 만들어도 됩니다.</p>
-          <p>프롬프트 첫 줄의 ‘세로 9:16’은 그대로 두고, 뒤에 ‘4:5로 다시’ 한 줄만 덧붙이는 쪽이 간단해요.</p>
+          <p>앱에서 세로 비율을 고를 수 있으면 9:16으로 고르세요. 인스타 피드용이면 첫 줄은 두고 ‘4:5로 다시’ 한 줄만 덧붙이면 됩니다.</p>
         </div>
       </details>
       <details class="faq-item">
         <summary>프롬프트를 제 상황에 맞게 바꿔도 되나요?</summary>
         <div class="answer">
-          <p>됩니다. ①~⑥번은 자유롭게 바꾸세요. 장면만 바꾸고 구조는 그대로 두면 결과가 안정적이에요.</p>
-          <p>다만 ⑦번 네거티브 문단은 지우지 마세요. 그 부분이 밤티를 줄이는 핵심입니다.</p>
+          <p>됩니다. ①~⑥번은 자유롭게 바꾸세요. 장면만 바꾸고 구조는 그대로 두면 결과가 안정적이에요. ⑦번 네거티브 문단만은 지우지 마세요. 밤티를 줄이는 핵심입니다.</p>
         </div>
       </details>
       <details class="faq-item">
         <summary>만든 이미지를 광고에 써도 되나요?</summary>
         <div class="answer">
-          <p>실제 인물 사진처럼 보이는 이미지는 진짜 사진으로 오해받을 수 있어요. 광고·홍보에 쓸 때는 그런 오해가 없게 한 줄 밝혀두세요.</p>
-          <p>제품 사진처럼 사실 확인이 필요한 자리에는 쓰지 않는 게 안전합니다.</p>
+          <p>실제 인물 사진처럼 보이는 이미지는 진짜 사진으로 오해받을 수 있어요. 광고·홍보에는 한 줄 밝혀두고, 제품 사진처럼 사실 확인이 필요한 자리에는 쓰지 마세요.</p>
         </div>
       </details>
     </div>
@@ -753,10 +774,24 @@
     <img src="../p003/assets/UPD_A_21c_done-final.png" alt="두 팔을 번쩍 든 물방울 캐릭터" />
     <h2>여기까지예요</h2>
     <p>이 페이지를 저장해두고, 카드뉴스 배경이 필요할 때 꺼내 쓰세요.</p>
-    <p>완벽한 사진을 한 번에 뽑으려고 하면 오래 걸립니다. 두세 번 돌려서 <b>제일 나은 걸 고르는 쪽</b>이 마음도 편해요.</p>
-    <div class="save">🫧 생존치트키와 효율화 시스템은 @unprompted.note에서 계속 올려요</div>
+    <p>한 번에 완벽한 사진을 뽑으려 하면 오래 걸려요. 두세 번 돌려 <b>제일 나은 걸 고르는 쪽</b>이 마음도 편합니다.</p>
+    <div class="save">🫧 AI × 디자인 × 생각, @unprompted.note에서 계속 올려요</div>
   </div>
 </div>
+
+<section class="history" id="history" aria-label="개정 히스토리">
+  <div class="wrap">
+    <details class="hist">
+      <summary><span class="hist-badge">업데이트 기록</span><span class="hist-title">개정 히스토리</span><span class="hist-date">2026.12.17</span></summary>
+      <ul class="hist-list">
+        <li><b>브랜드 표기</b> 헤더·하단을 채널 이름 ‘AI × 디자인 × 생각’으로 통일</li>
+        <li><b>문장 정리</b> 준비물·단계·FAQ의 중복 설명을 줄이고 표지·본문 흐름을 맞춤</li>
+        <li><b>표기 통일</b> 모델 비교표와 갤러리의 무료 표기를 ‘무료 · 유료’로 통일, meta 설명에 ‘밤티’ 반영</li>
+        <li><b>UI/UX</b> 모델 갤러리 카드 다듬기, 복사 버튼 터치 영역 확대와 포커스 표시 추가</li>
+      </ul>
+    </details>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
