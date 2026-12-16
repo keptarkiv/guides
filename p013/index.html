@@ -1,1 +1,1153 @@
-<!-- placeholder -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>[P013] 얼굴 없이 계정 운영, 시작할 때 누가 알려줬음 좋았을 — 픽셀 (Pixelcore)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d1d1f'/%3E%3C/svg%3E">
+<meta name="description" content="영상 모델 없이 코드로 픽셀 루프를 만드는 Pixelcore. 설치 한 줄, 시작 프롬프트 한 문장, Node.js 22·Chrome·결과물 하나 45~90분 조건까지 직접 설치해서 확인한 그대로 적었습니다." />
+<style>
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+  :root{
+    --ink:#1d1d1f; --ink-2:#424245; --muted:#6e6e73; --faint:#86868b;
+    --bg:#ffffff; --soft:#f5f5f7; --soft-2:#fafafa; --line:#e6e6eb;
+    --blue:#0071e3; --blue-soft:#eaf3ff; --cyan:#5CE1E6;
+    --r-lg:26px; --r-md:18px; --r-sm:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:66px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:16.5px; line-height:1.7; letter-spacing:-0.012em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  .wrap{width:100%; max-width:980px; margin:0 auto; padding:0 24px}
+  .body p{color:var(--ink-2)}
+  .body strong,.body b{color:var(--ink); font-weight:600}
+
+  .bar{
+    position:sticky; top:0; z-index:50; height:52px; display:flex; align-items:center;
+    background:rgba(255,255,255,.78); backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.07);
+  }
+  .bar .wrap{display:flex; align-items:center; gap:14px}
+  .brandbar{font-size:13.5px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap}
+  .brandbar span{color:var(--faint); font-weight:400}
+
+  .hero{padding:46px 0 30px}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(12px,3vw,48px); align-items:center}
+  .eyebrow{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
+  h1{margin:10px 0 14px; font-size:clamp(23px,5.2vw,64px); line-height:1.06; letter-spacing:-0.045em; font-weight:700}
+  .hero p.lead{font-size:clamp(14px,1.5vw,19px); line-height:1.58; color:var(--ink-2); margin:0; max-width:40ch; letter-spacing:-0.02em}
+  .hero-art{position:relative; display:flex; justify-content:center}
+  .hero-art::before{
+    content:""; position:absolute; inset:-8% -4% -6% -4%; border-radius:50%;
+    background:radial-gradient(circle at 52% 42%, #eef4ff 0%, #f7f7fa 46%, rgba(255,255,255,0) 72%);
+    filter:blur(2px);
+  }
+  .hero-art img{position:relative; width:clamp(88px,24vw,330px); filter:drop-shadow(0 20px 30px rgba(40,60,90,.13))}
+
+  .hello{padding:0}
+  .hello-card{background:var(--soft-2); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(16px,2.4vw,30px) clamp(18px,3.2vw,38px)}
+  .hello-card p{margin:0 0 9px; color:var(--ink-2); font-size:clamp(14px,1.1vw,15.5px); line-height:1.65}
+  .hello-card p:last-of-type{margin-bottom:0}
+  .hello-card b{color:var(--ink); font-weight:600}
+  .sign{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px; color:var(--faint); line-height:1}
+  .sign img{width:24px; height:24px; object-fit:contain}
+
+  .quick-wrap,.lic-wrap{padding:16px 0 0}
+  .quick{background:var(--ink); color:#fff; border-radius:var(--r-lg); padding:clamp(18px,2.6vw,26px) clamp(18px,3vw,30px); display:flex; align-items:center; justify-content:space-between; gap:18px}
+  .quick-title{font-size:clamp(19px,2.4vw,24px); font-weight:700; letter-spacing:-0.03em; margin:0 0 5px; line-height:1.25}
+  .quick p{margin:0; font-size:clamp(13.5px,1.1vw,14.5px); line-height:1.55; color:rgba(255,255,255,.72)}
+  .quick-btn{appearance:none; border:0; cursor:pointer; flex:0 0 auto; font:inherit; font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); background:#fff; border-radius:999px; padding:14px 22px; transition:transform .15s, background .15s, color .15s; white-space:nowrap}
+  .quick-btn:hover{transform:translateY(-1px)}
+  .quick-btn.done{background:#34c759; color:#fff}
+  .quick-note{margin:9px 2px 0; font-size:12px; color:var(--faint)}
+  .quick-note a{color:var(--muted); border-bottom:1px solid var(--line)}
+
+  /* ═══ 오픈소스 라이선스 체크 카드 ═══ */
+  .lic-card{margin:0; border:1px solid var(--line); border-radius:var(--r-lg); background:#fff; padding:clamp(18px,2.5vw,26px) clamp(18px,3vw,30px) clamp(14px,2vw,18px)}
+  .lic-badge{display:inline-flex; align-items:center; gap:6px; font-size:10px; font-weight:700; letter-spacing:.13em; color:var(--blue); background:var(--blue-soft); border-radius:999px; padding:5px 10px; line-height:1}
+  .lic-card h2{font-size:clamp(18px,2.3vw,23px); letter-spacing:-0.03em; margin:12px 0 6px; line-height:1.3}
+  .lic-lead{margin:0 0 6px; font-size:13.8px; color:var(--muted); line-height:1.62}
+  .lic-list{list-style:none; margin:4px 0 0; padding:0}
+  .lic-list li{display:grid; grid-template-columns:26px minmax(0,1fr); gap:11px; padding:12px 0; border-top:1px solid var(--line)}
+  .lic-list li:first-child{border-top:none}
+  .lic-no{font-size:10.5px; font-weight:700; letter-spacing:.05em; color:var(--blue); padding-top:2px; font-variant-numeric:tabular-nums}
+  .lic-list b{display:block; font-size:14.6px; font-weight:600; letter-spacing:-0.02em; margin-bottom:3px; color:var(--ink)}
+  .lic-list p{margin:0; font-size:13.4px; color:var(--muted); line-height:1.62}
+  .lic-list code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:12.4px; background:var(--soft); border:1px solid var(--line); border-radius:5px; padding:0 5px; color:var(--ink-2); word-break:break-all}
+  .lic-foot{margin:10px 0 0; padding:12px 14px; background:var(--soft-2); border:1px solid var(--line); border-radius:13px; font-size:13px; color:var(--ink-2); line-height:1.62}
+  .lic-foot b{color:var(--ink); font-weight:600}
+  .lic-foot .ok{color:#1f9d4d; font-weight:700}
+  .lic-foot code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:12.2px; background:#fff; border:1px solid var(--line); border-radius:5px; padding:0 5px; color:var(--ink-2); word-break:break-all}
+
+  .toc{padding:24px 0 30px}
+  .toc-cap{display:block; font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); margin:0 0 10px}
+  .road{display:grid; align-items:stretch; grid-template-columns:1fr 36px 1fr 36px 1fr}
+  .road-step{min-width:0; display:flex; flex-direction:column; gap:7px; border:1px solid var(--line); border-radius:16px; background:#fff; padding:14px 16px 15px; transition:border-color .18s, box-shadow .18s}
+  .road-step:hover{border-color:#d5d5da; box-shadow:0 8px 20px rgba(0,0,0,.045)}
+  .road-top{display:flex; align-items:baseline; gap:8px; min-width:0}
+  .road-no{font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--blue); font-variant-numeric:tabular-nums}
+  .road-name{font-size:16px; font-weight:600; letter-spacing:-0.025em; color:var(--ink); white-space:nowrap}
+  .road-links{display:flex; flex-wrap:wrap; align-items:baseline; row-gap:1px; font-size:12.5px; line-height:1.5; letter-spacing:-0.012em}
+  .road-links a{color:var(--muted); transition:color .15s; white-space:nowrap}
+  .road-links a:hover{color:var(--ink)}
+  .road-links a:not(:last-child)::after{content:"·"; color:#c7c7cc; margin:0 6px; font-weight:400}
+  .road-arrow{display:flex; align-items:center; justify-content:center; color:#b4b4bb; font-size:13px; line-height:1}
+
+  .step-tag{display:inline-flex; align-items:center; gap:7px; margin:0 0 13px; padding:6px 12px 6px 11px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:11.5px; font-weight:600; letter-spacing:-0.005em; color:var(--ink-2); line-height:1}
+  .step-tag em{font-style:normal; font-size:9.5px; font-weight:700; letter-spacing:.11em; color:var(--blue)}
+  .step-tag i{font-style:normal; color:#c7c7cc; font-weight:400}
+
+  section.sec{padding:54px 0; border-top:1px solid var(--line)}
+  section.sec.alt{background:var(--soft)}
+  .sec-head{margin-bottom:26px}
+  h2.title{font-size:clamp(24px,3.2vw,36px); line-height:1.22; letter-spacing:-0.035em; margin:0 0 12px; font-weight:700}
+  .sec-lead{font-size:16px; color:var(--ink-2); margin:0; max-width:62ch}
+  h3.sub{font-size:14.5px; font-weight:600; letter-spacing:-0.01em; margin:34px 0 10px; color:var(--ink)}
+  p{margin:0 0 16px}
+
+  .tbl{width:100%; border-collapse:collapse; margin:6px 0 8px; font-size:15.5px}
+  .tbl th{text-align:left; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); font-weight:600; padding:0 0 10px; border-bottom:1px solid var(--ink)}
+  .tbl td{padding:16px 16px 16px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2); line-height:1.64}
+  .tbl td:first-child{width:32%; color:var(--ink); font-weight:600; padding-right:24px}
+  .tbl td:first-child small{display:block; font-weight:400; font-size:12px; color:var(--faint); margin-top:5px; letter-spacing:0; line-height:1.5}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl td b{color:var(--ink); font-weight:600}
+  .tbl code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:13px; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:1px 6px; color:var(--ink); word-break:break-all}
+
+  .note{background:var(--soft); border-radius:var(--r-md); padding:18px 22px 18px 24px; margin:20px 0; font-size:14.5px; line-height:1.68; color:var(--ink-2)}
+  .note.blue{background:var(--blue-soft)}
+  .note b{color:var(--ink)}
+  .note .label{display:block; font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--blue); margin-bottom:6px}
+  .note p{margin:0 0 8px}
+  .note p:last-child{margin-bottom:0}
+
+  .steps{counter-reset:s; list-style:none; margin:4px 0 0; padding:0}
+  .steps li{counter-increment:s; display:grid; grid-template-columns:34px 1fr; gap:14px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{content:counter(s); width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:2px}
+  .steps h4{margin:0 0 3px; font-size:15.5px; font-weight:600; letter-spacing:-0.015em}
+  .steps p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.62}
+  .steps code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:13px; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:1px 6px; color:var(--ink); word-break:break-all}
+  .steps > li > div{min-width:0}
+
+  .prompt{position:relative; margin:18px 0 8px; background:#1d1d1f; border-radius:var(--r-md); overflow:hidden}
+  .prompt-top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px 10px 16px; border-bottom:1px solid rgba(255,255,255,.09)}
+  .prompt-top span{font-size:11.5px; color:rgba(255,255,255,.55); letter-spacing:.04em}
+  .copy{appearance:none; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff; font:inherit; font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer; transition:background .15s, border-color .15s, color .15s; white-space:nowrap}
+  .copy:hover{background:rgba(255,255,255,.16)}
+  .copy.done{background:#fff; color:#1d1d1f; border-color:#fff}
+  .prompt pre{margin:0; padding:16px 18px 20px; overflow-x:auto; color:#f2f2f4; font-family:"SF Mono",ui-monospace,Menlo,Consolas,"NanumGothicCoding",monospace; font-size:12.8px; line-height:1.8; letter-spacing:0; white-space:pre-wrap; word-break:break-word}
+
+  .sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+  .check{list-style:none; margin:12px 0 0; padding:0; border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; background:#fff}
+  .check li{display:flex; gap:12px; align-items:flex-start; padding:13px 18px; border-bottom:1px solid var(--line); cursor:pointer; background:#fff; transition:background .15s}
+  .check li:last-child{border-bottom:none}
+  .check li:hover{background:var(--soft-2)}
+  .box{width:19px; height:19px; border-radius:6px; border:1.5px solid #c7c7cc; flex:0 0 auto; margin-top:2px; position:relative; transition:.15s}
+  .check li.on .box{background:var(--ink); border-color:var(--ink)}
+  .check li.on .box::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+  .check span{font-size:14.5px; color:var(--ink-2); line-height:1.55; min-width:0}
+  .check span b{color:var(--ink); font-weight:600; display:block; margin-bottom:2px}
+  .check span i{font-style:normal; color:var(--muted); font-size:13.5px}
+  .check span code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; background:var(--soft); border:1px solid var(--line); border-radius:5px; padding:0 5px; color:var(--ink)}
+
+  .faq{border-top:1px solid var(--line)}
+  details.faq-item{border-bottom:1px solid var(--line)}
+  details.faq-item summary{list-style:none; cursor:pointer; padding:18px 40px 18px 0; position:relative; font-size:16px; font-weight:600; letter-spacing:-0.02em; color:var(--ink)}
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{content:""; position:absolute; right:6px; top:50%; width:10px; height:10px; border-right:1.6px solid var(--faint); border-bottom:1.6px solid var(--faint); transform:translateY(-70%) rotate(45deg); transition:transform .2s}
+  details.faq-item[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details.faq-item .answer{padding:0 40px 20px 0; font-size:14.8px; color:var(--muted); line-height:1.7}
+  details.faq-item .answer p{margin:0 0 8px}
+  details.faq-item .answer p:last-child{margin:0}
+  details.faq-item .answer code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:12.8px; background:var(--soft); border:1px solid var(--line); border-radius:5px; padding:0 5px; color:var(--ink-2); word-break:break-all}
+
+  .closing{padding:64px 0 72px; border-top:1px solid var(--line); text-align:center}
+  .closing img{width:170px; margin:0 auto 22px; filter:drop-shadow(0 16px 26px rgba(40,60,90,.12))}
+  .closing h2{font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.035em; margin:0 0 14px; font-weight:700}
+  .closing p{color:var(--muted); max-width:52ch; margin:0 auto 12px; font-size:15.5px}
+  .closing .save{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:13.5px; font-weight:600; color:var(--blue)}
+  footer{padding:26px 0 40px; border-top:1px solid var(--line); font-size:12px; color:var(--faint)}
+  footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+  .src{border:1px solid var(--line); border-radius:var(--r-md); background:#fff; padding:20px 22px; margin:22px 0 6px}
+  .src h4{margin:0 0 8px; font-size:15.5px; font-weight:600; letter-spacing:-0.02em}
+  .src p{margin:0 0 10px; font-size:14px; color:var(--muted); line-height:1.65}
+  .src p:last-child{margin:0}
+  .src a{color:var(--blue); border-bottom:1px solid rgba(0,113,227,.28); word-break:break-all}
+  .src .lic{display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--ink)}
+  .src .lic::before{content:""; width:7px; height:7px; border-radius:50%; background:#34c759}
+
+  /* ═══ 먼저 눌러보는 섹션 (⚡ 카드 바로 아래) ═══ */
+  section#try{border-top:0; padding:38px 0 46px}
+  .demo-wrap{padding:20px 0 0}
+  #px-demo{background:#0c0c0e; color:#fff; border-radius:var(--r-lg); padding:clamp(14px,2.4vw,24px); overflow:hidden}
+  #px-demo .demo-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:13px}
+  #px-demo .demo-top h3{margin:0; font-size:clamp(16.5px,2.1vw,20px); font-weight:700; letter-spacing:-0.03em; color:#fff}
+  #px-demo .demo-top span{font-size:11.5px; color:rgba(255,255,255,.45); letter-spacing:-0.005em}
+  #px-demo .dp{display:grid; grid-template-columns:minmax(0,1fr); gap:9px}
+
+  .px-item{
+    min-width:0; display:grid; gap:10px; align-items:center;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09);
+    border-radius:16px; padding:12px 13px 13px;
+  }
+  .px-meta{min-width:0}
+  .px-head{display:flex; align-items:baseline; gap:7px; min-width:0}
+  .px-no{font-size:10px; font-weight:700; letter-spacing:.08em; color:var(--cyan); font-variant-numeric:tabular-nums; flex:0 0 auto}
+  .px-name{font-size:13.5px; font-weight:600; color:#fff; letter-spacing:-0.015em; line-height:1.35; min-width:0}
+  .px-hint{margin:4px 0 0; font-size:11px; line-height:1.5; color:rgba(255,255,255,.44); letter-spacing:-0.005em}
+  .px-stage{
+    position:relative; min-width:0; width:100%; max-width:540px; justify-self:center; margin:0 auto; border-radius:11px; overflow:hidden;
+    background:#07080f; border:1px solid rgba(255,255,255,.12);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.4), 0 8px 20px rgba(0,0,0,.35);
+    aspect-ratio:16/9;
+  }
+  .px-stage canvas{display:block; width:100%; height:100%; image-rendering:pixelated; image-rendering:crisp-edges}
+  .px-stage::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(180deg, rgba(255,255,255,.045) 0 1px, rgba(0,0,0,0) 1px 3px);
+    mix-blend-mode:overlay;
+  }
+  .px-tag{position:absolute; left:7px; bottom:6px; font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:9.5px; letter-spacing:.02em; color:rgba(255,255,255,.5); background:rgba(0,0,0,.42); border-radius:5px; padding:2px 6px; pointer-events:none}
+  .px-ctl{display:grid; gap:6px; min-width:0}
+  .px-row{display:flex; align-items:center; gap:5px; flex-wrap:wrap; min-width:0}
+  .px-row > span{flex:0 0 auto; width:34px; font-size:10px; font-weight:600; letter-spacing:.02em; color:rgba(255,255,255,.38)}
+  .chip{
+    appearance:none; -webkit-appearance:none; cursor:pointer; font:inherit;
+    font-size:11.5px; font-weight:600; letter-spacing:-0.01em; line-height:1;
+    color:rgba(255,255,255,.72); background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.13); border-radius:999px; padding:6px 10px;
+    transition:background .16s, border-color .16s, color .16s, transform .12s;
+    white-space:nowrap; -webkit-tap-highlight-color:transparent;
+  }
+  .chip:hover{background:rgba(255,255,255,.13)}
+  .chip:active{transform:scale(.97)}
+  .chip:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+  .chip[aria-pressed="true"]{background:#fff; border-color:#fff; color:#111}
+  .px-foot{margin:13px 0 0; font-size:11.5px; color:var(--faint); line-height:1.65}
+  .px-foot a{color:var(--muted); border-bottom:1px solid var(--line)}
+
+  @media (min-width:700px){
+    .px-item{grid-template-columns:150px minmax(0,1fr) 196px; gap:14px; padding:13px 15px}
+    .px-hint{font-size:10.5px}
+    .px-ctl{justify-self:stretch}
+  }
+  @media (min-width:960px){
+    .px-item{grid-template-columns:168px minmax(0,1fr) 214px; gap:16px}
+  }
+
+  @media (max-width:720px){
+    .wrap{padding:0 18px}
+    .hero-grid{gap:10px}
+    .road{grid-template-columns:1fr; gap:8px}
+    .road-arrow{display:none}
+    .road-step{flex-direction:row; align-items:baseline; gap:10px; flex-wrap:wrap; padding:12px 14px}
+    .road-links{flex:1 1 100%; font-size:12px}
+    .step-tag{margin-bottom:11px; padding:5px 10px 5px 9px; gap:6px; font-size:11px}
+    .step-tag em{font-size:9px; letter-spacing:.1em}
+    .hero{padding:18px 0 14px}
+    .hero-art{align-self:start; margin-top:2px}
+    h1{margin:8px 0 10px; font-size:24px; line-height:1.1}
+    .hero-art img{width:100px}
+    .eyebrow{font-size:10.5px}
+    .hero p.lead{font-size:13.5px; line-height:1.55}
+    .steps li{grid-template-columns:30px 1fr; gap:11px}
+    .hello-card{border-radius:22px}
+    .quick{border-radius:22px; flex-direction:column; align-items:stretch; gap:12px}
+    .quick-btn{width:100%; text-align:center; padding:13px 18px}
+    .tbl{font-size:14.5px}
+    .tbl td{padding:14px 10px 14px 0}
+    .tbl td:first-child{width:36%; padding-right:14px}
+    .tbl code{font-size:12px}
+    .prompt pre{font-size:12px; padding:14px 14px 18px}
+    #px-demo{border-radius:22px; padding:13px}
+    #px-demo .demo-top{margin-bottom:11px}
+    section#try{padding:28px 0 34px}
+    .px-item{border-radius:14px; padding:11px 11px 12px}
+    .px-name{font-size:13px}
+    .px-hint{font-size:10.5px}
+    .px-row > span{width:30px}
+    .chip{font-size:11px; padding:6px 9px}
+    .lic-card{border-radius:22px}
+    .lic-list li{grid-template-columns:22px minmax(0,1fr); gap:9px}
+    .lic-list b{font-size:14px}
+    .lic-list p{font-size:13px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .quick-btn,.road-step,.chip,.copy{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brandbar">@unprompted.note <span>· 생존치트키 #013</span></div>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <div class="eyebrow">Pixel Loops · P013</div>
+      <h1>얼굴 없이 계정 운영<br />시작할 때 누가<br />알려줬음 좋았을</h1>
+      <p class="lead">영상 모델 없이, 코드로 픽셀 루프. 공개 스킬 <b>Pixelcore</b>를 직접 설치해서 우리 장면 하나를 뽑아봤습니다. 되는 것과 안 되는 것, 실제로 걸린 시간까지 그대로 적었어요.</p>
+    </div>
+    <div class="hero-art">
+      <img src="./assets/UPD_A_08_wave.png" alt="손을 들어 가리키는 물방울 캐릭터" />
+    </div>
+  </div>
+</div>
+
+<div class="hello">
+  <div class="wrap">
+    <div class="hello-card">
+      <p><b>1X년차 대기업 연구원으로 회사에서는 AX 프로젝트를 운영하고, 집에서는 Home PM으로 일하는 워킹맘입니다.</b></p>
+      <p>얼굴 없이 계정을 운영하기로 하고 나면 제일 먼저 막히는 게 <b>올릴 장면</b>입니다. 영상 모델은 얼굴이나 손을 자꾸 요구하고, 무료 스톡은 어디서 본 것 같고요. Pixelcore는 사진 대신 <b>코드로 픽셀 장면을 그리는</b> 공개 스킬입니다.</p>
+      <p>설치해서 우리 장면으로 루프 하나를 뽑아봤습니다. 예쁘게 나오는 데까지 시간이 걸리는 도구라서, 그 시간까지 같이 적어두었어요.</p>
+      <p>‘정크노션’, ‘AI Slop’ 정말 싫어합니다. 자료 직접 테스트하고 수정하며 정성스럽게 만들고있어요.</p>
+      <div class="sign">
+        <img src="./assets/UPD_A_21c_done-final.png" alt="" />
+        <span>1X년차 연구원 · Home PM</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="quick-wrap" id="quick">
+  <div class="wrap">
+    <div class="quick">
+      <div>
+        <h2 class="quick-title">⚡️ 바로 복붙</h2>
+        <p>설치 한 줄, 프로젝트 한 줄, 클로드에게 던질 문장 한 개.</p>
+      </div>
+      <button class="quick-btn" data-copy="q1">설치·시작 프롬프트 복사</button>
+    </div>
+    <p class="quick-note">Node.js 22 이상과 Chrome이 필요합니다. 조건은 <a href="#check">01 준비</a>에 체크리스트로 있어요.</p>
+  </div>
+</div>
+
+<pre id="q1" class="sr-only" aria-hidden="true"># 1) 터미널 (Node.js 22 이상)
+npx skills add xikhar/pixelcore
+
+# 2) 첫 프로젝트
+node .claude/skills/pixelcore/scripts/new-project.mjs my-loop --kind loop --size 320x180
+cd my-loop
+node .claude/skills/pixelcore/scripts/serve.mjs --detach
+
+# 3) 클로드에게 이 한 문장
+"my-loop 폴더에서 pixelcore로 8초 seamless 픽셀 루프 하나 만들어줘. 320x180, 어두운 남색 방에 책상 스탠드와 물방울 캐릭터가 천천히 흔들리는 장면. 팔레트는 남색 계열과 따뜻한 램프색만 써줘. 시작 전에 내 시간과 크기 조건부터 확인하고, 다 만들면 이음새 검사까지 돌려줘."</pre>
+
+<div class="lic-wrap" id="license">
+  <div class="wrap">
+    <div class="lic-card">
+      <span class="lic-badge">OPEN SOURCE</span>
+      <h2>오픈소스 무료·상업 이용 체크리스트</h2>
+      <p class="lic-lead">레포를 가져다 쓰기 전에 이 세 줄만 봅니다. 코드 라이선스와 에셋 라이선스가 다를 때가 제일 위험해요.</p>
+      <ol class="lic-list">
+        <li>
+          <span class="lic-no">01</span>
+          <div>
+            <b>GitHub에서 <code>LICENSE</code> 파일을 직접 연다</b>
+            <p>MIT · Apache-2.0 · BSD는 <b>상업 이용이 허용</b>됩니다. Apache-2.0은 <code>NOTICE</code> 파일을 남겨야 하고, MIT는 저작권 고지를 지워선 안 돼요. 라이선스 파일이 없으면 “무료”라고 적혀 있어도 쓰지 않는 게 안전합니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="lic-no">02</span>
+          <div>
+            <b>데모 이미지·폰트·사운드는 따로 확인한다</b>
+            <p>코드가 MIT여도 <b>에셋은 다른 라이선스</b>일 수 있습니다. README 갤러리가 직접 렌더한 그림인지 이미지 모델로 만든 그림인지, 폰트는 OFL 같은 별도 조건인지 확인하세요. 상업물에 넣을 땐 출처 표기가 필요할 수 있어요.</p>
+          </div>
+        </li>
+        <li>
+          <span class="lic-no">03</span>
+          <div>
+            <b>실행 환경과 초기 버전 제약을 확인한다</b>
+            <p>Node.js 22 이상 · Chrome/Chromium, 결과물 하나에 <b>45~90분</b>. 버전이 <code>0.2.0</code>처럼 이르면 <code>CHANGELOG.md</code>의 알려진 한계를 먼저 읽으세요. 쓰는 동안 버전을 고정해 두면 나중에 덜 깨집니다.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="lic-foot"><b>xikhar/pixelcore</b> — <span class="ok">MIT, 무료, 상업 이용 가능</span>. <code>LICENSE</code>에 Copyright (c) 2026 Shikhar로 적혀 있고, 엔진 146개 모듈과 스크립트, 그 결과물까지 쓸 수 있어요. 단 <code>assets/gallery/generated/</code>는 이미지 모델(nano-banana)로 만든 그림이라 코드와 조건이 다릅니다. 그대로 배포하기 전에 한 번 확인하세요.</p>
+    </div>
+  </div>
+</div>
+
+<section class="sec alt" id="try">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>TRY</em><i>·</i>먼저 눌러보기</span>
+      <h2 class="title">설치 전에,<br />픽셀 루프 세 개부터</h2>
+      <p class="sec-lead">Pixelcore가 만드는 건 결국 <b>빛이 계산된 픽셀 장면</b>입니다. 아래 세 개는 같은 방식(작은 캔버스 · 9색 팔레트 · 몇 픽셀씩 움직이는 루프)으로 이 페이지에서 직접 다시 그린 미니 샘플이에요. 장면·팔레트·속도를 눌러보세요.</p>
+    </div>
+
+    <div class="demo-wrap">
+      <div id="px-demo">
+        <div class="demo-top">
+          <h3>픽셀 루프 3개 체험</h3>
+          <span>전부 실제로 그려집니다 · 외부 라이브러리 0</span>
+        </div>
+        <div class="dp">
+
+          <div class="px-item">
+            <div class="px-meta">
+              <div class="px-head"><span class="px-no">01</span><span class="px-name">비 오는 골목</span></div>
+              <p class="px-hint">간판 불빛이 가끔 깜빡이고, 물웅덩이에 반사가 흔들립니다.</p>
+            </div>
+            <div class="px-stage">
+              <canvas id="cvRain" width="160" height="90" aria-label="비 오는 골목 픽셀 루프 샘플"></canvas>
+              <span class="px-tag">160×90 · loop</span>
+            </div>
+            <div class="px-ctl">
+              <div class="px-row"><span>장면</span>
+                <button class="chip" type="button" data-set="scene" data-val="0" aria-pressed="true">비</button>
+                <button class="chip" type="button" data-set="scene" data-val="1" aria-pressed="false">눈</button>
+              </div>
+              <div class="px-row"><span>팔레트</span>
+                <button class="chip" type="button" data-set="pal" data-val="midnight" aria-pressed="true">미드나잇</button>
+                <button class="chip" type="button" data-set="pal" data-val="pico" aria-pressed="false">피코</button>
+                <button class="chip" type="button" data-set="pal" data-val="gb" aria-pressed="false">게임보이</button>
+              </div>
+              <div class="px-row"><span>속도</span>
+                <button class="chip" type="button" data-set="speed" data-val="0.5" aria-pressed="false">0.5×</button>
+                <button class="chip" type="button" data-set="speed" data-val="1" aria-pressed="true">1×</button>
+                <button class="chip" type="button" data-set="speed" data-val="2" aria-pressed="false">2×</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-item">
+            <div class="px-meta">
+              <div class="px-head"><span class="px-no">02</span><span class="px-name">구름 위 언덕</span></div>
+              <p class="px-hint">구름이 천천히 흐르고, 풀잎과 인형이 같은 바람에 흔들립니다.</p>
+            </div>
+            <div class="px-stage">
+              <canvas id="cvHill" width="160" height="90" aria-label="구름 위 언덕 픽셀 루프 샘플"></canvas>
+              <span class="px-tag">160×90 · loop</span>
+            </div>
+            <div class="px-ctl">
+              <div class="px-row"><span>시간</span>
+                <button class="chip" type="button" data-set="scene" data-val="0" aria-pressed="false">낮</button>
+                <button class="chip" type="button" data-set="scene" data-val="1" aria-pressed="false">노을</button>
+                <button class="chip" type="button" data-set="scene" data-val="2" aria-pressed="true">밤</button>
+              </div>
+              <div class="px-row"><span>팔레트</span>
+                <button class="chip" type="button" data-set="pal" data-val="dawn" aria-pressed="true">새벽</button>
+                <button class="chip" type="button" data-set="pal" data-val="midnight" aria-pressed="false">미드나잇</button>
+                <button class="chip" type="button" data-set="pal" data-val="pico" aria-pressed="false">피코</button>
+              </div>
+              <div class="px-row"><span>속도</span>
+                <button class="chip" type="button" data-set="speed" data-val="0.5" aria-pressed="false">0.5×</button>
+                <button class="chip" type="button" data-set="speed" data-val="1" aria-pressed="true">1×</button>
+                <button class="chip" type="button" data-set="speed" data-val="2" aria-pressed="false">2×</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-item">
+            <div class="px-meta">
+              <div class="px-head"><span class="px-no">03</span><span class="px-name">물방울의 방</span></div>
+              <p class="px-hint">우리 장면으로 만든 루프. 램프를 끄면 달빛만 남습니다.</p>
+            </div>
+            <div class="px-stage">
+              <canvas id="cvRoom" width="160" height="90" aria-label="물방울의 방 픽셀 루프 샘플"></canvas>
+              <span class="px-tag">160×90 · loop</span>
+            </div>
+            <div class="px-ctl">
+              <div class="px-row"><span>조명</span>
+                <button class="chip" type="button" data-set="scene" data-val="0" aria-pressed="true">램프 켜짐</button>
+                <button class="chip" type="button" data-set="scene" data-val="1" aria-pressed="false">달빛만</button>
+              </div>
+              <div class="px-row"><span>팔레트</span>
+                <button class="chip" type="button" data-set="pal" data-val="midnight" aria-pressed="true">미드나잇</button>
+                <button class="chip" type="button" data-set="pal" data-val="gb" aria-pressed="false">게임보이</button>
+                <button class="chip" type="button" data-set="pal" data-val="dawn" aria-pressed="false">새벽</button>
+              </div>
+              <div class="px-row"><span>속도</span>
+                <button class="chip" type="button" data-set="speed" data-val="0.5" aria-pressed="false">0.5×</button>
+                <button class="chip" type="button" data-set="speed" data-val="1" aria-pressed="true">1×</button>
+                <button class="chip" type="button" data-set="speed" data-val="2" aria-pressed="false">2×</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <p class="px-foot">샘플은 라이브러리 없이 Canvas 2D로 다시 그린 것이라 실제 엔진 출력과 픽셀 단위로 같지는 않습니다. 원본: <a href="https://github.com/xikhar/pixelcore" target="_blank" rel="noopener">github.com/xikhar/pixelcore</a> (MIT).</p>
+    </div>
+  </div>
+</section>
+
+<div class="toc" id="toc">
+  <div class="wrap">
+    <span class="toc-cap">로드맵</span>
+    <nav class="road" aria-label="준비 · 세팅 · 사용 로드맵">
+      <div class="road-step">
+        <a class="road-top" href="#ready"><span class="road-no">01</span><span class="road-name">준비</span></a>
+        <div class="road-links"><a href="#what">무엇을 하는 도구인가</a><a href="#check">조건 체크</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#setup"><span class="road-no">02</span><span class="road-name">세팅</span></a>
+        <div class="road-links"><a href="#install">설치</a><a href="#first">첫 프레임</a><a href="#start">시작 프롬프트</a></div>
+      </div>
+      <div class="road-arrow" aria-hidden="true">→</div>
+      <div class="road-step">
+        <a class="road-top" href="#use"><span class="road-no">03</span><span class="road-name">사용</span></a>
+        <div class="road-links"><a href="#ask">시키는 법</a><a href="#rounds">룩 라운드</a><a href="#measured">실측</a><a href="#faq">FAQ</a></div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<section class="sec" id="ready">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 1</em><i>·</i>준비</span>
+      <h2 class="title">계정을 키우는 도구가 아니라<br />장면을 만드는 도구입니다</h2>
+      <p class="sec-lead">이름부터 정확히. Pixelcore는 <b>픽셀 아트 장면을 코드로 합성하는 스킬</b>이에요. 스틸, 루프, 필름, 게임, 캐릭터, UI 화면 여섯 가지 중 하나로 시작합니다. 프롬프트 한 줄에 예쁜 그림이 나오는 이미지 모델과는 다릅니다.</p>
+    </div>
+
+    <div class="body">
+      <table class="tbl" id="what">
+        <thead><tr><th>이런 상황이면</th><th>Pixelcore가 하는 일</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span>얼굴 없이 올릴 장면이 없다</span><small>릴스 배경 · 썸네일 · 스토리</small></td>
+            <td>카메라 없이 <b>장면 자체를 그립니다</b>. 배경, 조명, 움직임까지 코드로 정해요. 사람은 도트 캐릭터로 대신합니다.</td>
+          </tr>
+          <tr>
+            <td><span>영상 모델이 얼굴을 요구한다</span><small>사람이 나오는 컷이 부담스러울 때</small></td>
+            <td>얼굴을 만들지 않습니다. 방·거리·언덕 같은 <b>공간과 사물</b>이 주인공인 컷을 뽑습니다.</td>
+          </tr>
+          <tr>
+            <td><span>6초 루프 하나가 필요하다</span><small>릴스 첫 컷 · 배경 영상</small></td>
+            <td>루프 길이를 정하고, <code>record --check</code>로 <b>이음새까지 검사</b>합니다. 이음새가 맞아야 반복이 자연스러워요.</td>
+          </tr>
+          <tr>
+            <td><span>픽셀 감성을 내고 싶다</span><small>도트를 직접 찍을 줄은 모를 때</small></td>
+            <td>해상도를 낮추고 팔레트를 몇 색으로 제한해서 감성을 만듭니다. 감으로 픽셀처럼 보이게 하는 게 아니라 <b>처음부터 작은 캔버스</b>예요.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note blue">
+        <span class="label">솔직하게</span>
+        <p><b>계정을 키워주지 않습니다.</b> 좋은 장면을 계속 올릴 수 있게 해주는 도구이고, 무엇을 올릴지·어떻게 보일지는 여전히 사람 몫이에요.</p>
+        <p>그리고 <b>한 번에 예쁘게 나오지 않습니다.</b> README도 결과물 하나에 45분(스틸·UI)에서 90분(루프·필름)을 예산으로 잡으라고 적어두었습니다. 저도 그 시간을 실제로 썼어요.</p>
+      </div>
+
+      <h3 class="sub" id="check">시작 전 체크리스트</h3>
+      <p>하나라도 비면 중간에 멈춥니다. 아래 항목을 눌러서 하나씩 확인해 보세요.</p>
+      <ul class="check">
+        <li><span class="box" aria-hidden="true"></span><span><b>Node.js 22 이상</b><i>터미널에서 <code>node -v</code>. 22 미만이면 스크립트가 아예 안 돌아갑니다. 저는 22.24.0에서 확인했어요.</i></span></li>
+        <li><span class="box" aria-hidden="true"></span><span><b>Chrome 또는 Chromium</b><i>렌더를 대신 돌려주는 헤드리스 드라이버가 크롬을 씁니다. 경로를 못 찾으면 <code>CHROME=/경로</code>로 직접 지정.</i></span></li>
+        <li><span class="box" aria-hidden="true"></span><span><b>결과물 하나에 45~90분</b><i>README가 잡아둔 예산입니다. 루프·필름은 90분 쪽. 10분 만에 끝내려면 다른 도구가 맞아요.</i></span></li>
+        <li><span class="box" aria-hidden="true"></span><span><b>스킬을 읽는 에이전트</b><i>클로드 코드가 가장 매끄럽습니다. 스킬 폴더를 읽을 수 있는 에이전트면 됩니다.</i></span></li>
+        <li><span class="box" aria-hidden="true"></span><span><b>초기 버전이라는 걸 감안</b><i>0.2.0입니다. 2026-12-04에 공개된 저장소예요. CHANGELOG에 알려진 한계가 적혀 있습니다.</i></span></li>
+        <li><span class="box" aria-hidden="true"></span><span><b>(선택) ffmpeg</b><i>MP4·GIF로 바로 뽑을 때. 없으면 PNG 프레임으로 떨어집니다. 제 환경에는 있었어요.</i></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="setup">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 2</em><i>·</i>세팅</span>
+      <h2 class="title">설치 한 줄,<br />확인 한 줄, 프로젝트 하나</h2>
+      <p class="sec-lead">순서를 바꾸면 헤맵니다. 버전 확인 → 설치 → 셀프테스트 → 프로젝트. 셀프테스트까지 통과하면 렌더가 되는 환경이라는 뜻이에요.</p>
+    </div>
+
+    <div class="body">
+      <ol class="steps" id="install">
+        <li><div>
+          <h4>버전부터 확인</h4>
+          <p><code>node -v</code>가 <code>v22</code> 이상인지 봅니다. 없으면 nodejs.org에서 LTS를 받으세요. 여기서 걸리면 뒤는 전부 안 됩니다.</p>
+        </div></li>
+        <li><div>
+          <h4>스킬 설치</h4>
+          <p><code>npx skills add xikhar/pixelcore</code>. 실행하면 <b>어느 에이전트에 설치할지</b> 묻습니다. 클로드 코드를 고르면 프로젝트 폴더의 <code>.claude/skills/pixelcore</code>에 들어갑니다. 설치가 끝나면 <code>skills-lock.json</code>도 같이 생겨요.</p>
+        </div></li>
+        <li><div>
+          <h4>셀프테스트</h4>
+          <p><code>node .claude/skills/pixelcore/scripts/selftest.mjs</code>. Node·이미지·ffmpeg·Chrome·WebGL2를 한 번에 검사합니다. 마지막 줄이 <code>selftest: PASS</code>면 준비 끝.</p>
+        </div></li>
+        <li><div>
+          <h4>프로젝트 만들기 <span id="first"></span></h4>
+          <p><code>node .claude/skills/pixelcore/scripts/new-project.mjs my-loop --kind loop --size 320x180</code>. <code>index.html</code>·<code>main.js</code>·<code>plan.json</code>과 엔진 폴더가 생깁니다. <code>--kind</code>는 still · loop · film · game · character · ui 중 하나.</p>
+        </div></li>
+        <li><div>
+          <h4>브라우저로 열어보기</h4>
+          <p><code>node .claude/skills/pixelcore/scripts/serve.mjs --detach</code> 뒤 <code>localhost:포트</code>. 처음 열면 <b>회색 덩어리 하나</b>가 보입니다. 고장이 아니라 템플릿 plan이에요. 이걸 우리 장면으로 바꾸는 게 다음 단계입니다.</p>
+        </div></li>
+      </ol>
+
+      <div class="note">
+        <span class="label">여기서 막히면</span>
+        <p><b>에이전트 선택 화면이 안 떠요.</b> 터미널이 아닌 곳에서 돌리면 그런 일이 생깁니다. <code>-a claude-code -y</code>를 붙이면 묻지 않고 설치됩니다.</p>
+        <p><b>Chrome을 못 찾아요.</b> <code>CHROME=/경로/chrome</code>으로 지정하세요. 저는 크로미움 실행 파일에 <code>--no-sandbox</code>가 필요해서 감싼 스크립트를 경로로 넘겼습니다.</p>
+      </div>
+
+      <h3 class="sub" id="start">클로드에게 던질 첫 문장</h3>
+      <p>길게 쓸 필요 없습니다. <b>무엇을 · 어떤 크기로 · 얼마나 · 어떤 팔레트로</b> 네 가지만 들어가면 됩니다. 아래를 복사해서 폴더 이름만 바꾸세요.</p>
+
+      <div class="prompt">
+        <div class="prompt-top">
+          <span>START PROMPT</span>
+          <button class="copy" data-copy="p1">복사</button>
+        </div>
+        <pre id="p1">my-loop 폴더에서 pixelcore로 8초 seamless 픽셀 루프 하나 만들어줘.
+
+- 장면: 어두운 남색 방, 책상 위 스탠드, 그 옆에서 천천히 흔들리는 물방울 캐릭터
+- 크기: 320x180 · 길이: 8초 (이음새가 맞아야 함)
+- 팔레트: 남색 계열 + 따뜻한 램프색 두 계열만, 9색 이내
+- 예산: 90분. 절반쯤에서 중간 프레임 한 장 보여줘
+
+시작 전에 내 환경(Node 22, Chrome)과 크기 조건부터 확인하고, 모르는 값은 지어내지 말고 물어봐. 다 만들면 record로 이음새 검사까지 돌리고, 통과 못 하면 어디가 주기에서 어긋났는지 알려줘.</pre>
+      </div>
+
+      <div class="src">
+        <h4>원본 저장소</h4>
+        <p><a href="https://github.com/xikhar/pixelcore" target="_blank" rel="noopener">github.com/xikhar/pixelcore</a> — 2026-12-04 공개, 버전 0.2.0, 엔진 146개 ES 모듈, 외부 의존성 0, WebGL2 + Web Audio.</p>
+        <p><span class="lic">MIT</span> · 가져다 써도 되고, 결과물도 내 것이에요. <code>LICENSE</code>만 지우지 마세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="use">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>STEP 3</em><i>·</i>사용</span>
+      <h2 class="title">한 번에 안 나옵니다.<br />라운드를 돌립니다</h2>
+      <p class="sec-lead">이 도구의 진짜 구조는 <b>계획 → 첫 프레임 → 룩 라운드 → 녹화</b>입니다. 한 번 시키고 마는 게 아니라, 프레임을 보면서 한 겹씩 올리는 방식이에요. 그래서 90분이 걸립니다.</p>
+    </div>
+
+    <div class="body">
+      <h3 class="sub" id="ask">시키는 다섯 가지</h3>
+      <table class="tbl">
+        <thead><tr><th>말해줄 것</th><th>이렇게 쓰면 됩니다</th></tr></thead>
+        <tbody>
+          <tr><td><span>주제</span><small>subject</small></td><td>“비 오는 골목”, “구름 위 언덕”, “물방울의 방”. 사진·스케치·내 게임 스크린샷을 줘도 됩니다.</td></tr>
+          <tr><td><span>분위기</span><small>mood · light</small></td><td>“밤, 간판 불빛만”, “해 질 무렵 역광”. 조명이 픽셀 아트의 절반이라 여기를 대충 쓰면 결과도 대충 나옵니다.</td></tr>
+          <tr><td><span>팔레트</span><small>palette</small></td><td>“남색 + 램프색, 9색 이내”. 색 수를 줄이라고 말하는 게 감성을 지키는 가장 빠른 길이에요.</td></tr>
+          <tr><td><span>크기</span><small>size</small></td><td><code>320x180</code>처럼 직접. 작을수록 픽셀이 굵고 빨리 끝납니다. 640×360은 두 배 이상 걸려요.</td></tr>
+          <tr><td><span>길이·예산</span><small>length · budget</small></td><td>“8초 루프, 90분”. 예산을 말하면 중간에 <b>캡처할 시점</b>을 알려줍니다.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub" id="rounds">루프 하나가 나오는 순서</h3>
+      <ol class="steps">
+        <li><div>
+          <h4>계획 세우기</h4>
+          <p><code>refkit plan</code>으로 장면을 표로 정리합니다. 평면 몇 개, 덩어리 몇 개, 빛이 어디서 오는지. 이 표가 틀리면 그림도 틀어져요. 표에 경고가 뜨면 먼저 고칩니다.</p>
+        </div></li>
+        <li><div>
+          <h4>첫 프레임 뽑기</h4>
+          <p><code>shot</code>으로 스틸 한 장. 이 한 장이 루프의 기준입니다. 여기서 안 읽히면 애니메이션을 붙여도 안 읽혀요.</p>
+        </div></li>
+        <li><div>
+          <h4>룩 라운드</h4>
+          <p><code>round</code>가 프레임과 확대 크롭, 남은 시간, 아직 안 된 것, 다음 한 걸음을 같이 보여줍니다. 이걸 두세 번 돌리는 데 시간이 다 갑니다.</p>
+        </div></li>
+        <li><div>
+          <h4>루프 녹화 + 이음새 검사</h4>
+          <p><code>record --seconds 8 --check</code>. 마지막 프레임과 첫 프레임이 같은지 봅니다. 여기가 이 도구의 진짜 값이에요. 이음새가 틀어지면 반복할 때 툭 끊깁니다.</p>
+        </div></li>
+      </ol>
+
+      <h3 class="sub" id="measured">저는 이렇게 나왔습니다</h3>
+      <table class="tbl">
+        <thead><tr><th>항목</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td><span>환경</span></td><td>Node 22.24.0 · Chrome 159 헤드리스 · ffmpeg 9 · <b>GPU 없이 소프트웨어 WebGL2</b></td></tr>
+          <tr><td><span>셀프테스트</span></td><td>PASS (경고 2개 — 소프트웨어 렌더라 프레임 수치가 의미 없다는 안내)</td></tr>
+          <tr><td><span>첫 프레임</span></td><td>320×180 스틸 1장에 <b>24.3초</b> (계획·프로젝트 만들기 포함 20분)</td></tr>
+          <tr><td><span>8초 루프 녹화</span></td><td>240프레임에 <b>279.5초</b> — GPU 있는 환경은 이보다 빠를 것으로 보입니다(추정)</td></tr>
+          <tr><td><span>이음새 검사</span></td><td>첫 시도 <b>실패</b>. 움직임 주기가 루프 길이와 안 맞았습니다. 지금 주기를 8초 약수로 맞춰 다시 돌리는 중</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <span class="label">이 표에서 읽을 것</span>
+        <p>“6초 루프가 바로 나온다”는 말은 <b>사실이 아닙니다.</b> README에도 없어요. 렌더 자체는 20~30초인데, 예쁘게 만드는 라운드가 90분입니다.</p>
+        <p>이음새 검사가 실패하는 건 도구 고장이 아니라 <b>설계 신호</b>입니다. 주기가 안 맞으면 알려주니까, 대본·릴스에 쓰기 전에 걸러지는 거예요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="step-tag"><em>FAQ</em><i>·</i>자주 막히는 곳</span>
+      <h2 class="title">설치 전에<br />제일 많이 묻는 것</h2>
+    </div>
+
+    <div class="faq">
+      <details class="faq-item">
+        <summary>클로드 코드가 없으면 못 쓰나요?</summary>
+        <div class="answer">
+          <p>스킬 폴더를 읽을 수 있는 에이전트면 됩니다. 설치할 때 어느 에이전트에 넣을지 물어보고, 클로드 코드 말고도 여러 곳에 넣을 수 있어요.</p>
+          <p>손으로 해도 됩니다. 안내서(<code>SKILL.md</code>)와 스크립트가 전부 폴더 안에 들어 있어서, 필요한 문서만 읽히면 다른 도구로도 같은 순서를 밟을 수 있습니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>6초 루프가 바로 나오나요?</summary>
+        <div class="answer">
+          <p>아니요. 렌더 한 장은 20~30초로 빠른데, 그 장이 <b>예쁘게 읽히도록 고치는 라운드</b>가 대부분의 시간입니다. README 기준 결과물 하나에 45분(스틸)~90분(루프).</p>
+          <p>저도 설치부터 첫 장면까지 20분, 그 뒤 녹화와 이음새까지 더 썼습니다. 짧게 끝내고 싶으면 크기를 160×90처럼 더 줄이세요.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>돈 내야 하나요?</summary>
+        <div class="answer">
+          <p>무료입니다. MIT 라이선스라 저장소와 엔진 모두 그대로 쓸 수 있고, 결과물도 내 것이에요. 결제 창은 설치 과정에 없습니다.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>영상 모델이랑 뭐가 다른가요?</summary>
+        <div class="answer">
+          <p>영상 모델은 픽셀을 <b>그려서</b> 만들고, Pixelcore는 픽셀 장면을 <b>계산해서</b> 만듭니다. 그래서 같은 장면을 크기만 바꿔 다시 뽑거나, 램프만 끄는 게 가능해요. 대신 프롬프트만 던지면 알아서 예쁜 그림이 나오는 쪽은 아닙니다.</p>
+          <p>구도를 말로 정해줘야 하고, 팔레트·해상도를 제한해야 픽셀처럼 보입니다. 그 두 가지가 이 도구의 값이자 숙제예요.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>폰에서도 되나요?</summary>
+        <div class="answer">
+          <p>설치와 실행은 데스크톱입니다. Node와 Chrome이 필요하니까요. 결과물(HTML·MP4·GIF)은 폰 브라우저에서 잘 보입니다. 릴스에 올릴 거면 폰으로 옮겨서 확인은 꼭 하세요.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>결과물이 마음에 안 나오면요?</summary>
+        <div class="answer">
+          <p>계획표부터 다시 보세요. 평면 수·빛 방향·덩어리 비율이 어긋나면 아무리 돌려도 안 좋아집니다. <code>round</code>가 “아직 안 된 것”을 매번 알려주니까 그것부터 지우면 됩니다.</p>
+          <p>그래도 안 되면 실패를 기록으로 남기세요. 저는 이음새 실패를 그대로 두고 다음 주기에 붙였습니다. 실패한 이유가 대본에 쓸 수 있는 재료가 되더라고요.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  <div class="wrap">
+    <img src="./assets/UPD_A_21c_done-final.png" alt="두 팔을 번쩍 든 물방울 캐릭터" />
+    <h2>여기까지예요</h2>
+    <p>오늘은 설치하고 <b>첫 프레임 한 장</b>만 뽑아보세요. 예쁘게 만드는 건 그다음 라운드의 일입니다.</p>
+    <p>얼굴 없이 계정을 운영할 때 결국 남는 건 <b>계속 올릴 수 있는 장면</b>이에요. 루프 하나가 손에 들어오면 배경·썸네일·스토리에 계속 다시 씁니다.</p>
+    <div class="save">🫧 생존치트키와 효율화 시스템은 @unprompted.note에서 계속 올려요</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 @unprompted.note</span>
+    <span>P013 · Pixelcore · MIT © xikhar</span>
+  </div>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); res();
+      }catch(e){ rej(e); }
+    });
+  }
+  var btns = document.querySelectorAll('[data-copy]');
+  for(var bi=0; bi<btns.length; bi++){
+    (function(btn){
+      btn.addEventListener('click', function(){
+        var src = document.getElementById(btn.getAttribute('data-copy'));
+        if(!src) return;
+        var label = btn.textContent;
+        copyText(src.textContent).then(function(){
+          btn.classList.add('done');
+          btn.textContent = btn.classList.contains('quick-btn') ? '복사됐어요 ✓' : '복사됨 ✓';
+          setTimeout(function(){ btn.classList.remove('done'); btn.textContent = label; }, 1800);
+        }).catch(function(){ btn.textContent = '직접 선택해 복사해주세요'; });
+      });
+    })(btns[bi]);
+  }
+  var checks = document.querySelectorAll('.check li');
+  for(var ci=0; ci<checks.length; ci++){
+    (function(li){ li.addEventListener('click', function(){ li.classList.toggle('on'); }); })(checks[ci]);
+  }
+
+  /* ── 픽셀 루프 샘플 ──────────────────────────────── */
+  var sec = document.getElementById('try');
+  if(!sec) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var PAL = {
+    midnight: ['#07080f','#131a2e','#222f52','#3a4f7d','#8fb2e0','#5CE1E6','#ffcf8a','#eaf4ff','#4f8a63','#d9f0ff'],
+    pico:     ['#0b0b12','#1D2B53','#5F574F','#83769C','#C2C3C7','#29ADFF','#FFA300','#FFF1E8','#008751','#a7e9ff'],
+    gb:       ['#0b1a0b','#17361a','#2f5d2a','#4c7a2e','#7ba83c','#9bbc0f','#8bac0f','#d7e8a0','#3f6b30','#e4f0b0'],
+    dawn:     ['#1a1024','#3a2140','#6b3350','#a34f52','#d98a63','#ffd9a0','#ffe9c9','#fff6e6','#6d7a45','#ffe6d8']
+  };
+
+  function px(c, x, y, w, h, col){
+    c.fillStyle = col;
+    c.fillRect(x|0, y|0, Math.max(1, w|0), Math.max(1, h|0));
+  }
+  function disc(c, cx, cy, r, col){
+    for(var y=-r; y<=r; y++){
+      var w = Math.floor(Math.sqrt(r*r - y*y));
+      if(w > 0) px(c, cx-w, cy+y, w*2, 1, col);
+    }
+  }
+  function teardrop(c, cx, baseY, w, h, body, shade, hi){
+    for(var i=0;i<h;i++){
+      var f = i/h;
+      var ww = Math.round(w * Math.sqrt(Math.max(0, 1 - Math.pow(1 - f*1.04, 2))));
+      if(ww <= 0) continue;
+      px(c, cx-ww, baseY-h+i, ww*2, 1, body);
+    }
+    if(shade) px(c, cx + Math.round(w*0.45), baseY-h+Math.round(h*0.45), Math.max(1,Math.round(w*0.45)), Math.round(h*0.45), shade);
+    if(hi) px(c, cx - Math.round(w*0.55), baseY-h+Math.round(h*0.26), 2, 3, hi);
+  }
+  function hash(i){ var x = Math.sin(i*12.9898) * 43758.5453; return x - Math.floor(x); }
+
+  /* 01 · 비 오는 골목 */
+  function sceneRain(c, p, t, mode){
+    var snow = mode === 1, i;
+
+    px(c,0,0,160,90,p[0]);
+    px(c,0,0,160,26,p[1]);
+    px(c,0,20,160,18,p[2]);
+    disc(c,122,12,5,p[3]);
+    disc(c,121,11,4,p[4]);
+
+    var bld = [[4,26,18],[24,34,14],[40,22,20],[62,30,16],[80,38,20],[102,26,18],[122,32,16],[140,24,20]];
+    for(i=0;i<bld.length;i++){
+      var bx = bld[i][0], bh2 = bld[i][1], bw = bld[i][2];
+      px(c, bx, 62-bh2, bw, bh2, p[0]);
+      px(c, bx, 62-bh2, bw, 1, p[1]);
+      for(var wy=0; wy < Math.floor(bh2/7)-1; wy++){
+        for(var wx2=0; wx2 < Math.floor(bw/5); wx2++){
+          if(hash(i*31+wy*7+wx2) > 0.55) continue;
+          var on = hash(i*13+wy*3+wx2*5) > 0.35;
+          var wc = on ? p[6] : p[2];
+          if(on && (Math.floor(t*2) + i + wy + wx2) % 23 === 0) wc = p[5];
+          px(c, bx+2+wx2*5, 62-bh2+3+wy*7, 2, 1, wc);
+        }
+      }
+    }
+
+    var neonOn = Math.sin(t*3.1) > -0.7;
+    px(c, 84, 28, 4, 12, neonOn ? p[5] : p[2]);
+    px(c, 84, 28, 4, 1, neonOn ? p[7] : p[2]);
+    px(c, 83, 27, 6, 1, neonOn ? p[3] : p[1]);
+
+    px(c, 34, 24, 1, 40, p[2]);
+    px(c, 31, 22, 7, 2, p[6]);
+    px(c, 32, 24, 5, 1, p[4]);
+    px(c, 29, 25, 11, 1, p[1]);
+    px(c, 27, 26, 15, 2, p[1]);
+    for(i=0;i<6;i++) px(c, 26 + i*3, 28 + i, 2, 1, p[1]);
+    for(i=0;i<4;i++) px(c, 34-18+i*2, 62+i, 36-i*4, 1, i<2 ? p[2] : p[1]);
+
+    px(c,0,62,160,28,p[0]);
+    px(c,0,62,160,1,p[2]);
+    for(i=0;i<10;i++) px(c, i*17, 66 + (i%3)*6, 10, 1, p[1]);
+
+    var pud = [[10,74,26],[52,80,22],[92,74,30],[130,80,20]];
+    for(i=0;i<pud.length;i++){
+      px(c, pud[i][0], pud[i][1], pud[i][2], 3, p[1]);
+      px(c, pud[i][0]+1, pud[i][1], pud[i][2]-2, 1, p[2]);
+      if((Math.floor(t*3)+i)%2 === 0) px(c, pud[i][0]+4, pud[i][1]+1, 5, 1, p[3]);
+      if((Math.floor(t*4)+i)%3 === 0) px(c, pud[i][0]+12, pud[i][1]+2, 3, 1, p[6]);
+    }
+    for(i=0;i<7;i++){
+      if((Math.floor(t*4)+i)%2 === 0) px(c, 26+i*3, 63, 3, 1, p[2]);
+    }
+
+    if(snow){
+      for(i=0;i<80;i++){
+        var sy = (hash(i)*62 + t*7) % 62;
+        var sx = hash(i+41)*156 + Math.round(Math.sin(t*0.7 + i*0.9)*2);
+        px(c, sx, sy, 1, 1, i % 4 ? p[7] : p[3]);
+      }
+    }else{
+      for(i=0;i<140;i++){
+        var dy = (hash(i)*62 + t*(60 + hash(i+7)*70)) % 62;
+        var dx = (hash(i+13)*156 + dy*0.25) % 156;
+        px(c, dx, dy, 1, 1, (i % 8 === 0) ? p[4] : p[2]);
+        if(i % 11 === 0) px(c, dx-1, dy+1, 1, 1, p[3]);
+      }
+      for(i=0;i<6;i++){
+        var ph = ((t*1.9 + i*0.33) % 1);
+        px(c, 20 + i*23, 60 - Math.round(Math.sin(ph*Math.PI)*2), 1, 1, p[3]);
+      }
+    }
+  }
+
+  /* 02 · 구름 위 언덕 */
+  function sceneHill(c, p, t, mode){
+    var day = mode === 0, dusk = mode === 1, night = mode === 2, i, x;
+    var skyTop = day ? p[4] : dusk ? p[2] : p[0];
+    var skyBot = day ? p[5] : dusk ? p[3] : p[2];
+
+    var bands = 4, bh = 46 / bands;
+    for(i=0;i<bands;i++){
+      var yb = Math.round(i*bh);
+      px(c, 0, yb, 160, Math.ceil(bh)+1, i < 2 ? skyTop : skyBot);
+    }
+    for(i=1;i<bands;i++){
+      var yl = Math.round(i*bh) - 1;
+      for(x=(i%2); x<160; x+=2) px(c, x, yl, 1, 1, i < 2 ? skyBot : skyTop);
+    }
+
+    if(night){
+      disc(c, 114, 18, 6, p[7]);
+      px(c, 118, 13, 5, 5, skyTop);
+      for(i=0;i<22;i++){
+        if((i*5 + Math.floor(t*2.5)) % 9 === 0) continue;
+        px(c, (i*47) % 156, 4 + (i*13) % 32, 1, 1, p[7]);
+      }
+    }else{
+      disc(c, 112, 24, day ? 8 : 10, day ? p[6] : p[5]);
+      disc(c, 112, 24, day ? 6 : 8, day ? p[7] : p[6]);
+    }
+
+    for(i=0;i<3;i++){
+      var cw = 24 + i*10;
+      var cx = ((i*61 + t*(2.2 + i*0.6)) % 210) - 44;
+      var cy = 8 + i*9;
+      var cc = night ? p[3] : dusk ? p[4] : p[7];
+      var cs = night ? p[2] : dusk ? p[3] : p[6];
+      px(c, cx+2, cy+6, Math.max(4, cw-4), 2, cs);
+      px(c, cx+4, cy+4, Math.max(4, cw-8), 3, cc);
+      px(c, cx+8, cy+2, Math.max(3, cw-18), 3, cc);
+      px(c, cx+15, cy+3, Math.max(2, cw-28), 2, cc);
+    }
+
+    function ridge(xx, base, amp, freq, ph){
+      return Math.round(base + amp*Math.sin(xx/freq + ph));
+    }
+
+    for(x=0;x<160;x++){
+      var y1 = ridge(x, 44, 5, 46, 1.6);
+      px(c, x, y1, 1, 66-y1, night ? p[1] : dusk ? p[3] : p[4]);
+    }
+    for(x=0;x<160;x++){
+      var y2 = ridge(x, 56, 3, 33, 0.3);
+      px(c, x, y2, 1, 66-y2, night ? p[1] : dusk ? p[2] : p[3]);
+    }
+    for(x=0;x<160;x++){
+      var y3 = ridge(x, 61, 3, 52, 2.1);
+      px(c, x, y3, 1, 90-y3, p[8]);
+      if(!night) px(c, x, y3, 1, 1, p[7]);
+    }
+
+    function pine(tx, hh, col){
+      var base = ridge(tx, 61, 3, 52, 2.1);
+      for(var k=0;k<hh;k++){
+        var w = Math.max(1, Math.round((k+1)*0.8));
+        px(c, tx-w, base-k, w*2+1, 1, col);
+      }
+      px(c, tx, base+1, 1, 2, col);
+    }
+    pine(20, 7, night ? p[1] : p[2]);
+    pine(138, 9, night ? p[1] : p[2]);
+    pine(146, 6, night ? p[1] : p[2]);
+
+    for(i=0;i<18;i++){
+      var gx = 3 + i*9, gy = ridge(gx, 61, 3, 52, 2.1);
+      var sway = Math.round(Math.sin(t*1.7 + i*0.55));
+      px(c, gx + sway, gy-2, 1, 2, night ? p[2] : p[1]);
+      if(i % 2 === 0) px(c, gx + 1 + sway, gy-3, 1, 3, p[8]);
+    }
+
+    var bob = Math.round(Math.sin(t*1.7) * 1.3);
+    var bx = 78, by = ridge(78, 61, 3, 52, 2.1) + bob;
+    px(c, bx-4, by+1, 9, 1, night ? p[1] : p[2]);
+    teardrop(c, bx, by, 5, 10, p[9], p[4], p[7]);
+    px(c, bx-2, by-5, 1, 1, p[0]);
+    px(c, bx+1, by-5, 1, 1, p[0]);
+
+    if(day || dusk){
+      for(i=0;i<2;i++){
+        var bxx = (10 + i*34 + ((t*5) % 180)) % 180;
+        var byy = 14 + i*6 + Math.round(Math.sin(t*2 + i)*2);
+        px(c, bxx, byy, 1, 1, p[2]);
+        px(c, bxx+1, byy-1, 1, 1, p[2]);
+        px(c, bxx+2, byy, 1, 1, p[2]);
+      }
+    }
+  }
+
+  /* 03 · 물방울의 방 */
+  function sceneRoom(c, p, t, mode){
+    var off = mode === 1, i;
+
+    px(c,0,0,160,64, off ? p[0] : p[1]);
+    px(c,0,44,160,20, off ? p[0] : p[1]);
+    px(c,0,44,160,1, off ? p[1] : p[2]);
+
+    px(c,56,14,18,12, off ? p[1] : p[2]);
+    px(c,58,16,14,8, off ? p[0] : p[1]);
+    px(c,61,19,4,3, off ? p[1] : p[3]);
+
+    px(c,92,10,44,35, off ? p[2] : p[3]);
+    px(c,95,13,38,29, p[0]);
+    disc(c,117,22,5,p[7]);
+    px(c,120,19,4,3,p[0]);
+    for(i=0;i<7;i++) px(c, 97 + (i*13)%34, 15 + (i*9)%25, 1, 1, p[7]);
+    px(c,113,13,1,29, off ? p[2] : p[3]);
+    px(c,95,27,38,1, off ? p[2] : p[3]);
+    px(c,90,45,48,2, off ? p[1] : p[2]);
+
+    px(c,0,64,160,26, p[0]);
+    px(c,0,64,160,1, off ? p[1] : p[2]);
+    for(i=0;i<8;i++) px(c, 2 + i*20, 66, 1, 24, p[1]);
+    if(!off) for(i=0;i<4;i++) px(c, 14 - i*2, 66 + i, 34 + i*4, 1, p[1]);
+
+    px(c,12,50,50,3, off ? p[1] : p[3]);
+    px(c,12,50,50,1, off ? p[1] : p[4]);
+    px(c,12,53,50,2, off ? p[0] : p[2]);
+    px(c,14,55,2,13, off ? p[0] : p[1]);
+    px(c,58,55,2,13, off ? p[0] : p[1]);
+    px(c,30,56,18,1, off ? p[0] : p[1]);
+
+    px(c,17,47,7,3, off ? p[1] : p[3]);
+    px(c,20,37,1,10, off ? p[1] : p[2]);
+    px(c,16,31,9,2, off ? p[2] : p[6]);
+    px(c,15,33,11,3, off ? p[2] : p[6]);
+    px(c,14,36,13,1, off ? p[2] : p[7]);
+    if(!off){ px(c, 13, 30, 15, 1, p[4]); px(c, 22, 50, 14, 1, p[4]); }
+
+    px(c,72,60,12,10, off ? p[1] : p[3]);
+    px(c,71,59,14,2, off ? p[1] : p[2]);
+    for(i=0;i<4;i++){
+      var sw = Math.round(Math.sin(t*1.4 + i*1.1));
+      px(c, 74 + i*2 + sw, 52 - (i%2)*4, 2, 7, p[8]);
+    }
+
+    var bob = Math.round(Math.sin(t*1.6) * 1.2);
+    var cx = 38, by = 50 + bob;
+    px(c, cx-4, by+1, 9, 1, p[1]);
+    teardrop(c, cx, by, 7, 18, p[9], p[4], p[7]);
+    var blink = (t % 3.2) < 0.15;
+    if(!blink){
+      px(c, cx-2, by-9, 1, 2, p[0]);
+      px(c, cx+1, by-9, 1, 2, p[0]);
+    }else{
+      px(c, cx-2, by-8, 4, 1, p[0]);
+    }
+    px(c, cx-1, by-6, 2, 1, p[0]);
+
+    if(!off){
+      for(i=0;i<3;i++){
+        var byy = 44 - ((t*7 + i*15) % 30);
+        var bxx = 15 + i*4 + Math.sin(t*1.3 + i)*2;
+        if(byy > 6 && byy < 44) px(c, bxx, byy, 1, 1, p[7]);
+      }
+    }
+  }
+
+  var samples = [
+    { cv: document.getElementById('cvRain'), draw: sceneRain, st: { scene:0, pal:'midnight', speed:1 }, t:0 },
+    { cv: document.getElementById('cvHill'), draw: sceneHill, st: { scene:2, pal:'dawn', speed:1 }, t:0 },
+    { cv: document.getElementById('cvRoom'), draw: sceneRoom, st: { scene:0, pal:'midnight', speed:1 }, t:0 }
+  ];
+
+  var live = [];
+  for(var si=0; si<samples.length; si++){
+    var s = samples[si];
+    if(!s.cv) continue;
+    s.ctx = s.cv.getContext('2d');
+    if(s.ctx) s.ctx.imageSmoothingEnabled = false;
+    live.push(s);
+  }
+  function render(s){
+    if(!s.ctx) return;
+    s.draw(s.ctx, PAL[s.st.pal] || PAL.midnight, s.t, s.st.scene);
+  }
+
+  var items = sec.querySelectorAll('.px-item');
+  for(var ii=0; ii<items.length; ii++){
+    (function(item, idx){
+      var sm = samples[idx];
+      if(!sm) return;
+      var chips = item.querySelectorAll('.chip');
+      for(var k=0;k<chips.length;k++){
+        (function(chip){
+          chip.addEventListener('click', function(){
+            var set = chip.getAttribute('data-set'), val = chip.getAttribute('data-val');
+            var group = item.querySelectorAll('.chip[data-set="' + set + '"]');
+            for(var g=0; g<group.length; g++) group[g].setAttribute('aria-pressed', group[g] === chip ? 'true' : 'false');
+            if(set === 'scene') sm.st.scene = parseInt(val, 10) || 0;
+            else if(set === 'pal') sm.st.pal = val;
+            else if(set === 'speed') sm.st.speed = parseFloat(val) || 1;
+            render(sm);
+          });
+        })(chips[k]);
+      }
+    })(items[ii], ii);
+  }
+
+  if(reduce){
+    for(var rj=0; rj<live.length; rj++) render(live[rj]);
+    return;
+  }
+
+  var last = 0, running = true, started = false;
+  function tick(now){
+    if(!running) return;
+    if(!last) last = now;
+    var dt = (now - last) / 1000;
+    last = now;
+    if(dt > 0.08) dt = 0.08;
+    for(var i=0;i<live.length;i++){
+      live[i].t += dt * live[i].st.speed;
+      render(live[i]);
+    }
+    requestAnimationFrame(tick);
+  }
+  function start(){ if(started) return; started = true; running = true; last = 0; requestAnimationFrame(tick); }
+  function stop(){ running = false; started = false; }
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting) start(); else stop();
+      }
+    }, { threshold: 0.05 });
+    io.observe(sec.querySelector('#px-demo'));
+  }else{
+    start();
+  }
+})();
+</script>
+</body>
+</html>
