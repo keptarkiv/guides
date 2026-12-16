@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>매킨토시부터 모은 모르면 손해인 체크박스 16개 — 1984부터 2026까지</title>
+<title>[P012] 체크박스 vs 스위치 — 감으로 고르면 초보 티 나요 · 1984부터 2025년 16개</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%231d1d1f'/%3E%3Cpath d='M10 16.5l4 4 8-8.5' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<meta name="description" content="1984년 매킨토시부터 2026년까지, 체크박스와 스위치 16개를 연도순으로 모았습니다. 15개는 제품 출시·디자인 발표 기록을 기준으로 재현하고 1개는 직접 디자인했습니다. 16개를 직접 눌러보고, 스위치와 체크박스를 고르는 기준과 클로드한테 시킬 한 문장까지 가져가세요." />
+<meta name="description" content="1984년 매킨토시부터 2025년 iOS 26까지, 체크박스와 스위치 16개를 연도순으로 모았습니다. 16개 모두 제품 출시·디자인 발표 기록을 보고 모양만 다시 그렸습니다. 하나씩 직접 눌러보고, 스위치와 체크박스를 고르는 기준과 클로드한테 시킬 한 문장까지 가져가세요." />
 <style>
   @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:Pretendard;src:url(../p003/assets/fonts/Pretendard-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -358,15 +358,15 @@
   .cbx[aria-checked="true"] .ios26{background:rgba(48,196,88,.52)}
   .cbx[aria-checked="true"] .ios26 .knob{transform:translateX(22px)}
 
-  /* ── 16 · 2026 물방울 (직접 디자인) ── */
-  .tile-wtr{background:radial-gradient(120% 130% at 50% 0%,#123543,#06131a 72%)}
-  .wtr{position:relative; width:34px; height:34px; display:block; transition:filter .24s}
-  .wtr svg{display:block; width:100%; height:100%; overflow:visible}
-  .wtr .drop{fill:rgba(92,225,230,0); stroke:#5CE1E6; stroke-width:1.6; transition:fill .24s, stroke .24s}
-  .wtr .ck{fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .2s .05s}
-  .cbx[aria-checked="true"] .wtr{filter:drop-shadow(0 0 7px rgba(92,225,230,.6))}
-  .cbx[aria-checked="true"] .wtr .drop{fill:url(#wtrGrad); stroke:#8df1f6}
-  .cbx[aria-checked="true"] .wtr .ck{opacity:1}
+  /* ── 10 · 2014 reCAPTCHA '로봇이 아닙니다' ── */
+  .tile-rc{background:#f1f1f1}
+  .rc{display:flex; align-items:center; gap:7px; padding:7px 9px; border-radius:2px; background:#fff; border:1px solid #d3d3d3; box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .rc-box{position:relative; width:15px; height:15px; flex:0 0 auto; border:2px solid #c1c1c1; border-radius:2px; background:#fff; transition:border-color .16s}
+  .rc-box::after{content:""; position:absolute; left:3px; top:-2px; width:5px; height:10px; border-right:2px solid #1a73e8; border-bottom:2px solid #1a73e8; transform:rotate(40deg) scale(0); transform-origin:50% 60%; transition:transform .16s}
+  .rc-lbl{font-size:8px; line-height:1; color:#3c4043; white-space:nowrap; letter-spacing:-0.02em}
+  .rc-logo{font-size:6.5px; line-height:1; color:#9aa0a6; white-space:nowrap; margin-left:1px}
+  .cbx[aria-checked="true"] .rc-box{border-color:#1a73e8}
+  .cbx[aria-checked="true"] .rc-box::after{transform:rotate(40deg) scale(1)}
 
   .cbx-foot{margin:14px 0 0; font-size:11.5px; color:rgba(255,255,255,.38); line-height:1.6; letter-spacing:-0.005em}
   .cbx-foot b{color:rgba(255,255,255,.62); font-weight:600}
@@ -556,9 +556,9 @@
 <div class="hero">
   <div class="wrap hero-grid">
     <div class="hero-txt">
-      <div class="eyebrow">Checkbox · 1984—2026 · P012</div>
-      <h1>매킨토시부터 모은<br />모르면 손해인<br />체크박스 16개</h1>
-      <p class="lead">체크박스와 스위치 16개를 연도순으로 모았습니다. <b>15개는 제품 기록을 보고 다시 그렸고, 1개만 직접 디자인했어요.</b> 이 16개 안에 ‘체크박스, 뭐로 할까’의 답이 다 있습니다.</p>
+      <div class="eyebrow">Checkbox · 1984—2025 · P012</div>
+      <h1>체크박스 vs 스위치<br />감으로 고르면<br />초보 티 나요</h1>
+      <p class="lead">1984년 매킨토시부터 2025년 iOS 26까지, 체크박스와 스위치 16개를 연도순으로 모았습니다. <b>16개 모두 제품 출시·디자인 발표 기록을 보고 모양만 다시 그렸어요.</b> 이 16개 안에 ‘체크박스, 뭐로 할까’의 답이 다 있습니다.</p>
     </div>
     <div class="hero-art">
       <img src="./assets/UPD_A_08_wave.png" alt="손을 들어 가리키는 물방울 캐릭터" />
@@ -714,6 +714,14 @@
             <span class="cbx-hint">누른 자리에서 잉크가 번짐</span>
           </button>
 
+          <button class="cbx" type="button" role="switch" aria-checked="false" data-era="rc" aria-label="2014 reCAPTCHA 로봇이 아닙니다 체크박스 켜고 끄기">
+            <span class="cbx-top"><span class="cbx-year">2014</span><span class="cbx-name">reCAPTCHA</span></span>
+            <span class="cbx-tile tile-rc">
+              <span class="rc" aria-hidden="true"><span class="rc-box"></span><span class="rc-lbl">로봇이 아닙니다</span><span class="rc-logo">reCAPTCHA</span></span>
+            </span>
+            <span class="cbx-hint">누구나 한 번은 눌러본 체크박스</span>
+          </button>
+
           <button class="cbx" type="button" role="switch" aria-checked="false" data-era="w10" aria-label="2015 윈도우 10 스위치 켜고 끄기">
             <span class="cbx-top"><span class="cbx-year">2015</span><span class="cbx-name">윈도우 10</span></span>
             <span class="cbx-tile tile-w10"><span class="w10" aria-hidden="true"><span class="knob"></span></span></span>
@@ -750,29 +758,9 @@
             <span class="cbx-hint">유리라서 뒤가 비침</span>
           </button>
 
-          <button class="cbx" type="button" role="switch" aria-checked="false" data-era="wtr" aria-label="2026 물방울 창작 체크박스 켜고 끄기">
-            <span class="cbx-top"><span class="cbx-year">2026</span><span class="cbx-name">물방울</span><span class="cbx-tag">직접 디자인</span></span>
-            <span class="cbx-tile tile-wtr">
-              <span class="wtr" aria-hidden="true">
-                <svg viewBox="0 0 28 28">
-                  <defs>
-                    <linearGradient id="wtrGrad" x1="0" y1="0" x2="0.3" y2="1">
-                      <stop offset="0" stop-color="#9bf3f8" />
-                      <stop offset="0.55" stop-color="#4fd0dd" />
-                      <stop offset="1" stop-color="#1f8ea6" />
-                    </linearGradient>
-                  </defs>
-                  <path class="drop" d="M14 2.6c3.7 4.6 6.4 8 6.4 11.4a6.4 6.4 0 1 1-12.8 0C7.6 10.6 10.3 7.2 14 2.6z" />
-                  <path class="ck" d="M10.9 14.4l2.3 2.4 4-4.6" />
-                </svg>
-              </span>
-            </span>
-            <span class="cbx-hint">켜면 물이 차오르고 체크</span>
-          </button>
-
         </div>
 
-        <p class="cbx-foot">열다섯 개는 <b>제품 출시·디자인 발표나 당시 사용 기록을 기준으로 모양만 다시 그린 재현</b>이고, 마지막 물방울 하나만 <b>직접 디자인한 창작 시안</b>입니다. 원본 화면 캡처를 옮긴 게 아니에요.</p>
+        <p class="cbx-foot">열여섯 개 모두 <b>제품 출시·디자인 발표나 당시 사용 기록을 기준으로 모양만 다시 그린 재현</b>입니다. 원본 화면 캡처를 옮긴 게 아니에요.</p>
       </div>
     </div>
   </div>
@@ -934,8 +922,8 @@
             <td>유리 재질이라 뒤 배경이 비칩니다. <span class="now">지금 쓰면 — <b>비치는 재질은 대비가 무너지기 쉬워요.</b> 배경 밝기부터 확인하세요.</span></td>
           </tr>
           <tr>
-            <td><span class="cell-lbl">물방울</span><small>2026 · 직접 디자인한 창작 시안</small></td>
-            <td>제가 만든 시안입니다. 켜면 물방울이 차오르고 체크가 생겨요. <span class="now">지금 쓰면 — <b>이건 정답이 아니라 예시</b>입니다. 모양은 결국 브랜드가 정하는 거예요.</span></td>
+            <td><span class="cell-lbl">reCAPTCHA</span><small>2014 · 로봇이 아닙니다</small></td>
+            <td>사람인지 확인하려고 만든 체크박스인데, 누구나 한 번은 눌러봤습니다. <span class="now">지금 쓰면 — <b>가입 폼 앞에 하나 더 붙일 이유</b>부터 생각하세요. 체크박스가 늘수록 가입은 줄어듭니다.</span></td>
           </tr>
         </tbody>
       </table>
@@ -1219,6 +1207,7 @@
     <details class="hist">
       <summary><span class="hist-badge">업데이트 기록</span><span class="hist-title">개정 히스토리</span><span class="hist-date">2026.12.17</span></summary>
       <ul class="hist-list">
+        <li><b>2026.12.17</b> 히어로를 표지·영상과 같은 문구(체크박스 vs 스위치 / 감으로 고르면 / 초보 티 나요)로 맞추고, 16번째 항목을 릴스와 같은 2014 reCAPTCHA로 바꿨어요.</li>
         <li><b>2026.12.17</b> 맨 위 서명 줄을 원본 릴스 바로가기로 바꾸고, 자주 겪는 상황별 셀프 유지보수 문장에 복사 버튼을 붙였어요.</li>
         <li><b>2026.12.17</b> 체크박스 16종 체험 데모가 지금도 잘 움직이는지, 프롬프트 복사 버튼까지 직접 눌러 확인했어요.</li>
       </ul>
