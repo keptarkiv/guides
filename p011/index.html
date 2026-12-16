@@ -442,6 +442,64 @@
     #lg-demo .lg-seg-btn{font-size:11.5px; padding:7px 13px}
     #lg-demo .lg-bg{font-size:11px}
   }
+
+  /* ═══ 2026-12-17 고도화: 컴팩트 ⚡카드 · 콘페티 · 44px 터치 · 푸터 ═══ */
+  .quick{position:relative; flex-wrap:wrap}
+  .quick .quick-head{display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 14px; width:100%; flex:1 1 100%}
+  .quick .quick-copy{flex:1 1 150px; min-width:0}
+  .quick .quick-title{margin:0 0 4px; font-size:clamp(18px,2.2vw,22px); letter-spacing:-0.03em; line-height:1.25}
+  .quick p.quick-sub{margin:0; font-size:clamp(12.5px,1.05vw,13.5px); line-height:1.5; color:rgba(255,255,255,.68)}
+  .quick .quick-btn{position:relative; display:inline-flex; align-items:center; justify-content:center; gap:6px; flex:0 0 auto; width:auto; min-height:44px; height:44px; padding:0 15px; border:1px solid rgba(0,0,0,.08); border-radius:999px; background:linear-gradient(180deg,#ffffff 0%,#f1f1f4 100%); color:var(--ink); font:inherit; font-size:13.5px; font-weight:600; letter-spacing:-0.015em; line-height:1; white-space:nowrap; box-shadow:0 1px 1px rgba(0,0,0,.22), 0 8px 18px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.9); transition:transform .12s ease, box-shadow .16s ease, background .16s ease, color .16s ease; -webkit-tap-highlight-color:transparent}
+  .quick .quick-btn svg{width:14px; height:14px; flex:0 0 auto; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round}
+  .quick .quick-btn:hover{transform:translateY(-1px); box-shadow:0 2px 3px rgba(0,0,0,.22), 0 10px 22px rgba(0,0,0,.24), inset 0 1px 0 #fff}
+  .quick .quick-btn:active{transform:translateY(0) scale(.965); box-shadow:0 1px 1px rgba(0,0,0,.25), inset 0 2px 4px rgba(0,0,0,.1)}
+  .quick .quick-btn.done{background:linear-gradient(180deg,#3fd16a 0%,#2bb85a 100%); border-color:transparent; color:#fff; box-shadow:0 8px 18px rgba(52,199,89,.35), inset 0 1px 0 rgba(255,255,255,.35)}
+  .quick .quick-btn:focus-visible{outline:2px solid #fff; outline-offset:2px}
+  .quick .quick-code{margin:10px 0 0}
+  .quick .quick-steps{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; flex:1 1 100%; width:100%; margin:12px 0 0; padding-top:11px; border-top:1px solid rgba(255,255,255,.12); font-size:12px; line-height:1.35; letter-spacing:-0.005em; color:rgba(255,255,255,.66)}
+  .quick .quick-steps span{display:inline-flex; align-items:center; gap:6px; min-width:0}
+  .quick .quick-steps b{display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; flex:0 0 auto; border-radius:50%; background:rgba(255,255,255,.14); color:#fff; font-size:10px; font-weight:700; font-variant-numeric:tabular-nums}
+  .quick .quick-steps i{font-style:normal; color:rgba(255,255,255,.3); font-size:11px}
+  .quick .quick-steps .ok{color:rgba(255,255,255,.9); font-weight:600}
+  .quick .quick-steps code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:11px; color:#8feef5}
+
+  details.quick-peek{display:block; flex:1 1 100%; width:100%; margin:10px 0 0; padding:0; border-top:1px solid rgba(255,255,255,.12); font-size:11.5px; color:rgba(255,255,255,.6)}
+  details.quick-peek summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; min-height:44px; padding:6px 0 0; color:rgba(255,255,255,.55); font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  details.quick-peek summary::-webkit-details-marker{display:none}
+  details.quick-peek summary::after{content:""; flex:0 0 auto; width:7px; height:7px; margin-left:auto; border-right:1.5px solid rgba(255,255,255,.4); border-bottom:1.5px solid rgba(255,255,255,.4); transform:translateY(-2px) rotate(45deg); transition:transform .2s}
+  details.quick-peek[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+  details.quick-peek summary code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:10.8px; color:#7ff0f5; background:rgba(255,255,255,.08); border-radius:4px; padding:1px 6px}
+  details.quick-peek .qp-body{margin:0; padding:8px 0 2px; font-size:11.5px; line-height:1.6; color:rgba(255,255,255,.66)}
+  details.quick-peek .qp-body code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:10.8px; color:#7ff0f5; background:rgba(255,255,255,.08); border-radius:4px; padding:1px 6px}
+  details.quick-peek .qp-body em{font-style:normal; font-size:11px; color:rgba(255,255,255,.4)}
+  details.quick-peek .qp-body em a{color:rgba(255,255,255,.55); border-bottom:1px solid rgba(255,255,255,.18)}
+
+  .confetti-bit{position:fixed; left:0; top:0; z-index:9999; pointer-events:none; will-change:transform, opacity}
+
+  footer .wrap{align-items:center}
+  footer .foot-extra{display:inline-flex; align-items:center; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin-left:auto}
+  footer .foot-badge{display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink-2); font-size:11.5px; font-weight:600; line-height:1.2; white-space:nowrap}
+  footer .foot-verified{font-variant-numeric:tabular-nums; color:var(--faint)}
+
+  /* 터치 히트 ≥44px — 보이는 크기는 유지하고 ::after로 영역만 넓힌다 */
+  .chip,.copy,.lg-seg-btn,.lg-bg,.ls-item{position:relative}
+  .chip::after,.copy::after,.lg-seg-btn::after,.lg-bg::after,.ls-item::after{content:""; position:absolute; left:-4px; right:-4px; top:50%; height:44px; transform:translateY(-50%); background:transparent; pointer-events:auto}
+  .lg-seg-btn::after{left:0; right:0}
+  .hist summary{min-height:44px}
+  .quick .quick-btn::after{content:none}
+
+  @media (max-width:720px){
+    .quick{padding:16px 16px 15px; gap:0}
+    .quick .quick-head{gap:10px}
+    .quick .quick-btn{width:auto; padding:0 14px; font-size:13px; text-align:left}
+    .quick .quick-title{font-size:18px}
+    .quick .quick-steps{font-size:11.5px; gap:5px 6px}
+    footer .wrap{align-items:flex-start}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .quick .quick-btn{transition:none}
+    .confetti-bit{display:none}
+  }
 </style>
 </head>
 <body>
@@ -471,7 +529,6 @@
   <div class="wrap">
     <div class="hello-card">
       <p><b>안녕하세요, @unprompted.note입니다.</b> 릴스에서 보신 리퀴드 글래스, 스크립트 한 줄 붙이는 법부터 직접 만져보는 데모까지 담았어요.</p>
-      <p>iOS 26 이후 앱마다 반투명 카드가 쏟아졌는데, 대부분은 뒤가 뿌옇게 흐려질 뿐 휘어 보이지는 않더라고요. 그래서 웹에서 진짜로 굴절시키는 컴포넌트를 찾아 이 가이드에 직접 붙여봤어요. 아래에서 배경을 바꾸고 렌즈를 끌어보세요.</p>
       <p>‘정크노션’, ‘AI Slop’ 정말 싫어합니다. 자료 직접 테스트하고 수정하며 정성스럽게 만들고있어요.</p>
       <div class="sign">
         <img src="./assets/UPD_A_13_typing.png" alt="" />
@@ -485,13 +542,17 @@
   <div class="wrap">
     <div class="quick">
       <div class="quick-head">
-        <div>
+        <div class="quick-copy">
           <h2 class="quick-title">⚡️ 바로 복붙 스크립트</h2>
-          <p>이 한 줄을 HTML에 넣으면 &lt;liquid-glass&gt; 태그가 생깁니다.</p>
+          <p class="quick-sub">HTML &lt;head&gt;에 넣으면 &lt;liquid-glass&gt; 태그가 생깁니다.</p>
         </div>
-        <button class="quick-btn" data-copy="q1">스크립트 복사하기</button>
+        <button class="quick-btn" type="button" data-copy="q1" data-live="스크립트를 복사했어요. HTML head 안에 붙여넣으세요.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-label">스크립트 복사</span>
+        </button>
       </div>
       <pre class="quick-code" id="q1" aria-label="복사할 스크립트 한 줄">&lt;script type="module" src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1.1.1/dist/liquid-glass.js"&gt;&lt;/script&gt;</pre>
+      <p class="quick-steps"><span><b>1</b>복사</span><i aria-hidden="true">→</i><span><b>2</b>HTML <code>&lt;head&gt;</code>에 붙여넣기</span><i aria-hidden="true">→</i><span class="ok"><b>3</b><code>&lt;liquid-glass&gt;</code>가 굴절되면 성공</span></p>
     </div>
     <p class="quick-note">바로 아래에서 CSS 블러와 진짜 굴절을 바꿔볼 수 있어요. 붙이는 순서는 <a href="#how">붙이는 법</a>에 있어요.</p>
   </div>
@@ -1080,7 +1141,6 @@ Glass needs a backdrop to show up. Put it over the best-looking background in my
     <h2>여기까지예요</h2>
     <p>리퀴드 글래스는 효과가 화려한 것보다, <b>배경이 있어야 유리가 보인다</b>는 걸 기억하면 어렵지 않아요.</p>
     <p>페이지 전체를 욕심내지 말고, <b>히어로나 네비 바 하나</b>부터 스크립트 한 줄로 붙여보세요.</p>
-    <p>팔로우한 뒤 댓글에 <b>[리퀴드]</b>를 남기면 이 가이드 링크를 DM으로 보내드려요.</p>
     <div class="save">🫧 AI × 디자인 × 생각, @unprompted.note에서 계속 올려요</div>
   </div>
 </div>
@@ -1090,7 +1150,7 @@ Glass needs a backdrop to show up. Put it over the best-looking background in my
     <details class="hist">
       <summary><span class="hist-badge">업데이트 기록</span><span class="hist-title">개정 히스토리</span><span class="hist-date">2026.12.17</span></summary>
       <ul class="hist-list">
-        <li><b>2026.12.17</b> &lt;liquid-glass&gt; CDN 스크립트(1.1.1)와 라이브 데모가 지금도 잘 뜨는지 확인했어요. 댓글에 [리퀴드]를 남기면 링크를 보내드린다는 안내도 함께 확인했습니다.</li>
+        <li><b>2026.12.17</b> &lt;liquid-glass&gt; CDN 스크립트(1.1.1)와 라이브 데모가 지금도 잘 뜨는지 확인했어요.</li>
       </ul>
     </details>
   </div>
@@ -1100,41 +1160,99 @@ Glass needs a backdrop to show up. Put it over the best-looking background in my
   <div class="wrap">
     <span>© 2026 @unprompted.note</span>
     <span>P011 · 애플 리퀴드 글래스</span>
+    <span class="foot-extra"><span class="foot-badge">📱 체험 · 💻 적용</span><span class="foot-verified">검증 2026.12.17</span></span>
   </div>
 </footer>
+
+<div class="sr-only" id="copy-live" role="status" aria-live="polite"></div>
 
 </main>
 
 <script>
 (function(){
-  function fallback(text, cb){
+  /* ── 복사 버튼: 클립보드 + aria-live + ⚡버튼 콘페티 (2026-12-17) ── */
+  var COPY_LIVE = document.getElementById('copy-live');
+  var COPY_REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function copySay(msg){
+    if(!COPY_LIVE) return;
+    COPY_LIVE.textContent = '';
+    setTimeout(function(){ COPY_LIVE.textContent = msg; }, 30);
+  }
+  function copyLabel(btn){
+    var l = btn.querySelector('.btn-label');
+    return l ? l.textContent : btn.textContent;
+  }
+  function copySetLabel(btn, txt){
+    var l = btn.querySelector('.btn-label');
+    if(l){ l.textContent = txt; } else { btn.textContent = txt; }
+  }
+  function copyFallback(text, cb){
     var ta = document.createElement('textarea');
-    ta.value = text; ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0';
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px';
     document.body.appendChild(ta); ta.select();
     try{ document.execCommand('copy'); cb(); }catch(e){}
     document.body.removeChild(ta);
   }
-  function copyFrom(btn){
-    var id = btn.getAttribute('data-copy');
-    var el = id && document.getElementById(id);
-    if(!el) return false;
-    var text = (el.textContent || '').trim();
-    var label = btn.dataset.label || btn.textContent;
-    btn.dataset.label = label;
-    var done = function(){
-      btn.textContent = '복사됐어요 ✓';
-      btn.classList.add('done');
-      clearTimeout(btn._t);
-      btn._t = setTimeout(function(){ btn.textContent = label; btn.classList.remove('done'); }, 2000);
-    };
+  function copyText(text){
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
-    } else { fallback(text, done); }
-    return true;
+      return navigator.clipboard.writeText(text).catch(function(){
+        return new Promise(function(res, rej){ try{ copyFallback(text, res); }catch(e){ rej(e); } });
+      });
+    }
+    return new Promise(function(res, rej){ try{ copyFallback(text, res); }catch(e){ rej(e); } });
+  }
+  function confettiPop(btn){
+    if(COPY_REDUCE || !btn.animate) return;
+    var r = btn.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var colors = ['#0071e3', '#34c759', '#ffcc00', '#ff9500', '#ff3b30', '#af52de', '#5CE1E6', '#ff2d55'];
+    for(var i = 0; i < 26; i++){
+      var bit = document.createElement('i');
+      bit.className = 'confetti-bit';
+      var w = 5 + Math.random() * 4, h = 6 + Math.random() * 5;
+      bit.style.width = w + 'px'; bit.style.height = h + 'px';
+      bit.style.left = cx + 'px'; bit.style.top = cy + 'px';
+      bit.style.marginLeft = (-w / 2) + 'px'; bit.style.marginTop = (-h / 2) + 'px';
+      bit.style.background = colors[i % colors.length];
+      bit.style.borderRadius = (i % 3 === 0) ? '50%' : '2px';
+      document.body.appendChild(bit);
+      var ang = (-Math.PI / 2) + (Math.random() - 0.5) * 2.6;
+      var dist = 40 + Math.random() * 88;
+      var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist;
+      var rot = (Math.random() - 0.5) * 640;
+      var dur = 600 + Math.random() * 380;
+      var anim = bit.animate([
+        {transform: 'translate(0px, 0px) rotate(0deg) scale(.9)', opacity: 1},
+        {transform: 'translate(' + (dx * 0.62) + 'px,' + (dy * 0.62 + 8) + 'px) rotate(' + (rot * 0.55) + 'deg) scale(1)', opacity: 1, offset: .55},
+        {transform: 'translate(' + dx + 'px,' + (dy + 70) + 'px) rotate(' + rot + 'deg) scale(.55)', opacity: 0}
+      ], {duration: dur, easing: 'cubic-bezier(.18,.78,.32,1)', fill: 'forwards'});
+      anim.onfinish = (function(el){ return function(){ if(el.parentNode) el.parentNode.removeChild(el); }; })(bit);
+      setTimeout((function(el){ return function(){ if(el.parentNode) el.parentNode.removeChild(el); }; })(bit), dur + 150);
+    }
   }
   document.querySelectorAll('[data-copy]').forEach(function(btn){
-    btn.dataset.label = btn.textContent;
-    btn.addEventListener('click', function(){ copyFrom(btn); });
+    btn.dataset.label = copyLabel(btn);
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if(!el) return;
+      var text = (el.textContent || '').trim();
+      var isQuick = btn.classList.contains('quick-btn');
+      copyText(text).then(function(){
+        btn.classList.add('done');
+        copySetLabel(btn, isQuick ? '복사됐어요 ✓' : '복사됨 ✓');
+        copySay(btn.getAttribute('data-live') || '복사했어요.');
+        if(isQuick) confettiPop(btn);
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function(){
+          btn.classList.remove('done');
+          copySetLabel(btn, btn.dataset.label || '');
+        }, isQuick ? 2400 : 1800);
+      }).catch(function(){
+        copySetLabel(btn, '직접 선택해 복사해주세요');
+        copySay('복사가 안 됐어요. 텍스트를 직접 선택해 복사해 주세요.');
+      });
+    });
   });
 
   document.querySelectorAll('.check li').forEach(function(li){
