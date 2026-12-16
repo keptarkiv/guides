@@ -379,6 +379,32 @@
   .chip{display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding:0 11px; font-size:12px}
   .px-row .chip::after{left:-3px; right:-3px}
   .lic-wrap{padding:26px 0 0}
+
+  /* ── 셀프 유지보수 ⚒️ · 원본 릴스 배너 (2026-12-17) ── */
+  .reel-wrap{padding:12px 0 0}
+  .reel-banner{display:flex; align-items:center; gap:9px; min-height:46px; padding:0 15px; border:1px solid rgba(0,113,227,.22); border-radius:14px; background:var(--blue-soft); color:var(--blue); font-size:13.5px; font-weight:600; letter-spacing:-0.01em; line-height:1.4; transition:border-color .15s, transform .15s}
+  .reel-banner:hover{border-color:var(--blue); transform:translateY(-1px)}
+  .reel-banner .rb-ico{font-size:15px; line-height:1}
+  .reel-banner .rb-txt{flex:1 1 auto; min-width:0}
+  .reel-banner .rb-arrow{margin-left:auto; font-weight:500}
+  .sc{display:grid; gap:10px}
+  .sc-item{background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:13px 16px 14px}
+  .sc-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .sc-when{font-size:13.5px; font-weight:600; color:var(--ink); letter-spacing:-0.01em; line-height:1.42}
+  .sc-say{margin:4px 0 0; font-size:15px; line-height:1.62; color:var(--ink-2); font-weight:500}
+  .sc-say .q{color:var(--faint)}
+  .copy.lite{color:var(--ink); background:#fff; border-color:#d8d8de; font-size:12px; padding:6px 12px}
+  .copy.lite:hover{background:var(--soft)}
+  .copy.lite.done{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .lnk{color:var(--blue); font-weight:500; text-decoration:underline; text-underline-offset:2px}
+  .lnk:hover{text-decoration:none}
+  @media (max-width:640px){
+    .sc-item{padding:12px 14px 13px}
+    .sc-say{font-size:14.5px}
+  }
+  @media (max-width:430px){
+    .copy.lite{min-height:44px; padding:0 14px}
+  }
 </style>
 </head>
 <body>
@@ -409,11 +435,17 @@
     <div class="hello-card">
       <p><b>안녕하세요, @unprompted.note입니다.</b> 릴스에서 보신 픽셀 루프, 설치 명령부터 4계절 장면까지 한 장에 담았어요. 얼굴 없이 올릴 장면이 필요해서 직접 설치해 봤습니다.</p>
       <p>‘정크노션’, ‘AI Slop’ 정말 싫어합니다. 자료 직접 테스트하고 수정하며 정성스럽게 만들고있어요.</p>
-      <div class="sign">
-        <img src="./assets/UPD_A_21c_done-final.png" alt="" />
-        <span>1X년차 연구원 · Home PM</span>
-      </div>
     </div>
+  </div>
+</div>
+
+<div class="reel-wrap">
+  <div class="wrap">
+    <a class="reel-banner" href="https://www.instagram.com/unprompted.note/" target="_blank" rel="noopener" aria-label="@unprompted.note 릴스 채널에서 보기 (새 창)">
+      <span class="rb-ico" aria-hidden="true">🎬</span>
+      <span class="rb-txt">@unprompted.note 릴스 채널에서 보기</span>
+      <span class="rb-arrow" aria-hidden="true">→</span>
+    </a>
   </div>
 </div>
 
@@ -791,7 +823,35 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
   </div>
 </section>
 
-<section class="sec alt" id="faq">
+<!-- 셀프 유지보수 ⚒️ -->
+<section class="sec alt" id="selfcare">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title">셀프 유지보수 ⚒️</h2>
+      <p class="sec-lead"><b>이럴 때 이렇게 말하기</b> — 문장 그대로 복사해 붙여넣으세요.</p>
+    </div>
+    <div class="sc">
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">이음새 검사가 자꾸 실패해요</span><button class="copy lite" type="button" data-copy="sc1" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc1">record --check에서 어긋난 프레임과 주기를 알려주고, 동작 주기가 루프 길이의 배수가 되게 맞춰줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">렌더가 너무 오래 걸려요</span><button class="copy lite" type="button" data-copy="sc2" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc2">시간 예산을 30분으로 줄이고, 320x180 첫 프레임 한 장부터 뽑아서 보여줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">픽셀 색이 너무 많아요</span><button class="copy lite" type="button" data-copy="sc3" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc3">팔레트를 9색 이내로 줄이고, 조명은 밤·역광 중 하나만 남겨줘</span><span class="q">”</span></p>
+      </div>
+      <div class="sc-item">
+        <div class="sc-top"><span class="sc-when">결과가 흐릿하게 보여요</span><button class="copy lite" type="button" data-copy="sc4" data-live="프롬프트를 복사했어요. 클로드 대화창에 붙여넣으세요.">복사</button></div>
+        <p class="sc-say"><span class="q">“</span><span id="sc4">캔버스 원본 해상도를 유지하고, 화면에 띄울 때는 image-rendering: pixelated로 선명하게 보여줘</span><span class="q">”</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
   <div class="wrap">
     <div class="sec-head">
       <span class="step-tag"><em>FAQ</em><i>·</i>자주 막히는 곳</span>
@@ -858,6 +918,7 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
     <details class="hist">
       <summary><span class="hist-badge">업데이트 기록</span><span class="hist-title">개정 히스토리</span><span class="hist-date">2026.12.17</span></summary>
       <ul class="hist-list">
+        <li><b>2026.12.17</b> 맨 위 서명 줄을 원본 릴스 바로가기로 바꾸고, 자주 겪는 상황별 셀프 유지보수 문장에 복사 버튼을 붙였어요.</li>
         <li><b>2026.12.17</b> 픽셀 루프 체험 3종과 시작 프롬프트 복사, MIT 라이선스 표기를 다시 확인했어요.</li>
       </ul>
     </details>
