@@ -680,8 +680,8 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
           <tr><td><span>환경</span></td><td>Node 22.24.0 · Chrome 159 헤드리스 · ffmpeg 9 · <b>GPU 없이 소프트웨어 WebGL2</b></td></tr>
           <tr><td><span>셀프테스트</span></td><td>PASS (경고 2개 — 소프트웨어 렌더라 프레임 수치가 의미 없다는 안내)</td></tr>
           <tr><td><span>첫 프레임</span></td><td>320×180 스틸 1장에 <b>24.3초</b> (계획·프로젝트 만들기 포함 20분)</td></tr>
-          <tr><td><span>8초 루프 녹화</span></td><td>240프레임에 <b>279.5초</b> — GPU 있는 환경은 이보다 빠를 것으로 보입니다(추정)</td></tr>
-          <tr><td><span>이음새 검사</span></td><td>첫 시도 <b>실패</b>. 움직임 주기가 루프 길이와 안 맞았습니다. 지금 주기를 8초 약수로 맞춰 다시 돌리는 중</td></tr>
+          <tr><td><span>8초 루프 녹화</span></td><td>240프레임에 <b>185~280초</b> (소프트웨어 렌더로 두 번 측정). GPU 있는 환경은 더 빠를 것으로 보입니다(추정)</td></tr>
+          <tr><td><span>이음새 검사</span></td><td>두 번 다 <b>실패</b>. 마지막 프레임과 첫 프레임이 달랐습니다(움직임 주기가 루프 길이의 배수가 아님). 통과본은 아직 없어요</td></tr>
         </tbody>
       </table>
 
@@ -689,6 +689,7 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
         <span class="label">이 표에서 읽을 것</span>
         <p>“6초 루프가 바로 나온다”는 말은 <b>사실이 아닙니다.</b> README에도 없어요. 렌더 자체는 20~30초인데, 예쁘게 만드는 라운드가 90분입니다.</p>
         <p>이음새 검사가 실패하는 건 도구 고장이 아니라 <b>설계 신호</b>입니다. 주기가 안 맞으면 알려주니까, 대본·릴스에 쓰기 전에 걸러지는 거예요.</p>
+        <p>저는 두 번 만에 통과를 못 봤습니다. 통과본이 나오면 그때 걸린 시간까지 다시 적을게요. 없는 걸 통과했다고 쓰지는 않습니다.</p>
       </div>
     </div>
   </div>
