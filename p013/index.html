@@ -71,6 +71,18 @@
   .quick-btn:hover{transform:translateY(-1px)}
   .quick-btn.done{background:#34c759; color:#fff}
   .quick-note{margin:9px 2px 0; font-size:12px; color:var(--faint)}
+  .quick{flex-wrap:wrap}
+  .quick-peek{flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; margin:12px 0 0; padding-top:11px; border-top:1px solid rgba(255,255,255,.13); font-size:11.5px; line-height:1.6; letter-spacing:-0.005em; color:rgba(255,255,255,.55)}
+  .quick-peek b{font-size:9.5px; font-weight:700; letter-spacing:.09em; color:rgba(255,255,255,.4)}
+  .quick-peek code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:10.8px; color:#7ff0f5; background:rgba(255,255,255,.08); border-radius:4px; padding:1px 6px}
+  .quick-peek .arw{color:rgba(255,255,255,.3)}
+  .quick-peek span{color:rgba(255,255,255,.66)}
+  .quick-peek em{font-style:normal; font-size:11px; color:rgba(255,255,255,.34); flex:1 1 100%}
+  .quick-peek em a{color:rgba(255,255,255,.5); border-bottom:1px solid rgba(255,255,255,.18)}
+  .follow-cta{display:flex; width:-moz-fit-content; width:fit-content; align-items:center; gap:10px; margin:16px auto 0; padding:11px 16px 11px 13px; border:1px solid var(--line); border-radius:999px; background:#fff; max-width:100%; text-align:left}
+  .follow-cta .kw{flex:0 0 auto; font-size:12px; font-weight:700; color:#fff; background:var(--ink); border-radius:999px; padding:5px 10px; line-height:1}
+  .follow-cta p{margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.5}
+  .follow-cta b{color:var(--ink); font-weight:600}
   .quick-note a{color:var(--muted); border-bottom:1px solid var(--line)}
 
   /* ═══ 오픈소스 라이선스 체크 카드 ═══ */
@@ -298,7 +310,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <div class="brandbar">@unprompted.note <span>· 생존치트키 #013</span></div>
+    <div class="brandbar">@unprompted.note <span>· AI × 디자인 × 생각 #013</span></div>
   </div>
 </header>
 
@@ -340,6 +352,7 @@
         <p>설치 한 줄, 프로젝트 한 줄, 클로드에게 던질 문장 한 개.</p>
       </div>
       <button class="quick-btn" data-copy="q1">설치·시작 프롬프트 복사</button>
+      <p class="quick-peek"><b>복사되는 첫 줄</b><code>npx skills add xikhar/pixelcore</code><span class="arw">→</span><span>"my-loop 폴더에서 pixelcore로 8초 seamless 픽셀 루프 하나 만들어줘…"</span><em><a href="#start">03 사용</a>의 시작 프롬프트와 같은 문장이에요</em></p>
     </div>
     <p class="quick-note">Node.js 22 이상과 Chrome이 필요합니다. 조건은 <a href="#check">01 준비</a>에 체크리스트로 있어요.</p>
   </div>
@@ -754,7 +767,11 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
     <h2>여기까지예요</h2>
     <p>오늘은 설치하고 <b>첫 프레임 한 장</b>만 뽑아보세요. 예쁘게 만드는 건 그다음 라운드의 일입니다.</p>
     <p>얼굴 없이 계정을 운영할 때 결국 남는 건 <b>계속 올릴 수 있는 장면</b>이에요. 루프 하나가 손에 들어오면 배경·썸네일·스토리에 계속 다시 씁니다.</p>
-    <div class="save">🫧 생존치트키와 효율화 시스템은 @unprompted.note에서 계속 올려요</div>
+    <div class="save">🫧 AI × 디자인 × 생각, @unprompted.note에서 계속 올려요</div>
+    <div class="follow-cta">
+      <span class="kw">[픽셀]</span>
+      <p>팔로우한 뒤 댓글에 <b>[픽셀]</b>을 남기면 이 가이드 링크를 DM으로 보내드려요.</p>
+    </div>
   </div>
 </div>
 
