@@ -449,11 +449,11 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
 
           <div class="px-item">
             <div class="px-meta">
-              <div class="px-head"><span class="px-no">02</span><span class="px-name">안양천 산책길</span></div>
-              <p class="px-hint">버드나무가 바람에 흔들리고, 걷는 사람·강아지·아이·자전거가 각자 속도로 지나갑니다.</p>
+              <div class="px-head"><span class="px-no">02</span><span class="px-name">강변 산책길</span></div>
+              <p class="px-hint">버드나무가 바람에 흩날리고, 걷는 사람·강아지·아이·자전거가 각자 속도로 지나갑니다.</p>
             </div>
             <div class="px-stage">
-              <canvas id="cvRiver" width="192" height="108" aria-label="안양천 산책길 픽셀 루프 샘플"></canvas>
+              <canvas id="cvRiver" width="192" height="108" aria-label="강변 산책길 픽셀 루프 샘플"></canvas>
               <span class="px-tag">192×108 · loop</span>
             </div>
             <div class="px-ctl">
@@ -661,7 +661,7 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
       <table class="tbl">
         <thead><tr><th>말해줄 것</th><th>이렇게 쓰면 됩니다</th></tr></thead>
         <tbody>
-          <tr><td><span>주제</span><small>subject</small></td><td>“비 오는 골목”, “안양천 산책길”, “물방울의 방”. 사진·스케치·내 게임 스크린샷을 줘도 됩니다.</td></tr>
+          <tr><td><span>주제</span><small>subject</small></td><td>“비 오는 골목”, “강변 산책길”, “물방울의 방”. 사진·스케치·내 게임 스크린샷을 줘도 됩니다.</td></tr>
           <tr><td><span>분위기</span><small>mood · light</small></td><td>“밤, 간판 불빛만”, “해 질 무렵 역광”. 조명이 픽셀 아트의 절반이라 여기를 대충 쓰면 결과도 대충 나옵니다.</td></tr>
           <tr><td><span>팔레트</span><small>palette</small></td><td>“남색 + 램프색, 9색 이내”. 색 수를 줄이라고 말하는 게 감성을 지키는 가장 빠른 길이에요.</td></tr>
           <tr><td><span>크기</span><small>size</small></td><td><code>320x180</code>처럼 직접. 작을수록 픽셀이 굵고 빨리 끝납니다. 640×360은 두 배 이상 걸려요.</td></tr>
@@ -828,7 +828,7 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
      픽셀 루프 샘플 엔진 — Canvas 2D · 외부 라이브러리 0
      2026-12-16 업그레이드: 색감(게임보이 외 전면 교체) · 디테일 · 모션
      · 01 비 오는 골목 (네온 간판·횡단보도·우산 행인·물웅덩이 반사)
-     · 02 안양천 산책길 (버드나무·걷는 사람·강아지·아이·자전거 · 4계절)
+     · 02 강변 산책길 (버드나무·걷는 사람·강아지·아이·자전거 · 4계절)
      · 03 물방울의 방 (창밖 별·유성·도시불빛, 책상 소품, 램프/달빛)
      ══════════════════════════════════════════════════════════════ */
   var W = 192, H = 108;
@@ -981,7 +981,7 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
       }
     },
 
-    /* 02 안양천 산책길 */
+    /* 02 강변 산책길 */
     river: {
       dawn: {
         id:'dawn', name:'새벽',
@@ -1086,7 +1086,7 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
     }
   };
 
-  /* ── 계절 (02 안양천) ───────────────────────────────────── */
+  /* ── 계절 (02 강변 산책길) ─────────────────────────────── */
   var SEASONS = [
     { id:'spring', name:'벚꽃',
       leaf:'#ffb3d1', leaf2:'#ff86b9', leaf3:'#ffe0ee',
@@ -1203,6 +1203,28 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
     var legs = PERSON_LEGS[frame % PERSON_LEGS.length];
     var rows = PERSON_BODY.concat(legs);
     sprite(c, rows, x - 3*sc, gy - 12*sc, cols, flip, sc);
+  }
+
+  /* 아이 (6×8) — 머리 큰 비율·짧은 다리 */
+  var KID_BODY = [
+    '..hh..',
+    '.hhhh.',
+    '.ffff.',
+    '.effe.',
+    'cccccc',
+    '.cccc.'
+  ];
+  var KID_LEGS = [
+    [ '..ll..', '.ss.ss' ],
+    [ '.ll.ll', 'ss..ss' ],
+    [ '..ll..', '..ss..' ],
+    [ '.ll...', 'ss....' ]
+  ];
+  function kidSprite(c, x, gy, frame, cols, flip, sc){
+    sc = sc || 2;
+    cols.e = cols.e || '#2b2233';
+    var rows = KID_BODY.concat(KID_LEGS[frame % KID_LEGS.length]);
+    sprite(c, rows, x - 3*sc, gy - rows.length*sc, cols, flip, sc);
   }
 
   /* 우산 (13폭) — 납작한 반원 + 살 + 스캘럽 */
@@ -1647,13 +1669,36 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
   }
 
   /* ══════════════════════════════════════════════════════════
-     02 · 안양천 산책길
+     02 · 강변 산책길
      ══════════════════════════════════════════════════════════ */
   var SEASON = 0;
 
   function sCol(base, p){
     return mix(base, p.amb, p.ambAmt);
   }
+
+  /* 선분 (브레젠험) — 버드나무 줄기 아치 · 자전거 프레임 */
+  function seg(c, x0, y0, x1, y1, col, a){
+    x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+    var dx = Math.abs(x1-x0), dy = Math.abs(y1-y0);
+    var sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+    var err = dx - dy, e2;
+    for(var guard = 0; guard < 400; guard++){
+      px(c, x0, y0, 1, 1, col, a);
+      if(x0 === x1 && y0 === y1) break;
+      e2 = err*2;
+      if(e2 > -dy){ err -= dy; x0 += sx; }
+      if(e2 < dx){ err += dx; y0 += sy; }
+    }
+  }
+
+  /* ── 수양버들 잎 색 — 계절별 (봄에도 연둣빛) ─────────────── */
+  var WILLOW = [
+    { a:'#dbf295', b:'#96d154', c:'#f2fcc4' },   /* 봄 · 싱그러운 연둣빛 */
+    { a:'#8ae89a', b:'#33ab5f', c:'#c2f8c0' },   /* 여름 · 진초록 */
+    { a:'#ffd166', b:'#e0912c', c:'#ffe9a8' },   /* 가을 · 노랑·연주황 */
+    { a:null, b:null, c:null }                    /* 겨울 · 앙상한 가지 */
+  ];
 
   /* 나무 (둥근 잎) — 캐노피만 3단 스웨이 스프라이트로 캐시 */
   function makeCanopySprite(key, r, cols, season){
@@ -1719,17 +1764,19 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
     px(c, x-2, groundY - th*0.7, 2, 1, sCol(p.trunk, p));
     px(c, x+2, groundY - th*0.78, 2, 1, sCol(p.trunk, p));
     if(season === 3){
-      // 겨울: 앙상한 가지 + 눈
+      // 겨울: 앙상한 가지 — 위로 갈라지는 잔가지
       var br = sCol(p.trunk2, p);
-      for(var i = 0; i < 5; i++){
-        var dirB = i % 2 ? 1 : -1;
-        var len = 4 + (i % 3)*3;
-        for(var k = 0; k < len; k++){
-          px(c, x + dirB*(1 + k*0.9), groundY - th + 2 + k*1.1 - i, 1, 1, br);
-        }
-        px(c, x + dirB*(1 + len*0.9), groundY - th + 2 + len*1.1 - i, 2, 1, p.white, 0.85);
+      var bTopY = groundY - th;
+      for(var j = 0; j < 5; j++){
+        var ang = -Math.PI/2 + (j - 2)*0.46;
+        var blen = r*0.8 + (j % 3)*2.5 + 4;
+        var mx = x + Math.cos(ang)*blen*0.55, my = bTopY + Math.sin(ang)*blen*0.55;
+        var ex = x + Math.cos(ang)*blen*1.12, ey = bTopY + Math.sin(ang)*blen*0.92;
+        seg(c, x, bTopY, mx, my, br);
+        seg(c, mx, my, ex, ey, br);
+        px(c, ex, ey, 1, 1, p.white, 0.65);
       }
-      px(c, x-2, groundY - th - 1, 5, 1, p.white, 0.9);
+      px(c, x-2, bTopY-1, 5, 1, p.white, 0.9);
     }
   }
 
@@ -1749,45 +1796,77 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
     c.drawImage(spr.frames[f], Math.round(x - spr.w/2), Math.round(groundY - r*1.35 - spr.h/2 + r*0.2));
   }
 
-  /* 버드나무 — 줄기·가지는 베이스, 늘어진 가지는 매 프레임 */
+  /* 버드나무 — 아치형 줄기·가지는 베이스, 가는 커튼 가지는 매 프레임 */
+  function willowCrown(topY, f){          /* f 0..1 → 가지가 시작되는 아치 꼭대기 y */
+    var d = (f - 0.5) * 2;
+    return topY + Math.round(d*d*11);
+  }
+  function willowTopY(groundY, h){ return groundY - Math.round(h*0.62); }
+
   function drawWillowTrunk(c, x, groundY, h, p, season){
-    var trunk = sCol(p.trunk, p);
-    px(c, x-2, groundY - h*0.62, 5, h*0.62, trunk);
-    px(c, x-2, groundY - h*0.62, 2, h*0.62, sCol(p.trunk2, p));
-    // 위로 뻗은 가지
-    for(var i = 0; i < 5; i++){
-      var d = i - 2;
-      var bx = x + d*4, by = groundY - h*0.62;
-      for(var k = 0; k < 5; k++){
-        px(c, bx + d*0.6*k, by - k, 1, 1, trunk);
-        px(c, bx + d*0.6*k, by - k, 1, 1, trunk);
-      }
+    var trunk = sCol(p.trunk, p), trunk2 = sCol(p.trunk2, p);
+    var topY = willowTopY(groundY, h);
+    var forkY = groundY - Math.round(h*0.32);
+    // 뿌리
+    px(c, x-3, groundY-1, 7, 1, trunk2);
+    px(c, x-2, groundY-2, 5, 1, trunk);
+    // 줄기 — 살짝 굽어 오르는 아치
+    for(var i = 0; i <= groundY - forkY; i++){
+      var f = i/(groundY - forkY);
+      var xx = x + Math.round(Math.sin(f*1.9)*3) - 1;
+      px(c, xx, groundY-i, f < 0.18 ? 4 : (f < 0.72 ? 3 : 2), 1, trunk);
+      px(c, xx, groundY-i, 1, 1, trunk2);
     }
+    // 세 갈래로 벌어지는 아치 가지
+    var sx = x + 1;
+    var arm = function(tx, ty, bend, thick){
+      var n = 18;
+      for(var k = 0; k <= n; k++){
+        var f2 = k/n;
+        var ax = sx + (tx - sx)*f2;
+        var ay = forkY + (ty - forkY)*f2 - Math.sin(f2*Math.PI)*bend;
+        px(c, ax, ay, f2 < 0.5 ? thick : 1, 1, trunk);
+        if(f2 < 0.30) px(c, ax, ay+1, 1, 1, trunk2, 0.75);
+      }
+    };
+    arm(x - 15, willowCrown(topY, 0.02) - 1, 4, 2);
+    arm(x + 14, willowCrown(topY, 0.98) - 1, 4, 2);
+    arm(x, topY + 1, 3, 1);
+    // 잔가지 두 개
+    px(c, x-5, forkY-3, 3, 1, trunk, 0.9);
+    px(c, x+3, forkY-4, 3, 1, trunk, 0.9);
     if(season === 3){
-      for(var m = 0; m < 7; m++) px(c, x - 4 + m*2, groundY - h*0.62 - 3, 1, 1, p.white, 0.85);
+      for(var m = 0; m < 7; m++) px(c, x - 4 + m*2, topY + 1 + (m % 2), 1, 1, p.white, 0.8);
     }
   }
-  function drawWillowStrands(c, x, groundY, h, p, t, season){
-    var s = SEASONS[season];
-    var top = groundY - h*0.62;
-    var leafCol = season === 3 ? null : mix(s.leaf, p.amb, p.ambAmt*0.55);
-    var leafCol2 = season === 3 ? null : mix(s.leaf2, p.amb, p.ambAmt*0.5);
-    for(var i = 0; i < 9; i++){
-      var sx = x - 16 + i*4 + (i % 2);
-      var len = 30 + Math.round(hash(i*7.3)*26);
-      var amp = 1.2 + hash(i*3.1)*1.4;
+
+  function drawWillowStrands(c, x, groundY, h, p, t, season, frontPass){
+    var topY = willowTopY(groundY, h);
+    var Wc = WILLOW[season], bare = season === 3;
+    var n = bare ? 13 : 15;
+    var bareCol = mix(p.trunk2, p.white, 0.22);
+    for(var i = 0; i < n; i++){
+      var isFront = (i % 2 === 1);
+      if(frontPass !== isFront) continue;
+      var f = i/(n-1);
+      var arch = 1 - Math.abs(f - 0.5)*2;                 /* 가운데 1 · 끝 0 */
+      var ax = x - 15 + Math.round(f*30);
+      var ay = willowCrown(topY, f) + 1;
+      var len = (bare ? 12 : 17) + Math.round(arch*11 + hash(i*5.7)*6);
+      var amp = 0.9 + hash(i*3.1)*1.2;
       for(var k = 0; k < len; k++){
-        var f = k/len;
-        var wob = Math.sin(t*1.15 + i*0.7 + f*3.2) * amp * (0.3 + f);
-        var xx = sx + wob + (sx - x)*f*0.15;
-        var yy = top + 3 + k*0.85;
-        if(season === 3){
-          px(c, xx, yy, 1, 1, mix(p.trunk2, p.white, 0.25), 0.7);
-          if(k % 4 === 0) px(c, xx, yy, 1, 1, p.white, 0.65);
+        var ff = k/len;
+        var wob = Math.sin(t*1.05 + i*0.62 + ff*2.6) * amp * (0.25 + ff);
+        var xx = Math.round(ax + wob + (ax - x)*ff*0.09);
+        var yy = ay + k;
+        if(bare){
+          if(k % 2 === 0 || ff > 0.88) px(c, xx, yy, 1, 1, bareCol, frontPass ? 0.85 : 0.6);
+          if(k % 7 === 0) px(c, xx, yy, 1, 1, p.white, 0.4);
         }else{
-          px(c, xx, yy, 1, 1, leafCol2, 0.9);
-          if(k % 3 === 0) px(c, xx+1, yy, 1, 1, leafCol, 0.85);
-          if(k % 5 === 0) px(c, xx-1, yy+1, 1, 1, mix(leafCol, p.white, 0.3), 0.7);
+          var col = (k % 5 === 0) ? Wc.a : Wc.b;
+          if(ff > 0.9) col = Wc.c;
+          px(c, xx, yy, 1, 1, col, frontPass ? 0.95 : 0.72);
+          if(k % 3 === 1) px(c, xx + (k % 6 === 1 ? 1 : -1), yy, 1, 1, Wc.a, frontPass ? 0.85 : 0.65);
         }
       }
     }
@@ -1822,38 +1901,41 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
 
   function drawDog(c, x, gy, ph, p, o){
     var s = o.s || 1, dir = o.dir || 1;
-    var run = Math.sin(ph*6.28318);
-    var bodyY = gy - Math.round(5*s);
-    var fur = o.fur || '#e8b57a', fur2 = dark(fur, 0.7);
+    var fur = o.fur || '#e8b57a', fur2 = dark(fur, 0.76), fur3 = lite(fur, 0.3);
+    var bw = Math.max(5, Math.round(7*s));       // 몸통 폭
+    var bh = Math.max(2, Math.round(3*s));       // 몸통 높이
+    var lh = Math.max(2, Math.round(3*s));       // 다리 높이
+    var x0 = Math.round(x - bw/2);
+    var bodyY = gy - lh - bh;
     // 그림자
-    px(c, x - 5*s, gy, 11*s, 1, dark(p.waterDeep || p.skyline, 0.8), 0.24);
-    // 다리 4개
-    for(var i = 0; i < 4; i++){
-      var ex = x - 4*s + i*2.6*s;
-      var off = Math.round(Math.sin(ph*6.28318 + i*1.8) * 1.6*s);
-      px(c, ex + off*dir, bodyY + 3*s, Math.max(1, s), 3*s, i % 2 ? fur : fur2);
-    }
+    px(c, x0 - 1, gy, bw + 3, 1, dark(p.waterDeep || p.skyline, 0.85), 0.18);
+    // 다리 (앞뒤 교차)
+    var sw = Math.round(Math.sin(ph*6.28318)*1.4);
+    px(c, x0 + 1 + sw*dir, bodyY + bh, 2, lh, fur2);
+    px(c, x0 + bw - 3 - sw*dir, bodyY + bh, 2, lh, fur2);
+    px(c, x0 + 2 - sw*dir, bodyY + bh, 1, Math.max(1, lh-1), dark(fur2, 0.82));
+    px(c, x0 + bw - 2 + sw*dir, bodyY + bh, 1, Math.max(1, lh-1), dark(fur2, 0.82));
     // 몸통
-    px(c, x - 4*s, bodyY, 8*s, 4*s, fur);
-    px(c, x - 4*s, bodyY, 8*s, 1, lite(fur, 0.25));
-    px(c, x - 4*s, bodyY + 3*s, 8*s, 1, fur2, 0.8);
-    // 머리
-    var hx2 = x + (dir > 0 ? 4*s : -5*s);
-    px(c, hx2, bodyY - 2*s, 4*s, 4*s, fur);
-    px(c, hx2, bodyY - 2*s, 4*s, 1, lite(fur, 0.2));
+    px(c, x0, bodyY, bw, bh, fur);
+    px(c, x0, bodyY, bw, 1, fur3);
+    px(c, x0, bodyY + bh - 1, bw, 1, fur2, 0.7);
+    // 머리 (진행 방향)
+    var hx = dir > 0 ? x0 + bw - 1 : x0 - 3;
+    px(c, hx, bodyY - 2, 4, bh + 2, fur);
+    px(c, hx, bodyY - 2, 4, 1, fur3);
     // 귀
-    px(c, hx2 + (dir > 0 ? 0 : 3*s), bodyY - 3*s, 2*s, 2*s, fur2);
-    // 코 / 눈
-    px(c, hx2 + (dir > 0 ? 3*s : 0), bodyY, 1, 1, '#241a22');
-    px(c, hx2 + (dir > 0 ? 2*s : 1*s), bodyY - 1*s, 1, 1, '#241a22');
+    px(c, hx + (dir > 0 ? 1 : 2), bodyY - 3, 2, 2, fur2);
+    // 눈 · 코
+    px(c, hx + (dir > 0 ? 3 : 0), bodyY - 1, 1, 1, '#3a2230');
+    px(c, hx + (dir > 0 ? 3 : 0), bodyY + 1, 1, 1, '#3a2230');
     // 꼬리 (흔들)
-    var wag = Math.sin(ph*12.56) * 2;
-    var tx2 = x - 5*s*dir, ty2 = bodyY + 1;
-    for(var k = 0; k < 4; k++){
-      px(c, tx2 - k*s*dir, ty2 - Math.round((1 + wag*0.5) * k * 0.6), Math.max(1,s), Math.max(1,s), fur2);
+    var wag = Math.round(Math.sin(ph*12.0)*1.5);
+    var tx2 = dir > 0 ? x0 - 1 : x0 + bw;
+    for(var k = 0; k < 3; k++){
+      px(c, tx2 - k*dir, bodyY + 1 - k + (wag > 0 ? -1 : 0), 1, 1, fur2);
     }
     // 목줄
-    px(c, hx2 - (dir>0?1:0) - 1, bodyY - 1, 1, 3, o.collar || '#ff5f8f');
+    px(c, hx + (dir > 0 ? -1 : 3), bodyY + 1, 1, 1, o.collar || '#ff5f8f');
   }
 
   function drawChild(c, x, gy, ph, p, o){
@@ -1888,52 +1970,58 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
   }
 
   function drawBike(c, x, gy, rot, p, o){
-    var dir = o.dir || 1;
-    var wr = o.big ? 6 : 4;
+    var k = o.s || 1;
+    var wr = Math.max(2, Math.round(4.6*k));      /* 바퀴 반지름 */
     var wy = gy - wr;
-    var gap = wr + 7;
-    var backX = x - gap*dir, frontX = x + gap*dir;
-    var col = o.col || '#ff6a8a';
-    var rim = '#2b2b3a';
-    // 그림자
-    px(c, x - gap - 2, gy, (gap*2) + 4, 1, dark(p.waterDeep || p.skyline, 0.8), 0.22);
-    // 바퀴 2개 (테 + 스포크 회전)
+    var gap = Math.round(wr*2.2);
+    var rearX = Math.round(x - gap), frontX = Math.round(x + gap);
+    var col = o.col || '#ff6a8a', rim = '#2f2b3a';
+    var rider = o.rider || '#3b6fd0';
+    /* 그림자 */
+    px(c, rearX - wr, gy, (frontX - rearX) + wr*2, 1, dark(p.waterDeep || p.skyline, 0.85), 0.16);
+    /* 바퀴 (테 + 스포크 회전) */
     for(var w = 0; w < 2; w++){
-      var cx2 = w ? frontX : backX;
+      var cx2 = w ? frontX : rearX;
       ring(c, cx2, wy, wr, rim);
-      ring(c, cx2, wy, wr-1, mix(rim, p.white, 0.55), 0.55);
-      for(var k = 0; k < 8; k++){
-        var ang = rot + k*Math.PI/4 + (w ? 0.3 : 0);
-        for(var rr2 = 1; rr2 < wr; rr2 += 1){
-          px(c, cx2 + Math.round(Math.cos(ang)*rr2), wy + Math.round(Math.sin(ang)*rr2), 1, 1, rim, 0.75);
+      for(var k2 = 0; k2 < 4; k2++){
+        var ang = rot + k2*Math.PI/2 + (w ? 0.4 : 0);
+        for(var rr = 1; rr < wr; rr++){
+          px(c, cx2 + Math.round(Math.cos(ang)*rr), wy + Math.round(Math.sin(ang)*rr), 1, 1, mix(rim, p.white, 0.45), 0.55);
         }
       }
-      px(c, cx2, wy, 1, 1, rim);
     }
-    // 프레임
-    px(c, backX, wy, (frontX-backX), 1, col);
-    px(c, x - 2, wy - 5, 5, 1, col);
-    px(c, x - 2, wy - 5, 1, 5, col);
-    px(c, frontX - 1, wy - 7, 1, 7, col);
-    px(c, x - 2, wy - 5, 3, 1, col);
-    px(c, frontX - 3, wy - 7, 3, 1, col);
-    // 페달
-    px(c, x + Math.round(Math.cos(rot)*2), wy + Math.round(Math.sin(rot)*2), 2, 1, rim);
-    // 안장 / 핸들
-    px(c, backX - 1, wy - 8, 4, 1, '#2b2b3a');
-    px(c, frontX - 1, wy - 10, 4, 1, '#2b2b3a');
-    // 라이더 (앞으로 숙임)
-    var rider = o.rider || '#3b6fd0';
-    var hipY = wy - 9, shY = hipY - 6;
-    px(c, x - 1, shY, 4, 7, rider);                 // 몸통
-    px(c, x - 1, shY, 1, 7, lite(rider, 0.3));
-    px(c, x + 1, shY - 3, 3, 3, '#f6cda6');         // 머리
-    px(c, x + 1, shY - 4, 3, 1, '#2b2233');
-    px(c, x + 3, shY - 2, 1, 1, '#2b2233');
-    px(c, x + 3, shY, 4, 1, rider);                 // 팔
-    px(c, x + 1, hipY, 1, 4, dark(rider, 0.6));     // 다리
-    px(c, x + 2, hipY + 4, 3, 1, dark(rider, 0.6));
-    px(c, x + 1, shY - 5, 4, 1, o.helmet || '#ffd166');
+    /* 프레임 */
+    var seatX = rearX + Math.round(wr*0.5), seatY = wy - Math.round(wr*1.2);
+    var barX = frontX - Math.round(wr*0.4), barY = wy - Math.round(wr*1.7);
+    var bbX = Math.round(x), bbY = wy;
+    seg(c, rearX, wy, seatX, seatY, col);
+    seg(c, seatX, seatY, bbX, bbY, col);
+    seg(c, bbX, bbY, frontX, wy, col);
+    seg(c, seatX, seatY, barX, barY, col);
+    /* 안장 · 핸들 */
+    px(c, seatX - 2, seatY - 1, 3, 1, rim);
+    px(c, barX - 1, barY, 3, 1, rim);
+    /* 페달 */
+    px(c, bbX + Math.round(Math.cos(rot)*2), bbY + Math.round(Math.sin(rot)*2), 2, 1, rim);
+    /* 라이더 (안장에 앉아 앞으로 숙임) */
+    var hipX = seatX, hipY = seatY - 1;
+    px(c, hipX - 1, hipY - 4, 3, 4, rider);              /* 몸통 */
+    px(c, hipX - 1, hipY - 4, 1, 4, lite(rider, 0.3));
+    px(c, hipX, hipY - 7, 3, 3, '#f6cda6');              /* 머리 */
+    px(c, hipX + 2, hipY - 6, 1, 1, '#2b2233');
+    px(c, hipX - 1, hipY - 8, 4, 1, o.helmet || '#ffd166');
+    var elbowX = hipX + Math.round(wr*0.5), elbowY = hipY - 2;
+    seg(c, hipX + 1, hipY - 4, elbowX, elbowY, rider);    /* 팔 → 핸들 */
+    seg(c, elbowX, elbowY, barX, barY, rider);
+    seg(c, hipX, hipY + 1, bbX, bbY - 1, dark(rider, 0.6));  /* 다리 → 페달 */
+  }
+
+  function drawBench(c, bx, by, p, season){
+    px(c, bx, by, 22, 2, sCol(p.trunk, p));
+    px(c, bx, by+2, 22, 2, mix(sCol(p.trunk, p), p.white, 0.1));
+    px(c, bx+1, by+4, 2, 4, dark(sCol(p.trunk, p), 0.7));
+    px(c, bx+19, by+4, 2, 4, dark(sCol(p.trunk, p), 0.7));
+    if(season === 3) px(c, bx, by-1, 22, 1, p.white, 0.8);
   }
 
   function drawRiverBase(c, p, season){
@@ -2060,21 +2148,13 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
       px(c, lx2, 52, 1, 30, dark(p.pathEdge, 0.75));
       px(c, lx2-1, 51, 4, 2, mix(p.sunGlow, p.white, 0.4));
     }
-    // 벤치 (앞쪽)
-    var bench = function(bx, by){
-      px(c, bx, by, 22, 2, sCol(p.trunk, p));
-      px(c, bx, by+2, 22, 2, mix(sCol(p.trunk, p), p.white, 0.1));
-      px(c, bx+1, by+4, 2, 4, dark(sCol(p.trunk, p), 0.7));
-      px(c, bx+19, by+4, 2, 4, dark(sCol(p.trunk, p), 0.7));
-      if(season === 3) px(c, bx, by-1, 22, 1, p.white, 0.8);
-    };
-    bench(112, 96);
+    // 벤치 (앞쪽) — 동적 레이어에서 Y정렬로 그린다 (사람을 가리도록)
 
     // 큰 나무들 (캐노피는 dynamic)
-    // (줄기만 베이스에 그린다)
-    drawTreeShade(c, 30, 72, 13, p, season);
-    drawTreeShade(c, 162, 71, 10, p, season);
-    drawWillowTrunk(c, 30, 72, 62, p, season);
+    // (줄기만 베이스에 그린다) — 버드나무는 왼쪽, 둥근 나무(벚나무)는 오른쪽으로 완전 분리
+    drawTreeShade(c, 152, 69, 11, p, season);
+    drawTreeShade(c, 180, 68, 8, p, season);
+    drawWillowTrunk(c, 32, 70, 58, p, season);
     // 먼 기슭 나무 줄 (작은 덩어리)
     for(i = 0; i < 22; i++){
       var tx3 = 2 + i*9, tr3 = 2 + (i % 3);
@@ -2112,13 +2192,13 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
       px(c, x4, y4, 8 + (i%4)*4, 1, mix(p.water[1], p.white, 0.5), 0.18);
     }
 
-    // 나무 캐노피 (스웨이)
-    var sway = Math.sin(t*0.9);
-    drawTree(c, 30, 72, 13, p, season, Math.sin(t*0.8), 1);
-    drawTree(c, 162, 71, 10, p, season, Math.sin(t*0.8 + 1.2), 2);
-    drawTree(c, 186, 69, 7, p, season, Math.sin(t*0.9 + 2.1), 3);
-    // 버드나무 늘어진 가지
-    drawWillowStrands(c, 30, 72, 62, p, t, season);
+    // 나무 캐노피 (스웨이) — 오른쪽 둥근 나무만
+    drawTree(c, 152, 69, 11, p, season, Math.sin(t*0.8), 2);
+    drawTree(c, 180, 68, 8, p, season, Math.sin(t*0.9 + 2.1), 3);
+    // 버드나무 늘어진 커튼 가지 (왼쪽) — 줄기 뒤·앞 두 겹
+    drawWillowStrands(c, 32, 70, 58, p, t, season, false);
+    drawWillowTrunk(c, 32, 70, 58, p, season);
+    drawWillowStrands(c, 32, 70, 58, p, t, season, true);
     // 먼 나무 흔들림 (작은 점)
     for(i = 0; i < 12; i++){
       var tx4 = 4 + i*16;
@@ -2126,26 +2206,53 @@ node .claude/skills/pixelcore/scripts/serve.mjs --detach
       px(c, tx4 + Math.round(Math.sin(t + i)*1), 56, 1, 1, mix(s.leaf3, p.white, 0.2), 0.6);
     }
 
-    // 사람들 (각기 다른 속도)
-    var p1 = 120 + ((t*7) % (W + 60)) - 30;                // 걷는 사람 (앞) → 오른쪽
-    px(c, p1 - 6, 92, 12, 1, dark(p.waterDeep, 0.8), 0.25);
-    personSprite(c, p1, 92, Math.floor(t*1.6) % 4, { h:'#241a2e', f:'#f6cda6', c:'#ff5f8f', l:'#2b2b3a', s:'#1a1a28' }, false, 2);
-    var p2 = W - ((t*4.6 + 150) % (W + 60));                // 아주머니 ← 왼쪽
-    px(c, p2 - 3, 87, 6, 1, dark(p.waterDeep, 0.8), 0.2);
-    personSprite(c, p2, 87, Math.floor(t*1.1 + 2) % 4, { h:'#4a3b3b', f:'#f0c49c', c:'#4a9fe0', l:'#3b3b52', s:'#22222e' }, true, 1);
-    var p3 = 40 + ((t*9.5) % (W + 50));                    // 뛰는 아이
-    px(c, p3 - 3, 94, 6, 1, dark(p.waterDeep, 0.8), 0.2);
-    personSprite(c, p3, 94 - Math.round(Math.abs(Math.sin(t*3.2))*2), Math.floor(t*2.6) % 4, { h:'#3a2a2a', f:'#ffd9b0', c:'#ffd166', l:'#5a4a7a', s:'#3a2a3a' }, false, 1);
-    // 풍선
-    px(c, p3 + 4, 94 - 26 + Math.round(Math.sin(t*2)*1), 1, 9, '#e8e8f0', 0.85);
-    disc(c, p3 + 5, 94 - 28 + Math.round(Math.sin(t*2)*1), 2, '#ff5f8f');
-    px(c, p3 + 4, 94 - 30 + Math.round(Math.sin(t*2)*1), 1, 1, '#ffffff', 0.8);
-    // 강아지 (사람보다 빠르게, 꼬리 흔들)
-    var d1 = ((t*13 + 60) % (W + 70)) - 20;
-    drawDog(c, d1, 96, t*2.4, p, { fur: '#e8b57a', s: 1.7, dir: 1, collar: '#ff5f8f' });
-    // 자전거 (빠르게 지나감)
-    var b1 = ((t*28 + 90) % (W + 100)) - 34;
-    drawBike(c, b1, 90, t*10, p, { col: '#ff5f8f', rider: '#3b6fd0', dir: 1, helmet: '#ffd166', big: 1 });
+    // 사람들 (레인별 발밑 Y · 뒤→앞 순서로 그리기)
+    var cast = [];
+
+    // [뒤 레인] 자전거길 — 작은 비율로 달린다
+    var b1 = ((t*26 + 189) % (W + 130)) - 45;
+    cast.push({ y: 80, d: function(){
+      drawBike(c, b1, 80, t*10, p, { col: '#ff5f8f', rider: '#3b6fd0', dir: 1, helmet: '#ffd166', s: 0.85 });
+    }});
+
+    // [중간 레인] 산책로 안쪽 — 지나가는 아주머니(←)
+    var p2 = W - ((t*4.4 + 95) % (W + 70));
+    cast.push({ y: 88, d: function(){
+      px(c, p2 - 6, 88, 13, 1, dark(p.waterDeep, 0.8), 0.16);
+      personSprite(c, p2, 88, Math.floor(t*1.1 + 2) % 4, { h:'#4a3b3b', f:'#f0c49c', c:'#4a9fe0', l:'#3b3b52', s:'#22222e' }, true, 2);
+    }});
+
+    // [앞 레인] 산책로 바깥쪽 — 걷는 사람(→)
+    var p1 = 130 + ((t*6.5 + 31) % (W + 80)) - 40;
+    cast.push({ y: 93, d: function(){
+      px(c, p1 - 6, 93, 13, 1, dark(p.waterDeep, 0.8), 0.16);
+      personSprite(c, p1, 93, Math.floor(t*1.6) % 4, { h:'#241a2e', f:'#f6cda6', c:'#ff5f8f', l:'#2b2b3a', s:'#1a1a28' }, false, 2);
+    }});
+
+    // [앞 레인] 뛰어가는 아이(→) — 풍선
+    var p3 = 24 + ((t*8.4 + 11) % (W + 60));
+    var p3y = 94 - Math.round(Math.abs(Math.sin(t*3.2))*2);
+    cast.push({ y: 94, d: function(){
+      px(c, p3 - 5, 94, 11, 1, dark(p.waterDeep, 0.8), 0.16);
+      kidSprite(c, p3, p3y, Math.floor(t*2.6) % 4, { h:'#3a2a2a', f:'#ffd9b0', c:'#ffd166', l:'#5a4a7a', s:'#3a2a3a' }, false, 2);
+      // 풍선
+      var by3 = p3y - 25 + Math.round(Math.sin(t*2)*1);
+      px(c, p3 + 5, by3 + 1, 1, 9, '#e8e8f0', 0.8);
+      disc(c, p3 + 6, by3 - 1, 2, '#ff5f8f');
+      px(c, p3 + 5, by3 - 2, 1, 1, '#ffffff', 0.8);
+    }});
+
+    // [앞] 벤치 — 사람·아이보다 앞, 강아지보다 뒤
+    cast.push({ y: 95, d: function(){ drawBench(c, 112, 96, p, season); } });
+
+    // [앞 레인] 작은 강아지(→) — 사람 키의 35% 수준
+    var d1 = ((t*11 + 96) % (W + 90)) - 25;
+    cast.push({ y: 96.5, d: function(){
+      drawDog(c, d1, 96, t*2.4, p, { fur: '#e8b57a', s: 1.15, dir: 1, collar: '#ff5f8f' });
+    }});
+
+    cast.sort(function(a, b){ return a.y - b.y; });
+    for(i = 0; i < cast.length; i++) cast[i].d();
 
     // 날리는 꽃잎 / 낙엽 / 눈
     var N = season === 3 ? 70 : 34;
