@@ -512,6 +512,96 @@
   @media (max-width:430px){
     .copy.lite{min-height:44px; padding:0 14px}
   }
+
+  /* ═══ 2026-12-18 : AI 기본값 ↔ 애플 스킬 적용 비교 체험기 ═══ */
+  section#try{border-top:0; padding:26px 0 6px}
+  .try-card{background:var(--soft); border:1px solid var(--line); border-radius:var(--r-lg); padding:clamp(14px,2.4vw,22px)}
+  .try-bar{display:flex; align-items:center; justify-content:space-between; gap:10px 14px; flex-wrap:wrap; margin:0 0 15px}
+  .try-seg{display:inline-flex; gap:2px; padding:3px; background:#e8e8ed; border-radius:999px}
+  .try-seg-btn{appearance:none; border:0; cursor:pointer; font:inherit; font-size:13px; font-weight:600; letter-spacing:-0.015em; line-height:1; color:var(--ink-2); background:transparent; border-radius:999px; padding:10px 15px; min-height:38px; transition:background .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease; -webkit-tap-highlight-color:transparent; white-space:nowrap}
+  .try-seg-btn.on{background:var(--ink); color:#fff; box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  .try-seg-btn:active{transform:scale(.975)}
+  .try-seg-btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+  .try-state{font-size:11.5px; color:var(--faint); line-height:1.4; letter-spacing:-0.005em}
+  .t6-grid{display:grid; grid-template-columns:minmax(0,1fr) 262px; gap:clamp(16px,3vw,34px); align-items:center}
+  .t6-stage{display:flex; justify-content:center; min-width:0}
+  .t6-screen{width:100%; max-width:340px; border-radius:24px; overflow:hidden; background:#fff; box-shadow:0 18px 44px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.04); transition:box-shadow .25s ease}
+  .t6-ap{display:none}
+  .t6-screen[data-mode="apple"] .t6-ap{display:block}
+  .t6-screen[data-mode="apple"] .t6-ai{display:none}
+
+  /* AI 기본값 — 여백 불균일 · 6px 버튼 · 회색 평면 바 */
+  .t6-ai{background:#f0f0f2}
+  .t6-ai-nav{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px; background:#3a3a3c; color:#c7c7cc; font-size:9.5px; letter-spacing:.02em}
+  .t6-ai-body{padding:11px 9px 20px 13px}
+  .t6-ai-h{margin:0 0 9px; font-size:14.5px; font-weight:700; color:#3a3a3c; letter-spacing:0; line-height:1.3}
+  .t6-ai-row{display:flex; gap:6px; margin:0 0 10px}
+  .t6-ai-row i{display:block; background:#d1d1d6; aspect-ratio:16/11; height:auto}
+  .t6-ai-row i:nth-child(1){width:47%; border-radius:4px}
+  .t6-ai-row i:nth-child(2){width:29%; border-radius:6px}
+  .t6-ai-row i:nth-child(3){width:24%; border-radius:2px}
+  .t6-ai-p{margin:0 0 11px; font-size:11px; line-height:1.45; color:#5b5b60; letter-spacing:0}
+  .t6-ai-btn{appearance:none; border:0; cursor:pointer; font:inherit; font-size:11.5px; font-weight:600; letter-spacing:0; color:#fff; background:#6b6b70; border-radius:6px; padding:8px 13px; line-height:1.2; -webkit-tap-highlight-color:transparent}
+  .t6-ai-bars{display:grid; gap:5px; margin:13px 0 0}
+  .t6-ai-bars i{display:block; height:24px; border-radius:3px; background:#dcdce1}
+
+  /* 애플 스킬 적용 — 위계 · 반투명 내비 1곳 · 다색 앨범 · 알약 버튼 */
+  .t6-ap{background:#fff}
+  .t6-ap-nav{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 14px; background:rgba(246,246,249,.74); -webkit-backdrop-filter:saturate(180%) blur(18px); backdrop-filter:saturate(180%) blur(18px); border-bottom:.5px solid rgba(0,0,0,.08)}
+  .t6-ap-back{font-size:17px; line-height:1; color:var(--blue); font-weight:500}
+  .t6-ap-nav b{font-size:12.5px; font-weight:600; letter-spacing:-0.01em; color:var(--ink)}
+  .t6-ap-ic{font-size:13px; color:var(--muted)}
+  .t6-ap-body{padding:17px 16px 15px}
+  .t6-ap-eyebrow{margin:0 0 4px; font-size:9.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint)}
+  .t6-ap-h{margin:0 0 5px; font-size:26px; line-height:1.12; letter-spacing:-0.045em; font-weight:700; color:var(--ink)}
+  .t6-ap-sub{margin:0 0 14px; font-size:12px; line-height:1.5; letter-spacing:-0.012em; color:var(--muted)}
+  .t6-albums{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:0 0 15px}
+  .t6-alb{min-width:0}
+  .t6-art{display:block; aspect-ratio:1/1; border-radius:12px; box-shadow:0 6px 14px rgba(0,0,0,.16)}
+  .t6-art.a1{background:linear-gradient(145deg,#ff375f 0%,#ff9f0a 100%)}
+  .t6-art.a2{background:linear-gradient(145deg,#0a84ff 0%,#5e5ce6 100%)}
+  .t6-art.a3{background:conic-gradient(from 210deg,#ff375f,#ff9f0a,#ffd60a,#30d158,#0a84ff,#5e5ce6,#ff375f)}
+  .t6-alb span{display:block; margin-top:5px; font-size:9.5px; line-height:1.35; letter-spacing:-0.01em; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .t6-btn{display:flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:44px; border:0; border-radius:999px; background:var(--ink); color:#fff; font:inherit; font-size:13.5px; font-weight:600; letter-spacing:-0.015em; cursor:pointer; transition:transform .16s cubic-bezier(.2,.9,.3,1), background .16s ease; -webkit-tap-highlight-color:transparent}
+  .t6-btn:active{transform:scale(.955); background:#000}
+  .t6-btn.press{transform:scale(.955); background:#000}
+  .t6-btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+  .t6-tri{display:block; width:0; height:0; border-left:7px solid #fff; border-top:4.5px solid transparent; border-bottom:4.5px solid transparent}
+  .t6-review{margin:11px 0 0; padding:9px 11px; border:1px solid var(--line); border-radius:14px; background:var(--soft-2); display:grid; gap:5px}
+  .t6-rrow{display:flex; align-items:baseline; gap:7px; min-width:0}
+  .t6-rb{flex:0 0 auto; font-size:8.5px; font-weight:700; letter-spacing:.07em; border-radius:5px; padding:2px 5px; line-height:1.4}
+  .t6-rb.w{background:#eaf3ff; color:#0b62c4}
+  .t6-rb.y{background:#fff4e3; color:#a2650a}
+  .t6-rb.f{background:#e8f8ec; color:#1a7f37}
+  .t6-rrow p{margin:0; font-size:10.5px; line-height:1.45; color:var(--ink-2); letter-spacing:0; min-width:0}
+
+  .t6-hint{margin:0 0 14px; font-size:11.5px; line-height:1.5; letter-spacing:-0.005em; color:var(--muted); transition:color .2s ease}
+  .t6-side{min-width:0}
+  .t6-cap{display:block; margin:0 0 9px; font-size:10px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint)}
+  .t6-legend{display:grid; gap:9px; padding-top:11px; border-top:1px solid rgba(0,0,0,.07)}
+  .t6-lg{display:grid; grid-template-columns:20px minmax(0,1fr); gap:8px; align-items:start}
+  .t6-lg-no{font-size:9.5px; font-weight:700; letter-spacing:.05em; color:var(--blue); font-variant-numeric:tabular-nums; line-height:1.8}
+  .t6-lg p{margin:0; font-size:12px; line-height:1.56; letter-spacing:-0.012em; color:var(--muted)}
+  .t6-lg p b{display:block; margin-bottom:1px; font-size:12.5px; font-weight:600; letter-spacing:-0.015em; color:var(--ink)}
+
+  @media (max-width:860px){
+    section#try{padding:22px 0 4px}
+    .t6-grid{grid-template-columns:minmax(0,1fr)}
+    .t6-side{margin-top:16px}
+    .t6-hint{margin-bottom:13px}
+  }
+  @media (max-width:430px){
+    section#try{padding:20px 0 2px}
+    .try-card{border-radius:22px}
+    .try-seg-btn{font-size:12.5px; padding:9px 13px}
+    .t6-screen{border-radius:22px}
+    .t6-ap-h{font-size:24px}
+    .t6-ap-body{padding:15px 14px 14px}
+    .t6-ai-body{padding:10px 8px 18px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .t6-btn, .t6-screen, .try-seg-btn, .t6-hint{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -600,6 +690,81 @@ npx skills@latest add emilkowalski/skills --skill apple-design
 
 [5] 유리 효과는 필요할 때만
 내 사이트가 plain HTML이면 https://github.com/dashersw/liquid-glass-js 의 README를 먼저 읽고, 상단 내비게이션 한 곳에만 Container 클래스로 넣어줘. WebGL2를 못 쓰는 환경이면 반투명 배경으로 대체하고, prefers-reduced-motion이면 효과를 꺼줘.</pre>
+
+<!-- 체험 : AI 기본값 ↔ 애플 스킬 적용 (⚡ 카드 바로 아래) -->
+<section id="try">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="title">같은 화면, 스킬을 켜면<br />이렇게 달라져요</h2>
+      <p class="sec-lead">설치한 스킬이 실제로 무엇을 바꾸는지, 똑같은 음악 앱 화면 두 개로 비교해 봤어요. 위 토글을 눌러 오가 보세요. 버튼은 진짜로 눌립니다.</p>
+    </div>
+
+    <div class="try-card" id="p6try">
+      <div class="try-bar">
+        <div class="try-seg" role="group" aria-label="화면 비교 토글">
+          <button class="try-seg-btn on" type="button" data-mode="ai" aria-pressed="true">AI 기본값</button>
+          <button class="try-seg-btn" type="button" data-mode="apple" aria-pressed="false">애플 스킬 적용</button>
+        </div>
+        <span class="try-state" id="p6state" role="status" aria-live="polite">스킬 없이, 그냥 만들어 달라고 했을 때</span>
+      </div>
+      <p class="t6-hint" id="p6hint">버튼을 눌러보세요 · AI 기본값은 눌러도 화면이 그대로예요</p>
+
+      <div class="t6-grid">
+        <div class="t6-stage">
+          <div class="t6-screen" data-mode="ai">
+
+            <!-- AI 기본값 -->
+            <div class="t6-ai">
+              <div class="t6-ai-nav"><span>MUSIC APP</span><span>검색 · 설정</span></div>
+              <div class="t6-ai-body">
+                <p class="t6-ai-h">지금 듣기</p>
+                <div class="t6-ai-row" aria-hidden="true"><i></i><i></i><i></i></div>
+                <p class="t6-ai-p">오늘의 추천 플레이리스트입니다. 버튼을 누르면 재생이 시작되며 자주 듣는 아티스트를 기준으로 목록이 갱신됩니다. 원하는 곡을 선택해 재생할 수 있습니다.</p>
+                <button class="t6-ai-btn" type="button">재생하기</button>
+                <div class="t6-ai-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+
+            <!-- 애플 스킬 적용 -->
+            <div class="t6-ap">
+              <div class="t6-ap-nav">
+                <span class="t6-ap-back" aria-hidden="true">‹</span>
+                <b>지금 듣기</b>
+                <span class="t6-ap-ic" aria-hidden="true">⌕</span>
+              </div>
+              <div class="t6-ap-body">
+                <p class="t6-ap-eyebrow">For You · 오늘의 추천</p>
+                <p class="t6-ap-h">지금 듣기</p>
+                <p class="t6-ap-sub">자주 듣는 아티스트로 12곡을 골랐어요.</p>
+                <div class="t6-albums" aria-hidden="true">
+                  <div class="t6-alb"><i class="t6-art a1"></i><span>밤의 드라이브</span></div>
+                  <div class="t6-alb"><i class="t6-art a2"></i><span>새벽 코딩</span></div>
+                  <div class="t6-alb"><i class="t6-art a3"></i><span>주말 아침</span></div>
+                </div>
+                <button class="t6-btn" type="button"><i class="t6-tri" aria-hidden="true"></i>12곡 재생</button>
+                <div class="t6-review" aria-label="애플 스킬 리뷰 예시">
+                  <div class="t6-rrow"><span class="t6-rb w">WHAT</span><p>버튼 높이가 32px</p></div>
+                  <div class="t6-rrow"><span class="t6-rb y">WHY</span><p>HIG · 터치 영역 44pt</p></div>
+                  <div class="t6-rrow"><span class="t6-rb f">FIX</span><p>패딩 14px 22px · 알약</p></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="t6-side">
+          <span class="t6-cap">무엇이 달라졌나</span>
+          <div class="t6-legend">
+            <div class="t6-lg"><span class="t6-lg-no">01</span><p><b>반투명 내비는 한 곳만</b>상단 바만 backdrop blur, 나머지는 흰 배경이에요.</p></div>
+            <div class="t6-lg"><span class="t6-lg-no">02</span><p><b>무지개는 앨범에만</b>배경·버튼은 무채색, 색은 앨범 커버에서만 나와요.</p></div>
+            <div class="t6-lg"><span class="t6-lg-no">03</span><p><b>누르는 순간 반응</b>알약 버튼이 pointer-down에서 바로 줄어들어요.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- 목차 = 로드맵 (한 번만 · 준비 → 설치 → 적용) -->
 <div class="toc" id="toc">
@@ -891,8 +1056,9 @@ npx skills@latest add emilkowalski/skills --skill apple-design
 <section class="history" id="history" aria-label="개정 히스토리">
   <div class="wrap">
     <details class="hist">
-      <summary><span class="hist-badge">업데이트 기록</span><span class="hist-title">개정 히스토리</span><span class="hist-date">2026.12.17</span></summary>
+      <summary><span class="hist-badge">업데이트 기록</span><span class="hist-title">개정 히스토리</span><span class="hist-date">2026.12.18</span></summary>
       <ul class="hist-list">
+        <li><b>2026.12.18</b> ⚡ 바로 복붙 아래에 ‘AI 기본값 ↔ 애플 스킬 적용’ 비교 체험기를 넣었어요. 같은 음악 앱 화면을 토글로 오가며 보고, 알약 버튼의 눌림 반응까지 확인할 수 있습니다.</li>
         <li><b>2026.12.17</b> 맨 위 서명 줄을 원본 릴스 바로가기로 바꾸고, 자주 겪는 상황별 셀프 유지보수 문장에 복사 버튼을 붙였어요.</li>
         <li><b>2026.12.17</b> 실제 코드 리뷰가 어떤 모습인지 What·Why·Fix 예시로 넣었어요. 세 가지 스킬 설치 명령어도 최신 상태인지 확인했습니다.</li>
       </ul>
@@ -1007,6 +1173,57 @@ npx skills@latest add emilkowalski/skills --skill apple-design
   document.querySelectorAll('.check li').forEach(function(li){
     li.addEventListener('click', function(){ li.classList.toggle('on'); });
   });
+})();
+
+/* ── P006 : AI 기본값 ↔ 애플 스킬 적용 비교 토글 (2026-12-18) ── */
+(function(){
+  var card = document.getElementById('p6try');
+  if(!card) return;
+  var screen = card.querySelector('.t6-screen');
+  var state = document.getElementById('p6state');
+  var hint = document.getElementById('p6hint');
+  var segs = card.querySelectorAll('.try-seg-btn');
+  var HINT = {
+    ai: '버튼을 눌러보세요 · AI 기본값은 눌러도 화면이 그대로예요',
+    apple: '버튼을 눌러보세요 · 손가락이 닿는 순간 줄어들어요'
+  };
+  var STATE = {
+    ai: '스킬 없이, 그냥 만들어 달라고 했을 때',
+    apple: '스킬 3개를 켜고 리뷰까지 받은 뒤'
+  };
+  function setMode(m){
+    if(!screen || (m !== 'ai' && m !== 'apple')) return;
+    screen.setAttribute('data-mode', m);
+    for(var i = 0; i < segs.length; i++){
+      var on = segs[i].getAttribute('data-mode') === m;
+      segs[i].classList.toggle('on', on);
+      segs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if(state) state.textContent = STATE[m];
+    if(hint) hint.textContent = HINT[m];
+  }
+  for(var i = 0; i < segs.length; i++){
+    segs[i].addEventListener('click', function(){ setMode(this.getAttribute('data-mode')); });
+  }
+  var apBtn = card.querySelector('.t6-btn');
+  if(apBtn){
+    apBtn.addEventListener('pointerdown', function(){
+      apBtn.classList.add('press');
+      if(hint) hint.textContent = 'pointer-down 감지 · 손가락이 닿은 순간 반응했어요';
+    });
+    ['pointerup','pointercancel','pointerleave','blur'].forEach(function(ev){
+      apBtn.addEventListener(ev, function(){ apBtn.classList.remove('press'); });
+    });
+    apBtn.addEventListener('click', function(){
+      if(hint) hint.textContent = '반응 0ms · 눌림 → 재생 순서가 자연스러워요 (이 데모는 소리가 나지 않아요)';
+    });
+  }
+  var aiBtn = card.querySelector('.t6-ai-btn');
+  if(aiBtn){
+    aiBtn.addEventListener('click', function(){
+      if(hint) hint.textContent = 'AI 기본값은 클릭이 끝나야만 반응해요 · 눌린 느낌이 없습니다';
+    });
+  }
 })();
 </script>
 </body>
